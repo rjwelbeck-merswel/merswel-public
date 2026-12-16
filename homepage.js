@@ -1,0 +1,135 @@
+"use strict";const copy={"businessRoom":["Business","Negocio","Entreprise"],"appSettings":["Settings","Configuración","Paramètres"],"nav": ["Language", "Idioma", "Langue"], "tag": ["FOR INDEPENDENT CREATORS", "PARA CREADORES INDEPENDIENTES", "POUR LES CRÉATEURS INDÉPENDANTS"], "lead": ["Make music and videos, manage your projects or run your own business, and discover what’s coming to Play.", "Crea música y vídeos, gestiona tus proyectos o dirige tu propio negocio, y descubre los próximos juegos.", "Créez de la musique et des vidéos, gérez vos projets ou votre activité, et découvrez les jeux à venir."], "access": ["Public signup isn’t open yet. This preview doesn’t collect email addresses.", "El registro público no está abierto. Esta vista previa no recoge correos electrónicos.", "Les inscriptions publiques ne sont pas ouvertes. Cet aperçu ne collecte aucune adresse e-mail."], "email": ["Email address", "Correo electrónico", "Adresse e-mail"], "start": ["Get started", "Empezar", "Commencer"], "signin": ["Sign in", "Iniciar sesión", "Se connecter"], "trend": ["Trending", "En tendencia", "Tendances"], "watch": ["WATCH · STUDIO CHANNEL", "VER · CANAL DEL ESTUDIO", "REGARDER · CHAÎNE DU STUDIO"], "off": ["Off air", "Fuera del aire", "Hors antenne"], "window": ["Open Studio Window", "Abrir el estudio", "Ouvrir la fenêtre du studio"], "play": ["PLAY · GAME", "JUGAR · JUEGO", "JOUER · JEU"], "dev": ["In development", "En desarrollo", "En développement"], "gamecopy": ["A fighting game set at a Texas family cookout.", "Un juego de lucha ambientado en una reunión familiar en Texas.", "Un jeu de combat qui se déroule lors d’un barbecue familial au Texas."], "gamebutton": ["About the game", "Acerca del juego", "À propos du jeu"], "faq": ["Frequently asked questions", "Preguntas frecuentes", "Questions fréquentes"], "q1": ["What is Merswel?", "¿Qué es Merswel?", "Qu’est-ce que Merswel ?"], "a1": ["Merswel is building a home for making music and videos, managing projects or a business, watching creator channels, and playing games.", "Merswel reúne herramientas para crear música y vídeos, gestionar proyectos o un negocio, ver canales y jugar.", "Merswel réunit la création musicale et vidéo, la gestion de projets ou d’une activité, les chaînes de créateurs et les jeux."], "q2": ["Can I create an account today?", "¿Puedo crear una cuenta hoy?", "Puis-je créer un compte aujourd’hui ?"], "a2": ["Not yet. Public signup is closed while we test the first workspace. You don’t need an account to browse this preview.", "Todavía no. El registro público está cerrado mientras probamos el primer espacio de trabajo. No necesitas una cuenta para consultar esta vista previa.", "Pas encore. Les inscriptions publiques sont fermées pendant les essais du premier espace de travail. Aucun compte n’est nécessaire pour consulter cet aperçu."], "q3": ["Can I watch Clark Studios?", "¿Puedo ver Clark Studios?", "Puis-je regarder Clark Studios ?"], "a3": ["Open Clark Studios to check its status. Clark Studios is off air in this preview.", "Abre la ventana del estudio para consultar su estado. Clark Studios está fuera del aire en esta vista previa.", "Ouvrez la fenêtre du studio pour consulter son statut. Clark Studios est hors antenne dans cet aperçu."], "help": ["Help center", "Centro de ayuda", "Centre d’aide"], "contact": ["Contact us", "Contáctanos", "Contactez-nous"], "about": ["About the platform", "Acerca de la plataforma", "À propos de la plateforme"], "privacy": ["Privacy", "Privacidad", "Confidentialité"], "terms": ["Terms of use", "Términos de uso", "Conditions d’utilisation"], "legal": ["Legal notice", "Aviso legal", "Mentions légales"], "cookies": ["Cookie preferences", "Preferencias de cookies", "Préférences de cookies"], "close": ["Close", "Cerrar", "Fermer"], "helps": ["Read the FAQ or email Merswel for help. A phone support number isn’t listed in this preview.", "Consulta las preguntas frecuentes o envía un correo a Merswel. Esta vista previa no incluye un teléfono de asistencia.", "Consultez la FAQ ou contactez Merswel par e-mail. Aucun numéro d’assistance n’est indiqué dans cet aperçu."], "termstext": ["Terms for public accounts, commerce and gameplay are not yet published. These services are not open in this preview.", "Aún no se han publicado los términos de cuentas públicas, comercio y juegos. Estos servicios no están disponibles en esta vista previa.", "Les conditions relatives aux comptes publics, au commerce et aux jeux ne sont pas encore publiées. Ces services ne sont pas disponibles dans cet aperçu."], "legaltext": ["Merswel LLC. For product, legal or privacy questions, use the email below. See the existing Privacy policy for the private preview’s data practices.", "Merswel LLC. Para consultas sobre el producto, asuntos legales o privacidad, escribe al correo indicado. Consulta la política de privacidad vigente para la vista previa privada.", "Merswel LLC. Pour toute question sur le produit, le droit ou la confidentialité, utilisez l’adresse ci-dessous. Consultez la politique existante pour les pratiques de l’aperçu privé."], "cookietext": ["This homepage preview sets no cookies or advertising trackers. Your language choice is saved in this browser when available.", "Esta vista previa no utiliza cookies ni rastreadores publicitarios. Tu idioma se guarda en este navegador cuando es posible.", "Cet aperçu n’utilise ni cookies ni traceurs publicitaires. La langue est enregistrée dans votre navigateur lorsque c’est possible."], "clear": ["Reset saved language", "Borrar el idioma guardado", "Effacer la langue enregistrée"], "gamedetail": ["Family Cookout Brawl is a separate game project. This card is a preview, not a play button or a release-date announcement.", "Family Cookout Brawl es un proyecto de juego independiente. Esta tarjeta no permite jugar ni anuncia una fecha de lanzamiento.", "Family Cookout Brawl est un projet de jeu distinct. Cette carte ne permet pas de jouer et n’annonce aucune date de sortie."], "policylang": ["Linked policy and About pages are currently in English.", "La política y la página de información están en inglés.", "La politique et la page À propos sont actuellement en anglais."], "design": ["WORKING PREVIEW", "VISTA PREVIA", "APERÇU"], "create": ["Create content.", "Crea contenido.", "Créez du contenu."], "run": ["Run your business.", "Gestiona tu negocio.", "Gérez votre activité."], "playhero": ["Play free games.", "Juega gratis.", "Jouez gratuitement."], "watchExplore": ["Watch", "Ver", "Regarder"], "playExplore": ["Play", "Jugar", "Jouer"], "watchGuide": ["Discover creator channels like Clark Studios and check when they’re live.", "Descubre canales de creadores como Clark Studios y consulta cuándo emiten.", "Découvrez des chaînes de créateurs comme Clark Studios et voyez quand elles sont en direct."], "playGuide": ["See which games are in development, starting with Family Cookout Brawl.", "Descubre los juegos en desarrollo, empezando por Family Cookout Brawl.", "Découvrez les jeux en développement, à commencer par Family Cookout Brawl."], "q4": ["Can I play Family Cookout Brawl today?", "¿Puedo jugar hoy a Family Cookout Brawl?", "Puis-je jouer à Family Cookout Brawl aujourd’hui ?"], "a4": ["Not yet. The game is in development. Its Trending tile gives you a look at the project, not a playable build.", "Todavía no. El juego está en desarrollo. Su tarjeta muestra el proyecto, pero no permite jugar.", "Pas encore. Le jeu est en développement. Sa vignette présente le projet, mais ne permet pas de jouer."], "q5": ["Is Merswel free?", "¿Merswel es gratis?", "Merswel est-il gratuit ?"], "a5": ["You can browse this preview for free. We plan to offer free games, but none are publicly playable yet. Pricing for other features hasn’t been announced.", "Puedes consultar esta vista previa gratis. Tenemos previsto ofrecer juegos gratis, pero ninguno está disponible para el público todavía. Los precios de otras funciones no se han anunciado.", "Cet aperçu est gratuit. Nous prévoyons des jeux gratuits, mais aucun n’est encore accessible au public. Les tarifs des autres fonctionnalités n’ont pas été annoncés."], "q6": ["Where can I get help?", "¿Dónde puedo obtener ayuda?", "Où puis-je obtenir de l’aide ?"], "a6": ["Use Help center or Contact us at the bottom of the page for product, access, or privacy questions.", "Usa Centro de ayuda o Contáctanos al final de la página para consultas sobre el producto, acceso o privacidad.", "Utilisez Centre d’aide ou Contactez-nous au bas de la page pour toute question sur le produit, l’accès ou la confidentialité."], "mediaCenter": ["Media Center", "Centro multimedia", "Centre média"], "entryEyebrow": ["PRIVATE ACCESS PREVIEW", "VISTA PREVIA DE ACCESO PRIVADO", "APERÇU DE L’ACCÈS PRIVÉ"], "entrySignTitle": ["Sign in", "Iniciar sesión", "Se connecter"], "entryStartTitle": ["Get started", "Empezar", "Commencer"], "entrySignCopy": ["Already have an account? This is where you’ll sign in to your workspace. Sign-in isn’t connected in this preview.", "¿Ya tienes una cuenta? Aquí iniciarás sesión en tu espacio de trabajo. El acceso no está conectado en esta vista previa.", "Vous avez déjà un compte ? C’est ici que vous accéderez à votre espace de travail. La connexion n’est pas activée dans cet aperçu."], "entryStartCopy": ["New here? This is where onboarding will start when invitations open. Public signup is closed.", "¿Es tu primera vez? Aquí comenzarás cuando se abran las invitaciones. El registro público está cerrado.", "Vous découvrez la plateforme ? L’accueil commencera ici à l’ouverture des invitations. Les inscriptions publiques sont fermées."], "entryNote": ["Preview only. No email or password is collected.", "Solo para revisión. No se recopilan correos electrónicos ni contraseñas.", "Aperçu uniquement. Aucune adresse e-mail ni aucun mot de passe ne sont collectés."], "entryHas": ["I have an account", "Tengo una cuenta", "J’ai un compte"], "entryNew": ["I’m new here", "Es mi primera vez", "Je découvre"], "entryReturn": ["Back to homepage", "Volver al inicio", "Retour à l’accueil"], "qlokRoomNote": ["Off air. You’re inside the QLOK Studio Window. Camera and production tools are part of the private creator workspace.", "Fuera del aire. Estás en la ventana de Clark Studios. La cámara y las herramientas de producción están en el espacio privado de creación.", "Hors antenne. Vous êtes dans la fenêtre de Clark Studios. La caméra et les outils de production se trouvent dans l’espace privé de création."]};const languages=["en","es","fr"];const pref="merswel-home-language";const select=document.getElementById("language");const localize=(code,save)=>{const i=Math.max(0,languages.indexOf(code));document.documentElement.lang=languages[i];select.value=languages[i];for(const node of document.querySelectorAll("[data-i]"))node.textContent=copy[node.dataset.i][i];document.getElementById("email").placeholder=copy.email[i];activateBrandWords();if(save){try{localStorage.setItem(pref,languages[i]);}catch{}}};let first="en";try{first=localStorage.getItem(pref)||first;}catch{}localize(first,false);select.addEventListener("change",()=>localize(select.value,true));document.getElementById("reset-lang").addEventListener("click",()=>{try{localStorage.removeItem(pref);}catch{}localize("en",false);});for(const b of document.querySelectorAll("[data-open]"))b.addEventListener("click",()=>document.getElementById(b.dataset.open).showModal());
+
+// Link only the brand word, not email addresses or pre-existing controls.
+function activateBrandWords(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[]; let n;
+ while(n=w.nextNode()){
+  if(!n.parentElement?.closest("a, button, select, option, script, style, textarea, .sr") && /\bMerswel\b/.test(n.data)) nodes.push(n);
+ }
+ for(const el of nodes){
+  const f=document.createDocumentFragment();
+  el.data.split(/(\bMerswel\b)/g).forEach((part,i)=>{
+   if(i%2===0){f.append(document.createTextNode(part));return;}
+   const a=document.createElement("a");a.className="activated-brand";a.href="#top";a.textContent=part;f.append(a);
+  });
+  el.parentNode?.replaceChild(f,el);
+ }
+}
+document.addEventListener("click",event=>{
+ const a=event.target.closest?.(".activated-brand");
+ if(a && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey){
+  a.closest("dialog[open]")?.close();
+  document.getElementById("top")?.focus({preventScroll:true});
+ }
+});
+
+
+
+/* Bounded gust. Wheel/touch input adds force; drag brings the layers back. */
+(function containedDust(){
+ const motion=matchMedia("(prefers-reduced-motion: reduce)");
+ const planes=[...document.querySelectorAll(".dust-local")];
+ if(!planes.length)return;
+ const root=document.documentElement;
+ let raf=0,lastAt=0,lastInput=-Infinity,lastScroll=window.scrollY,touchY=null,force=0,offset=0;
+ const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ function sync(){
+  root.classList.toggle("dust-paused",motion.matches);
+  if(motion.matches){force=offset=0;write();}
+ }
+ motion.addEventListener?.("change",sync);sync();
+ function write(){
+   for(const layer of planes){
+    for(const [k,v] of [["--gust-mid-x",offset*.16],["--gust-mid-y",-offset*.47],["--gust-near-x",offset*.37],["--gust-near-y",-offset]])layer.style.setProperty(k,v.toFixed(1)+"px");
+    layer.classList.toggle("is-scrolling",Math.abs(offset)>6);
+   }
+ }
+ function render(now){
+  raf=0;
+  if(motion.matches)return;
+  const dt=clamp(lastAt?(now-lastAt)/1000:.016,.008,.055);lastAt=now;
+  force*=Math.exp(-dt/.47);
+  offset+=(force-offset)*(1-Math.exp(-dt/.14));
+  if(Math.abs(offset)+Math.abs(force)<.55){force=offset=0;lastAt=0;write();return;}
+  write();raf=requestAnimationFrame(render);
+ }
+ function push(delta){
+  if(motion.matches||!Number.isFinite(delta)||Math.abs(delta)<1)return;
+  force=clamp(force+clamp(delta,-108,108)*.78,-95,95);
+  if(!raf){lastAt=0;raf=requestAnimationFrame(render);}
+ }
+ window.addEventListener("wheel",e=>{
+  if(e.ctrlKey||document.querySelector("dialog[open]"))return;
+  lastInput=performance.now();
+  push(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1));
+ },{passive:true});
+ window.addEventListener("touchstart",e=>{touchY=e.touches.length===1?e.touches[0].clientY:null;},{passive:true});
+ window.addEventListener("touchmove",e=>{
+  if(e.touches.length!==1||touchY===null||document.querySelector("dialog[open]"))return;
+  const y=e.touches[0].clientY, delta=touchY-y;touchY=y;lastInput=performance.now();push(delta*2.35);
+ },{passive:true});
+ window.addEventListener("scroll",()=>{
+  const now=window.scrollY,delta=now-lastScroll;lastScroll=now;
+  if(performance.now()-lastInput>135)push(delta*.85);
+ },{passive:true});
+})();
+
+/* Close explicitly, so this works without form submission in embedded viewers. */
+document.addEventListener("click",(event)=>{
+ const close=event.target.closest?.("[data-dialog-close]");
+ if(close)close.closest("dialog[open]")?.close();
+});
+
+document.querySelector('footer a[href="#media-center"]')?.addEventListener("click",()=>{
+ document.getElementById("explore-guide")?.focus({preventScroll:true});
+});
+
+/* Both entry buttons use the same in-scene dialog. No authentication or network. */
+(function studioEntry(){
+ const panel=document.getElementById("start-panel");
+ if(!panel?.classList.contains("entry-scene"))return;
+ const title=panel.querySelectorAll("[data-entry-title]");
+ const copy=panel.querySelectorAll("[data-entry-copy]");
+ const switches=panel.querySelectorAll("[data-entry-switch]");
+ let returnTo=null;
+ function view(mode){
+  for(const h of title)h.hidden=h.dataset.entryTitle!==mode;
+  for(const paragraph of copy)paragraph.hidden=paragraph.dataset.entryCopy!==mode;
+  for(const button of switches)button.setAttribute("aria-pressed",String(button.dataset.entrySwitch===mode));
+ }
+ for(const trigger of document.querySelectorAll("[data-entry-open]"))trigger.addEventListener("click",()=>{
+  returnTo=trigger;view(trigger.dataset.entryOpen);
+  if(!panel.open)panel.showModal();
+  panel.querySelector("[data-dialog-close]")?.focus({preventScroll:true});
+ });
+ for(const button of switches)button.addEventListener("click",()=>view(button.dataset.entrySwitch));
+ panel.addEventListener("close",()=>{
+  if(returnTo?.isConnected && document.activeElement?.id!=="top")returnTo.focus({preventScroll:true});
+  returnTo=null;
+ });
+})();
+
+/* The first visit reveals the studio; return visits are instant. */
+(function qlokEntrance(){
+ const studio=document.getElementById("studio-panel");
+ if(!studio)return;
+ const motion=matchMedia("(prefers-reduced-motion: reduce)");
+ const key="merswel-qlok-iris-v1";
+ let seen=false,timer=0;
+ try{seen=localStorage.getItem(key)==="1";}catch{}
+ function open(){
+   const first=!seen;
+   if(first){
+     seen=true;
+     try{localStorage.setItem(key,"1");}catch{}
+   }
+   if(first&&!motion.matches){
+     studio.dataset.iris="opening";
+     clearTimeout(timer);timer=setTimeout(()=>delete studio.dataset.iris,850);
+   }else delete studio.dataset.iris;
+   studio.showModal();
+ }
+ for(const trigger of document.querySelectorAll("[data-qlok-enter]"))trigger.addEventListener("click",open);
+ studio.addEventListener("close",()=>{clearTimeout(timer);delete studio.dataset.iris;});
+})();

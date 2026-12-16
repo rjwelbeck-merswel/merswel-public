@@ -1,0 +1,53 @@
+@view-transition { navigation: auto; }
+:root { background:#000; }
+:root::view-transition-group(root) { animation-duration: 450ms; }
+:root::view-transition-old(root),:root::view-transition-new(root){animation-duration:450ms;animation-timing-function:cubic-bezier(.18,.62,.25,1);animation-fill-mode:both;mix-blend-mode:normal}
+:root[data-spatial-direction="left"]::view-transition-old(root){animation-name:ms-exit-right}
+:root[data-spatial-direction="left"]::view-transition-new(root){animation-name:ms-enter-left}
+:root[data-spatial-direction="right"]::view-transition-old(root){animation-name:ms-exit-left}
+:root[data-spatial-direction="right"]::view-transition-new(root){animation-name:ms-enter-right}
+@keyframes ms-exit-right{to{transform:perspective(1600px) translateX(88%) rotateY(-8deg);opacity:.28}}
+@keyframes ms-exit-left{to{transform:perspective(1600px) translateX(-88%) rotateY(8deg);opacity:.28}}
+@keyframes ms-enter-left{from{transform:perspective(1600px) translateX(-86%) rotateY(8deg);opacity:.44}}
+@keyframes ms-enter-right{from{transform:perspective(1600px) translateX(86%) rotateY(-8deg);opacity:.44}}
+.dust-local,.qlok-motes,.merswel-game-motes{view-transition-name:merswel-dust}
+:root::view-transition-group(merswel-dust){animation-duration:450ms;z-index:3;pointer-events:none}
+:root::view-transition-old(merswel-dust),:root::view-transition-new(merswel-dust){animation-duration:450ms;mix-blend-mode:normal;pointer-events:none}
+[data-spatial-prepan] body{animation:ms-prepan .32s ease-out both}
+[data-spatial-prepan="left"]{--spatial-prepan:1%}
+[data-spatial-prepan="right"]{--spatial-prepan:-1%}
+@keyframes ms-prepan{to{transform:translateX(var(--spatial-prepan))}}
+.merswel-spatial-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;color:#ffdfa0}
+.merswel-spatial-toolbar a,.merswel-spatial-toolbar button{font:inherit;color:#ffe6b2;background:#1c1209;border:1px solid #997544;border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.merswel-spatial-toolbar :focus-visible{outline:2px solid #ffe6a8;outline-offset:4px}
+.merswel-game-room{position:relative;min-height:100svh;margin:0;overflow-x:hidden;background:radial-gradient(ellipse at 95% 35%,#44100b,transparent 57%),#000;color:#fff4dd;font:1rem/1.5 system-ui,sans-serif}
+.merswel-game-room main{max-width:1150px;padding:clamp(24px,6vw,86px);margin:auto}
+.merswel-game-room h1{font:700 clamp(2.6rem,8vw,6.2rem)/1 Georgia,serif;color:#f5cf83;margin:.28em 0}
+.merswel-game-room img{display:block;width:100%;max-height:460px;object-fit:cover;aspect-ratio:16/9;border-radius:18px;border:1px solid #bc7840;box-shadow:0 35px 65px -50px #ffad52}
+.merswel-game-room .rooms-note{color:#f2bd7d;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
+.merswel-game-motes{position:fixed;inset:0;pointer-events:none;z-index:2}
+.merswel-game-motes::before{content:"";position:absolute;left:5%;top:5%;width:3px;height:3px;border-radius:50%;background:#ffc66c;box-shadow:19vw 11vh #b4804b,39vw 29vh #dc9a56,63vw 14vh #f8c66c,84vw 43vh #c57748,3vw 69vh #e79043,59vw 71vh #f6c474,90vw 81vh #da733c;animation:ms-dust 12s ease-in-out infinite alternate}
+@keyframes ms-dust{to{transform:translate(9px,-16px)}}
+@media(prefers-reduced-motion:reduce){:root::view-transition-group(*),:root::view-transition-old(*),:root::view-transition-new(*){animation:none!important}.merswel-game-motes::before,[data-spatial-prepan] body{animation:none}}
+:root[data-spatial-direction="down"]::view-transition-old(root){animation-name:ms-exit-up}
+:root[data-spatial-direction="down"]::view-transition-new(root){animation-name:ms-enter-down}
+:root[data-spatial-direction="up"]::view-transition-old(root){animation-name:ms-exit-down}
+:root[data-spatial-direction="up"]::view-transition-new(root){animation-name:ms-enter-up}
+@keyframes ms-exit-up{to{transform:perspective(1600px) translateY(-88%) rotateX(7deg);opacity:.3}}
+@keyframes ms-enter-down{from{transform:perspective(1600px) translateY(86%) rotateX(-7deg);opacity:.5}}
+@keyframes ms-exit-down{to{transform:perspective(1600px) translateY(88%) rotateX(-7deg);opacity:.3}}
+@keyframes ms-enter-up{from{transform:perspective(1600px) translateY(-86%) rotateX(7deg);opacity:.5}}
+[data-spatial-prepan="down"] body,[data-spatial-prepan="up"] body{animation-name:ms-prepan-vertical}
+[data-spatial-prepan="down"]{--spatial-prepan:-1%}
+[data-spatial-prepan="up"]{--spatial-prepan:1%}
+@keyframes ms-prepan-vertical{to{transform:translateY(var(--spatial-prepan))}}
+:root[data-spatial-motion="off"] :is(.dust-local,.qlok-motes,.merswel-game-motes){display:none}
+.merswel-settings-room{background:radial-gradient(ellipse at 0 0,#3d210b,transparent 47%),radial-gradient(ellipse at 100% 43%,#370d0b,transparent 48%),#000}
+.merswel-settings-panel{padding:clamp(18px,4vw,35px);margin:1.3rem 0;border:1px solid #785431;border-radius:18px;background:#110a06bd;box-shadow:0 36px 50px -46px #e2a147}
+.merswel-settings-panel h2{margin:0;color:#ffe3ac}
+.merswel-setting{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:1rem 0;border-bottom:1px solid #4b301c;cursor:pointer}
+.merswel-setting small{display:block;color:#e6ccad;margin-top:4px}
+.merswel-setting input{accent-color:#edbc6d;inline-size:1.35rem;block-size:1.35rem;flex:none}
+.merswel-settings-panel details{padding:.72rem 0;border-bottom:1px solid #4b301c}
+.merswel-settings-panel summary{cursor:pointer;color:#ffe3ac}
+.merswel-settings-panel :focus-visible{outline:2px solid #ffe6a8;outline-offset:4px}
