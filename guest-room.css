@@ -1,0 +1,17 @@
+/* These layers remain outside either motion panel. */
+body::before{position:fixed}
+.guest-set{position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(0deg,#000 0%,#0009 26%,transparent 60%),linear-gradient(90deg,#000e,#000b 33%,#0003 83%),url("/Merswel-Approved-Parked-Hero.webp") 57% 47%/cover no-repeat;
+}
+.guest-set.guest-dust{background:none;z-index:3;overflow:hidden}
+.guest-set .dust-local{view-transition-name:none}
+.guest-set .dust-plane{position:absolute;inset:0;view-transition-name:none}
+[data-guest-room]{position:relative;overflow:clip;min-height:100svh}
+[data-room-panel][hidden]{display:none!important}
+[data-room-panel]{min-height:100svh}
+[data-room-panel].room-leaving{position:absolute;inset:0 0 auto;pointer-events:none;z-index:1}
+[data-room-panel].guest-media{padding:clamp(1rem,5vw,4rem);position:relative}
+[data-room-panel].guest-media.room-leaving{position:absolute}
+.guest-media>main{width:min(100%,68rem);margin:auto;min-height:100vh}
+.guest-media img{display:block;width:min(100%,56rem);max-height:75vh;object-fit:cover;border-radius:1.25rem;border:1px solid #d0a561}
+.guest-media h1{font:700 clamp(2.5rem,7vw,5.5rem)/1 Georgia,serif;color:#f6d18a}

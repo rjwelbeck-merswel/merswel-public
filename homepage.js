@@ -32,16 +32,16 @@ document.addEventListener("click",event=>{
  const planes=[...document.querySelectorAll(".dust-local")];
  if(!planes.length)return;
  const root=document.documentElement;
- let raf=0,lastAt=0,lastInput=-Infinity,lastScroll=window.scrollY,touchY=null,force=0,offset=0;
+ let raf=0,lastAt=0,lastInput=-Infinity,lastScroll=window.scrollY,touchY=null,force=0,offset=0,cross=0,crossOffset=0;
  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
  function sync(){
   root.classList.toggle("dust-paused",motion.matches);
-  if(motion.matches){force=offset=0;write();}
+  if(motion.matches){force=offset=cross=crossOffset=0;write();}
  }
  motion.addEventListener?.("change",sync);sync();
  function write(){
    for(const layer of planes){
-    for(const [k,v] of [["--gust-mid-x",offset*.16],["--gust-mid-y",-offset*.47],["--gust-near-x",offset*.37],["--gust-near-y",-offset]])layer.style.setProperty(k,v.toFixed(1)+"px");
+    for(const [k,v] of [["--gust-mid-x",offset*.16+crossOffset*.45],["--gust-mid-y",-offset*.47],["--gust-near-x",offset*.37+crossOffset],["--gust-near-y",-offset]])layer.style.setProperty(k,v.toFixed(1)+"px");
     layer.classList.toggle("is-scrolling",Math.abs(offset)>6);
    }
  }
@@ -49,9 +49,10 @@ document.addEventListener("click",event=>{
   raf=0;
   if(motion.matches)return;
   const dt=clamp(lastAt?(now-lastAt)/1000:.016,.008,.055);lastAt=now;
-  force*=Math.exp(-dt/.47);
+  force*=Math.exp(-dt/.47);cross*=Math.exp(-dt/.31);
+  crossOffset+=(cross-crossOffset)*(1-Math.exp(-dt/.11));
   offset+=(force-offset)*(1-Math.exp(-dt/.14));
-  if(Math.abs(offset)+Math.abs(force)<.55){force=offset=0;lastAt=0;write();return;}
+  if(Math.abs(offset)+Math.abs(force)+Math.abs(cross)+Math.abs(crossOffset)<.55){force=offset=cross=crossOffset=0;lastAt=0;write();return;}
   write();raf=requestAnimationFrame(render);
  }
  function push(delta){
@@ -59,6 +60,12 @@ document.addEventListener("click",event=>{
   force=clamp(force+clamp(delta,-108,108)*.78,-95,95);
   if(!raf){lastAt=0;raf=requestAnimationFrame(render);}
  }
+ window.addEventListener("merswel-room-jump",()=>{lastInput=performance.now();});
+ window.addEventListener("merswel-room-gust",e=>{
+  if(motion.matches||![-1,1].includes(e.detail))return;
+  cross=e.detail*30;
+  if(!raf){lastAt=0;raf=requestAnimationFrame(render);}
+ });
  window.addEventListener("wheel",e=>{
   if(e.ctrlKey||document.querySelector("dialog[open]"))return;
   lastInput=performance.now();
