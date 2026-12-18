@@ -199,8 +199,8 @@ body:has(.guest-home:not([hidden]) .night-home-stage)>.guest-set{display:none}
 @keyframes city-tree-breeze{0%,100%{transform:rotate(.04deg) translateX(.03cqw)}34%{transform:rotate(1.19deg) translateX(.21cqw)}68%{transform:rotate(-.41deg) translateX(-.075cqw)}}
 /* The car uses pixels from the previous view of this same scene. */
 </style><style>
-.city-apartment{left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:12%;background:#1a100c;box-shadow:inset 0 0 .13rem #070506;animation:city-apartment-cycle var(--t) var(--delay) linear infinite}
-@keyframes city-apartment-cycle{0%,27%,85%,100%{opacity:.04}28%,81%{opacity:.86}43%,45%{opacity:.79}82%{opacity:.19}}
+.city-apartment{left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:12%;background:#1a100c;box-shadow:inset 0 0 .13rem #070506;opacity:0;transition:opacity .66s ease-in-out}
+.city-apartment[data-dimmed]{opacity:.72}
 .city-window-reflect{inset:30% 10% 23% 22%;background:radial-gradient(ellipse 12% 14% at 78% 21%,#fbc57d9a,transparent 97%),radial-gradient(ellipse 23% 11% at 63% 91%,#b9623d8a,transparent 98%);mix-blend-mode:screen;animation:city-light-wash 40s ease-in-out -14s infinite}
 @keyframes city-light-wash{0%,100%{opacity:.03;transform:translateX(-3%)}34%{opacity:.34;transform:translateX(2%)}70%{opacity:.10;transform:translateX(5%)}}
 .city-sky-beam{left:64%;bottom:66%;width:26%;height:48%;transform-origin:55% 97%;background:conic-gradient(from -16deg at 55% 97%,transparent 0deg,#edbb8155 9deg,transparent 18deg 360deg);filter:blur(5px);mix-blend-mode:screen;animation:city-night-sweep 49s ease-in-out -11s infinite}

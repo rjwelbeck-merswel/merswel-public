@@ -249,3 +249,31 @@ requestAnimationFrame(()=>{const plaza=document.querySelector(".lens-scroll");if
  reset();
 
 })();
+
+/* Start with the photographed skyline lit. Only one window briefly dims. */
+(function skylineWindows(){
+ const layer=document.querySelector(".city-ambient");
+ if(!layer)return;
+ const windows=[...layer.querySelectorAll(".city-apartment")];
+ if(windows.length<2)return;
+ const preference=matchMedia("(prefers-reduced-motion: reduce)");
+ let last=-1, dimmed=null, timer=0;
+ const delay=(min,max)=>min+Math.random()*(max-min);
+ const available=()=>!preference.matches&&!document.hidden&&!layer.hasAttribute("data-idle")&&!layer.closest("[inert]")&&!document.querySelector("dialog[open]");
+ const light=()=>{
+  if(dimmed){dimmed.removeAttribute("data-dimmed");dimmed=null;}
+ };
+ function queue(wait){clearTimeout(timer);timer=setTimeout(dim,wait);}
+ function dim(){
+  if(preference.matches)return;
+  if(!available()){queue(delay(5000,10500));return;}
+  const options=windows.map((_,i)=>i).filter(i=>i!==last);
+  last=options[Math.floor(Math.random()*options.length)];
+  dimmed=windows[last];dimmed.setAttribute("data-dimmed","");
+  timer=setTimeout(()=>{light();queue(delay(5700,18000));},delay(2300,4300));
+ }
+ function reset(){clearTimeout(timer);light();if(!preference.matches)queue(delay(4300,12200));}
+ preference.addEventListener?.("change",reset);
+ document.addEventListener("visibilitychange",reset);
+ reset();
+})();
