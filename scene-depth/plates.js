@@ -1,5 +1,5 @@
 "use strict";
-const SHAPES={"skyline":[[[0,330],[105,302],[182,308],[267,283],[319,284],[349,266],[394,269],[408,256],[437,258],[464,266],[471,252],[508,262],[549,256],[553,247],[581,247],[590,275],[604,276],[608,173],[672,148],[674,305],[707,322],[712,212],[787,207],[807,228],[856,241],[867,177],[900,166],[936,171],[951,204],[987,207],[1032,219],[1041,149],[1055,118],[1067,82],[1084,73],[1100,66],[1117,69],[1129,82],[1147,109],[1151,199],[1166,215],[1175,281],[1204,336],[1228,327],[1234,232],[1272,226],[1317,232],[1323,195],[1349,173],[1352,124],[1357,124],[1362,162],[1380,163],[1381,122],[1385,122],[1391,172],[1413,183],[1421,284],[1442,282],[1457,242],[1478,249],[1495,196],[1519,181],[1549,190],[1564,251],[1598,240],[1604,221],[1710,211],[1715,290],[1731,294],[1753,347],[1770,352],[1777,332],[1813,337],[1816,282],[1875,272],[1909,301],[1914,304],[1914,822],[0,822]]],"storefronts":[[[0,478],[84,431],[146,417],[185,406],[222,402],[339,401],[377,398],[469,390],[550,388],[681,400],[727,398],[848,401],[962,406],[1085,400],[1165,394],[1267,392],[1395,386],[1470,384],[1519,354],[1572,350],[1639,369],[1720,350],[1765,365],[1811,380],[1850,396],[1914,395],[1914,655],[0,655]]],"street":[[[0,655],[1914,655],[1914,720],[0,720]]],"water":[[[1855,720],[1914,720],[1914,779],[1893,772],[1881,761],[1866,748]]],"foreground":[[[0,720],[1914,720],[1914,822],[0,822]],[[0,180],[27,178],[44,184],[53,177],[72,188],[93,195],[113,176],[137,172],[154,185],[148,204],[175,217],[173,229],[157,237],[196,229],[209,249],[189,264],[178,300],[184,318],[166,344],[152,356],[132,388],[113,401],[106,426],[107,449],[92,467],[108,480],[92,516],[70,535],[42,590],[18,612],[0,631]],[[0,637],[12,637],[26,648],[45,651],[50,665],[40,675],[34,696],[22,720],[0,720]]],"screens":[[[190,404],[318,414],[318,494],[190,493]],[[905,333],[964,345],[964,378],[905,370]],[[1573,303],[1630,321],[1630,357],[1573,345]],[[1573,382],[1766,428],[1765,504],[1574,493]]]};
+const SHAPES={"skyline":[[[0,330],[105,302],[182,308],[267,283],[319,284],[349,266],[394,269],[408,256],[437,258],[464,266],[471,252],[508,262],[549,256],[553,247],[581,247],[590,275],[604,276],[608,173],[672,148],[674,305],[707,322],[712,212],[787,207],[807,228],[856,241],[867,177],[900,166],[936,171],[951,204],[987,207],[1032,219],[1041,149],[1055,118],[1067,82],[1084,73],[1100,66],[1117,69],[1129,82],[1147,109],[1151,199],[1166,215],[1175,281],[1204,336],[1228,327],[1234,232],[1272,226],[1317,232],[1323,195],[1349,173],[1352,124],[1357,124],[1362,162],[1380,163],[1381,122],[1385,122],[1391,172],[1413,183],[1421,284],[1442,282],[1457,242],[1478,249],[1495,196],[1519,181],[1549,190],[1564,251],[1598,240],[1604,221],[1710,211],[1715,290],[1731,294],[1753,347],[1770,352],[1777,332],[1813,337],[1816,282],[1875,272],[1909,301],[1914,304],[1914,822],[0,822]]],"storefronts":[[[0,478],[84,431],[146,417],[185,406],[222,402],[339,401],[377,398],[469,390],[550,388],[681,400],[727,398],[848,401],[962,406],[1085,400],[1165,394],[1267,392],[1395,386],[1470,384],[1519,354],[1572,350],[1639,369],[1720,350],[1765,365],[1811,380],[1850,396],[1914,395],[1914,655],[0,655]]],"street":[[[0,655],[1914,655],[1914,720],[0,720]],[[1287,595],[1370,593],[1413,602],[1444,620],[1471,653],[1479,661],[1303,661],[1325,637],[1328,627],[1313,613]]],"water":[[[1855,720],[1914,720],[1914,779],[1893,772],[1881,761],[1866,748]]],"foreground":[[[0,720],[1914,720],[1914,822],[0,822]],[[0,180],[27,178],[44,184],[53,177],[72,188],[93,195],[113,176],[137,172],[154,185],[148,204],[175,217],[173,229],[157,237],[196,229],[209,249],[189,264],[178,300],[184,318],[166,344],[152,356],[132,388],[113,401],[106,426],[107,449],[92,467],[108,480],[92,516],[70,535],[42,590],[18,612],[0,631]],[[0,637],[12,637],[26,648],[45,651],[50,665],[40,675],[34,696],[22,720],[0,720]]],"screens":[[[190,404],[318,414],[318,494],[190,493]],[[905,333],[964,345],[964,378],[905,370]],[[1573,303],[1630,321],[1630,357],[1573,345]],[[1573,382],[1766,428],[1765,504],[1574,493]]],"rail":[[[405,378],[464,379],[503,381],[558,386],[627,387],[693,388],[755,385],[817,383],[817,392],[760,396],[692,397],[626,395],[556,394],[492,391],[446,388],[405,386]]],"train":[[[502,375],[509,362],[518,357],[613,358],[629,360],[639,357],[743,358],[752,362],[760,376],[760,389],[749,392],[640,392],[628,390],[613,392],[514,390],[505,386]]]};
 const GOLD="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 145\" preserveAspectRatio=\"none\" focusable=\"false\" aria-hidden=\"true\"><defs>\n<linearGradient id=\"skyline-feature-fill\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#1a0d08\" stop-opacity=\".66\"/><stop offset=\".63\" stop-color=\"#48250e\" stop-opacity=\".83\"/><stop offset=\"1\" stop-color=\"#1b0e0a\" stop-opacity=\".73\"/></linearGradient>\n<linearGradient id=\"skyline-feature-gold\"><stop stop-color=\"#d19a44\" stop-opacity=\".18\"/><stop offset=\".47\" stop-color=\"#ffd88d\"/><stop offset=\"1\" stop-color=\"#e6a74e\" stop-opacity=\".44\"/></linearGradient>\n<pattern id=\"skyline-feature-lines\" width=\"3\" height=\"5\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 4.5h3\" stroke=\"#ffdd92\" stroke-opacity=\".2\" stroke-width=\".56\"/></pattern>\n<clipPath id=\"skyline-feature-clip\"><path d=\"M2 19 297 3 297 123 2 142Z\"/></clipPath>\n</defs><path d=\"M2 19 297 3 297 123 2 142Z\" fill=\"url(#skyline-feature-fill)\" stroke=\"#ffdc95\" stroke-width=\"2\"/>\n<g clip-path=\"url(#skyline-feature-clip)\"><path d=\"M-18 126C49 117 76 96 128 74S227 64 320 3m-338 128C49 119 76 105 128 84S227 70 320 19m-338 120C49 123 76 115 128 94S227 77 320 35m-338 108C49 126 76 124 128 103S227 83 320 51\" stroke=\"url(#skyline-feature-gold)\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M2 19 297 3 297 123 2 142Z\" fill=\"url(#skyline-feature-lines)\"/></g></svg>";
 const META=[
  ["sky","Sky","Open sky and moon. This is a static plane; no effect has been baked into it."],
@@ -8,7 +8,9 @@ const META=[
  ["street","Street","The straight two-lane foreground, isolated from curb to curb. Its centerline is a fixed horizontal guide for later animation."],
  ["water","Canal water","Only the visible canal and its existing photo reflections. No gradient, animation, or simulated water."],
  ["foreground","Foreground","The nearer foliage, rocks, and dark grass that obscure portions of the road and city."],
- ["screens","Projection surfaces","The existing colored screen artwork and the static gold skyline sign. No ripple or glow animation."]
+ ["screens","Projection surfaces","The existing colored screen artwork and the static gold skyline sign. No ripple or glow animation."],
+ ["rail","Skyline rail","The visible track and viaduct behind the storefronts. Paint a clean track behind the train before the motion pass."],
+ ["train","Train","The two-car train isolated from the track, held still for review."]
 ];
 const canvas=document.getElementById("scene"), out=canvas.getContext("2d",{willReadFrequently:true});
 const controls=document.getElementById("controls"), label=document.getElementById("layer-name"), note=document.getElementById("layer-note"), save=document.getElementById("export");
@@ -16,14 +18,14 @@ const create=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height
 const decode=async(src)=>{const i=new Image();i.src=src;await i.decode();return i;};
 const fillPath=(ctx,points)=>{ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();};
 async function init(){
- const photo=await decode("/merswel-straight-road.png"),w=photo.naturalWidth,h=photo.naturalHeight;
+ const photo=await decode("/merswel-parking-rail.png"),w=photo.naturalWidth,h=photo.naturalHeight;
  if(w!==1913||h!==822)throw Error("The approved master no longer matches the registered layers.");
  canvas.width=w;canvas.height=h;
  const master=create(w,h), mc=master.getContext("2d",{willReadFrequently:true});
  mc.drawImage(photo,0,0);
  const pixels=mc.getImageData(0,0,w,h).data;
  const owners=new Uint8Array(w*h), masks=create(w,h), ctx=masks.getContext("2d",{willReadFrequently:true});
- for(const key of ["skyline","storefronts","street","screens","foreground","water"]){
+ for(const key of ["skyline","storefronts","street","rail","train","screens","foreground","water"]){
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.scale(w/1914,1);ctx.fillStyle="#fff";
   for(const shape of SHAPES[key])fillPath(ctx,shape);
   const map=ctx.getImageData(0,0,w,h).data, id=META.findIndex(x=>x[0]===key);
@@ -65,7 +67,7 @@ async function init(){
   else out.drawImage(sheets[META.findIndex(m=>m[0]===key)],0,0);
   const info=META.find(m=>m[0]===key);
   label.textContent=info?info[1]:(key==="reference"?"Approved still":"Reassembled scene");
-  note.textContent=info?info[2]:(key==="reference"?"Static reference for the latest approved look.":"All seven layers stacked in their original positions. The original photo pixels match the approved still.");
+  note.textContent=info?info[2]:(key==="reference"?"Static reference for the latest approved look.":"All nine layers stacked in their original positions. The original photo pixels match the approved still.");
   canvas.setAttribute("aria-label",label.textContent);
   for(const b of controls.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.layer===key));
   save.disabled=!info;
@@ -83,6 +85,6 @@ async function init(){
   },"image/png");
  });
  render("all");
- window.depthReview={sourceMatch,roadGuide:{x0:0,x1:w-1,y:686},dimensions:[w,h],counts:Object.fromEntries(META.map((m,i)=>[m[0],counts[i]])),exportPlate:key=>sheets[META.findIndex(m=>m[0]===key)]?.toDataURL("image/png")};
+ window.depthReview={sourceMatch,roadGuide:{x0:0,x1:w-1,y:686},dimensions:[w,h],parkingGuide:{x:1380,fromY:686,toY:611},railGuide:{x0:406,x1:817,y:386},counts:Object.fromEntries(META.map((m,i)=>[m[0],counts[i]])),exportPlate:key=>sheets[META.findIndex(m=>m[0]===key)]?.toDataURL("image/png")};
 }
 init().catch(err=>{note.textContent="The layer review could not load. The approved homepage still is unchanged.";console.error(err);});
