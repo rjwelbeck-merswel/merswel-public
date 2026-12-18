@@ -9,10 +9,10 @@
 This is the platform default until the owner selects a different space theme. A supporting hue may appear in real imagery only where it complements the palette. Don’t assign blue or green as default halo or navigation colors. Use warm, faint gold and deep red glows rather than rainbow lighting, and don’t communicate state through color alone.
 
 ## Explore and motion
-- Merswel Home is one cinematic night city, not a hero plus a separate Explore section. Keep the logo, language, sign-in, headline and Get started inside the scene frame. Trending rotates in a glass screen paired with the FAQ display; Media Center remains a separate destination, linked in the footer.
-- Use one continuous Texas-inspired coastal scene with four accessible HTML signs positioned on the buildings: Studio, Build, Shop, Play. Match the header wordmark’s serif lettering and metallic-gold mark; use real keyboard-focusable links. Mobile visitors can swipe the plaza rather than relying on a duplicate button row.
+- Merswel Home is one cinematic night city, not a hero plus a separate Explore section. Keep the logo, language, sign-in, headline and Get started inside the scene frame. Trending and FAQ use equally sized glass reels. The Trending reel opens a guest pop-up with Shop and Play; Media Center stays in the footer.
+- Use one continuous Texas-inspired coastal scene with four accessible HTML signs positioned on the buildings: Studio, Build, Shop, Play. Match the header’s gold serif lettering without repeating its M emblem. On signup, storefronts are labels, not links, with brief mouse-hover descriptions. Mobile visitors can swipe the plaza.
 - Keep imagery cinematic rather than mascot-like. Mobile users can pan the same scene; do not split it into disconnected scenes.
-- The still artwork is an illustrated first pass. Any later motion must be nonessential, quiet, and respect reduced-motion preferences. Avoid continuous decorative motion without an accessible way to pause it.
+- The still artwork is an illustrated first pass. Any later motion must be nonessential, quiet, and respect reduced-motion preferences. The reels follow the device’s reduced-motion preference, which shows their entries without animation.
 - Clearly label previews and separate attempted design direction from released product functionality.
 
 ## Wide city composition
