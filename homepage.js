@@ -219,3 +219,6 @@ document.querySelector('footer a[href="#media-center"]')?.addEventListener("clic
   });
  }
 })();
+
+/* Start mobile in front of the plaza; leave it freely pannable afterward. */
+requestAnimationFrame(()=>{const plaza=document.querySelector(".lens-scroll");if(plaza&&plaza.scrollWidth>plaza.clientWidth)plaza.scrollLeft=(plaza.scrollWidth-plaza.clientWidth)/2;});

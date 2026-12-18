@@ -14,3 +14,8 @@ This is the platform default until the owner selects a different space theme. A 
 - Keep imagery cinematic rather than mascot-like. Mobile users can pan the same scene; do not split it into disconnected scenes.
 - The still artwork is an illustrated first pass. Any later motion must be nonessential, quiet, and respect reduced-motion preferences. Avoid continuous decorative motion without an accessible way to pause it.
 - Clearly label previews and separate attempted design direction from released product functionality.
+
+## Wide city composition
+- Treat the whole landscape as the subject. The four destination buildings belong in the middle distance, with room for the city, coast, sky and countryside around them.
+- Header and footer sit inside the same scene frame. Blend visual edges instead of using a hard divider.
+- A skyline surface and a separate street surface can carry future projected artwork. These layers are presentational, not a live ad service, and should never outrank the four navigation signs.
