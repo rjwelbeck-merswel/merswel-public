@@ -19,3 +19,7 @@ This is the platform default until the owner selects a different space theme. A 
 - Keep the four storefronts centered, with a close skyline rising behind and around them. Keep incidental streets, water, and sky subordinate. Check storefronts, cars, trucks, people, and arcade cabinets against each other for believable scale.
 - Header and footer sit inside the same scene frame. Blend visual edges instead of using a hard divider.
 - Leave a marquee projection wall on the far-right storefronts for future album, movie, or event art; smaller skyline panels should align with their building façades. These surfaces are presentational, not a live ad service, and should never outrank the four navigation signs.
+
+## Guest and signed-in branding
+
+The guest preview uses the chosen refined city in dry weather. Merswel is a fixed, readable architectural sign centered above the storefront roofline, with no duplicate corner logo. Keep the wet still as a separate future weather reference. When the signed-in shell is designed, place its wordmark in the top-left header instead; do not simulate or enable sign-in to show the move. An eventual Studio arrival can use the same city framing as an establishing shot.
