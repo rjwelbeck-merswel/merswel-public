@@ -54,10 +54,6 @@ async function init(){
    c.restore();
   }
  }finally{URL.revokeObjectURL(goldURL);}
- const roofURL=URL.createObjectURL(new Blob(["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"250\" height=\"62\" viewBox=\"0 0 250 62\"><defs><linearGradient id=\"metal\" x2=\"0\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop stop-color=\"#fff1be\"/><stop offset=\".47\" stop-color=\"#d3a457\"/><stop offset=\"1\" stop-color=\"#c48e4a\"/></linearGradient></defs><path fill=\"url(#metal)\" transform=\"translate(10 10) scale(1.28)\" d=\"M1 5Q5 6 10 3L17.7 20 25 3Q30 5 34 3Q31 6 31 9V25Q31 29 34 28Q31 31 24 29Q26 27 26 24V11L18 28H15L7 11V24Q7 28 11 28Q8 31 1 29Q4 27 4 24V10Q4 7 1 5Z\"/><text font-family=\"Georgia,serif\" font-size=\"49\" font-weight=\"700\" x=\"55\" y=\"49\" fill=\"#ebcb90\">erswel</text><path d=\"M17 56h193\" stroke=\"#a67c52\" stroke-opacity=\".53\"/></svg>"],{type:"image/svg+xml"}));
- try{const sign=await decode(roofURL),width=w*.143,height=width*62/250,x=w*.518-width/2,y=h*.486-height;
-  for(const c of [mc,contexts[2]]){c.save();c.filter="drop-shadow(0 1px 2px #120906)";c.drawImage(sign,x,y,width,height);c.restore();}
- }finally{URL.revokeObjectURL(roofURL);}
  const GROUPS=[
   ["background","Background","Sky and moon, city skyline, and the skyline projection surfaces."],
   ["middle-ground","Middle ground","The Studio, Build, Shop, and Play block, the rooftop Merswel name, the walkway, plaza, corner storefront, and parked cars."],
@@ -81,6 +77,10 @@ async function init(){
  let groupMatch=true;
  for(let k=0;k<grouped.length;k++)if(grouped[k]!==ref[k]){groupMatch=false;break;}
  if(!groupMatch)throw Error("The grouped plates do not match the approved composition.");
+ const roofURL=URL.createObjectURL(new Blob(["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"250\" height=\"62\" viewBox=\"0 0 250 62\"><defs><linearGradient id=\"metal\" x2=\"0\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop stop-color=\"#fff1be\"/><stop offset=\".47\" stop-color=\"#d3a457\"/><stop offset=\"1\" stop-color=\"#c48e4a\"/></linearGradient></defs><path fill=\"url(#metal)\" transform=\"translate(10 10) scale(1.28)\" d=\"M1 5Q5 6 10 3L17.7 20 25 3Q30 5 34 3Q31 6 31 9V25Q31 29 34 28Q31 31 24 29Q26 27 26 24V11L18 28H15L7 11V24Q7 28 11 28Q8 31 1 29Q4 27 4 24V10Q4 7 1 5Z\"/><text font-family=\"Georgia,serif\" font-size=\"49\" font-weight=\"700\" x=\"55\" y=\"49\" fill=\"#ebcb90\">erswel</text><path d=\"M17 56h193\" stroke=\"#a67c52\" stroke-opacity=\".53\"/></svg>"],{type:"image/svg+xml"}));
+ try{const sign=await decode(roofURL),width=w*.143,height=width*62/250,x=w*.518-width/2,y=h*.486-height;
+  for(const c of [mc,contexts[2],middle]){c.save();c.filter="drop-shadow(0 1px 2px #120906)";c.drawImage(sign,x,y,width,height);c.restore();}
+ }finally{URL.revokeObjectURL(roofURL);}
  const actions=[["all","All groups"],["reference","Approved still"],...GROUPS.map(m=>[m[0],m[1]])];
  const fineControls=document.getElementById("fine-controls");
  const entries=new Map([...META.map((m,i)=>[m[0],{info:m,plate:sheets[i]}]),...GROUPS.map((m,i)=>[m[0],{info:m,plate:sceneGroups[i]}])]);
