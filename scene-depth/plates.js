@@ -27,4 +27,10 @@ source.onload=()=>{
 };
 source.onerror=()=>{note.textContent='The waterfront artwork could not be loaded. Refresh to try again.'};
 save.onclick=()=>{if(current==='all')return;const filename='merswel-waterfront-'+current+'.png';canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png')};
-source.src='/merswel-waterfront-lite.webp';
+const priorView=new URLSearchParams(location.search).get('look')==='before';
+const versionLink=document.querySelector('[data-version-link]');
+if(versionLink){
+  versionLink.href=priorView?'/scene-depth/':'/scene-depth/?look=before';
+  versionLink.textContent=priorView?'View the material pass':'View before the material pass';
+}
+source.src=priorView?'/merswel-waterfront-lite.webp':'/merswel-waterfront-materials.webp';
