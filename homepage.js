@@ -230,4 +230,21 @@ requestAnimationFrame(()=>{const plaza=document.querySelector(".lens-scroll");if
  document.addEventListener("visibilitychange",sync);
  if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();}).observe(layer);
  sync();
+ const motion=matchMedia("(prefers-reduced-motion: reduce)");
+ const moments=["headlamp","studio-door","play-door"];
+ let timer=0,previous=-1;
+ const schedule=delay=>{clearTimeout(timer);timer=setTimeout(play,delay);};
+ function play(){
+  delete layer.dataset.moment;
+  if(motion.matches)return;
+  if(document.hidden||layer.hasAttribute("data-idle")||document.querySelector("dialog[open]")){schedule(9500);return;}
+  const candidates=moments.map((_,i)=>i).filter(i=>i!==previous);
+  previous=candidates[Math.floor(Math.random()*candidates.length)];
+  layer.dataset.moment=moments[previous];
+  schedule(19000+Math.random()*18000);
+ }
+ function reset(){clearTimeout(timer);delete layer.dataset.moment;if(!motion.matches)schedule(6900+Math.random()*5200);}
+ motion.addEventListener?.("change",reset);
+ reset();
+
 })();
