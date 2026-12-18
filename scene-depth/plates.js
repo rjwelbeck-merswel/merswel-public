@@ -55,34 +55,65 @@ async function init(){
    c.restore();
   }
  }finally{URL.revokeObjectURL(goldURL);}
- const actions=[["all","All layers"],["reference","Approved still"],...META.map(m=>[m[0],m[1]])];
+ const GROUPS=[
+  ["background","Background","Sky and moon, city skyline, and the skyline projection surfaces."],
+  ["middle-ground","Middle ground","The Studio, Build, Shop, and Play block, plus its plaza, display windows, and parked cars."],
+  ["foreground-group","Foreground","The straight road and curved driveway, the near trees and leaves, and the separate canal edge."]
+ ];
+ const sceneGroups=GROUPS.map(()=>create(w,h)), backdrop=sceneGroups[0].getContext("2d"), middle=sceneGroups[1].getContext("2d"), near=sceneGroups[2].getContext("2d");
+ backdrop.drawImage(sheets[0],0,0);backdrop.drawImage(sheets[1],0,0);
+ middle.drawImage(sheets[2],0,0);
+ for(const index of [3,4,5])near.drawImage(sheets[index],0,0);
+ // Assign projections at the distance of their building. These splits are outside the actual graphics.
+ const splitX=Math.round(w*1550/1914),leftX=Math.round(w*800/1914),splitY=375;
+ const copy=(ctx,x,y,ww,hh)=>ctx.drawImage(sheets[6],x,y,ww,hh,x,y,ww,hh);
+ copy(backdrop,leftX,0,splitX-leftX,h);
+ copy(backdrop,splitX,0,w-splitX,splitY);
+ copy(middle,0,0,leftX,h);
+ copy(middle,splitX,splitY,w-splitX,h-splitY);
+ const recheck=create(w,h), rr=recheck.getContext("2d",{willReadFrequently:true});
+ sceneGroups.forEach(g=>rr.drawImage(g,0,0));
+ rc.clearRect(0,0,w,h);sheets.forEach(s=>rc.drawImage(s,0,0));
+ const grouped=rr.getImageData(0,0,w,h).data, ref=rc.getImageData(0,0,w,h).data;
+ let groupMatch=true;
+ for(let k=0;k<grouped.length;k++)if(grouped[k]!==ref[k]){groupMatch=false;break;}
+ if(!groupMatch)throw Error("The grouped plates do not match the approved composition.");
+ const actions=[["all","All groups"],["reference","Approved still"],...GROUPS.map(m=>[m[0],m[1]])];
+ const fineControls=document.getElementById("fine-controls");
+ const entries=new Map([...META.map((m,i)=>[m[0],{info:m,plate:sheets[i]}]),...GROUPS.map((m,i)=>[m[0],{info:m,plate:sceneGroups[i]}])]);
+ function entryFor(key){
+  // The old 'foreground' key remains the individual foliage layer.
+  return entries.get(key);
+ }
  let current="all";
  function render(key){
   current=key;
   out.clearRect(0,0,w,h);
   if(key==="reference")out.drawImage(master,0,0);
-  else if(key==="all")sheets.forEach(s=>out.drawImage(s,0,0));
-  else out.drawImage(sheets[META.findIndex(m=>m[0]===key)],0,0);
-  const info=META.find(m=>m[0]===key);
+  else if(key==="all")sceneGroups.forEach(s=>out.drawImage(s,0,0));
+  else out.drawImage(entryFor(key).plate,0,0);
+  const info=entryFor(key)?.info;
   label.textContent=info?info[1]:(key==="reference"?"Approved still":"Reassembled scene");
-  note.textContent=info?info[2]:(key==="reference"?"Static reference for the latest approved look.":"All seven layers stacked in their original positions. The original photo pixels match the approved still.");
+  note.textContent=info?info[2]:(key==="reference"?"Static reference for the latest approved look.":"Background, Middle ground, and Foreground reassemble into the exact still. Individual layers remain available.");
   canvas.setAttribute("aria-label",label.textContent);
-  for(const b of controls.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.layer===key));
+  for(const b of document.querySelectorAll("#controls button,#fine-controls button"))b.setAttribute("aria-pressed",String(b.dataset.layer===key));
   save.disabled=!info;
  }
- for(const [key,text] of actions){
-  const b=document.createElement("button");b.type="button";b.dataset.layer=key;b.textContent=text;b.addEventListener("click",()=>render(key));controls.append(b);
+ function addButton(parent,key,text){
+  const b=document.createElement("button");b.type="button";b.dataset.layer=key;b.textContent=text;b.addEventListener("click",()=>render(key));parent.append(b);
  }
+ for(const [key,text] of actions)addButton(controls,key,text);
+ for(const [key,text] of META)addButton(fineControls,key,key==="foreground"?"Trees and foliage":text);
  save.addEventListener("click",()=>{
-  const index=META.findIndex(m=>m[0]===current);if(index<0)return;
+  const entry=entryFor(current);if(!entry)return;
   const key=current;
-  sheets[index].toBlob(blob=>{
+  entry.plate.toBlob(blob=>{
    if(!blob)return;
    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="merswel-"+key+"-"+w+"x"+h+".png";a.click();
    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   },"image/png");
  });
  render("all");
- window.depthReview={sourceMatch,roadGuide:{x0:0,x1:w-1,y:686},parkingGuide:{x:768,fromY:686,toY:601},dimensions:[w,h],counts:Object.fromEntries(META.map((m,i)=>[m[0],counts[i]])),exportPlate:key=>sheets[META.findIndex(m=>m[0]===key)]?.toDataURL("image/png")};
+ window.depthReview={sourceMatch,groupMatch,groups:GROUPS.map(m=>m[0]),roadGuide:{x0:0,x1:w-1,y:686},parkingGuide:{x:768,fromY:686,toY:601},dimensions:[w,h],counts:Object.fromEntries(META.map((m,i)=>[m[0],counts[i]])),exportPlate:key=>entryFor(key)?.plate.toDataURL("image/png")};
 }
 init().catch(err=>{note.textContent="The layer review could not load. The approved homepage still is unchanged.";console.error(err);});
