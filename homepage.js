@@ -5,7 +5,7 @@ function activateBrandWords(){
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[]; let n;
  while(n=w.nextNode()){
-  if(!n.parentElement?.closest("a, button, select, option, script, style, textarea, .sr, .sample-screen") && /\bMerswel\b/.test(n.data)) nodes.push(n);
+  if(!n.parentElement?.closest("a, button, select, option, script, style, textarea, .sr, .sample-screen, .lens-signs, .home-trending") && /\bMerswel\b/.test(n.data)) nodes.push(n);
  }
  for(const el of nodes){
   const f=document.createDocumentFragment();
