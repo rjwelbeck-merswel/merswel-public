@@ -12,7 +12,7 @@ This is the platform default until the owner selects a different space theme. A 
 - Merswel Home is one cinematic night city, not a hero plus a separate Explore section. Keep the logo, language, sign-in, headline and Get started inside the scene frame. Trending and FAQ use equally sized glass reels. The Trending heading opens the guest overview; its Studio, Play, Shop, and Build cards each open their own guest preview. Media Center stays in the footer.
 - Use one continuous Texas-inspired coastal scene with four accessible HTML signs positioned on the buildings: Studio, Build, Shop, Play. Match the header’s gold serif lettering without repeating its M emblem. On signup, storefronts open short guest previews without navigating away, with brief mouse-hover descriptions. Mobile visitors can swipe the plaza.
 - Keep imagery cinematic rather than mascot-like. Mobile users can pan the same scene; do not split it into disconnected scenes.
-- The city backdrop is a still image with lightweight street traffic and light, sky, beacon, and foliage overlays. No dust or autoplay video. Decorative motion pauses offscreen and stays hidden in reduced motion. The reels follow the device’s reduced-motion preference, which shows their entries without animation.
+- The city backdrop is a still image with quiet sky, beacon, leaf motion, and staggered light ripples on five projection surfaces. No dust, superimposed vehicle sprites, or autoplay video. Decorative motion pauses offscreen and stays hidden in reduced motion. The reels follow the device’s reduced-motion preference, which shows their entries without animation.
 - Clearly label previews and separate attempted design direction from released product functionality.
 
 ## Wide city composition
