@@ -22,3 +22,7 @@ Keep the same establishing view after sign-in; update the interface elements, no
 The full-frame homepage uses one responsive photographic still through the header and footer, without a vignette. The wide and phone framings are different artwork variants of the same approved location. This page's original depth cuts remain the prior registered source for later motion; do not assume those masks register to either new crop. The concept storyboard lives at /first-take/ and is a separate review route, not linked from the signed-out homepage or responsible for any account, recording, or stream behavior.
 
 The four-pass polish preserves the full-frame source art as the Before reference. The new homepage still combines registered local retouch areas for HQ, Studio, and selected tower façades. The proof holds moon/sky, every parked car, and the foreground outside the retouch regions before output compression. Compare at /scene-depth/final-check/. No audio, guest access changes, or animation were added in this pass.
+
+## Current full-frame cuts
+
+Open `/scene-depth/current/` for transparent layers registered to the current approved retouched wide and phone WebPs. The review cuts the visible pixels and can export three aligned PNGs per framing. Browser tests verified that the three layers composite back to the source pixel-for-pixel. These are not clean plates or 3D assets: occluded surfaces must still be rebuilt for moving layers. The homepage references only the optimized open frame; it does not load the layer viewer.
