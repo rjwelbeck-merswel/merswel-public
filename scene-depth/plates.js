@@ -33,4 +33,7 @@ if(versionLink){
   versionLink.href=priorView?'/scene-depth/':'/scene-depth/?look=before';
   versionLink.textContent=priorView?'View the material pass':'View before the material pass';
 }
-source.src=priorView?'/merswel-waterfront-lite.webp':'/merswel-waterfront-materials.webp';
+const beforeDoors=new URLSearchParams(location.search).get('look')==='materials';
+const doorLink=document.querySelector('[data-door-link]');
+if(doorLink&&beforeDoors){doorLink.href='/scene-depth/';doorLink.textContent='View doorway polish'}
+source.src=priorView?'/merswel-waterfront-lite.webp':beforeDoors?'/merswel-waterfront-materials.webp':'/merswel-waterfront-entrances.webp';
