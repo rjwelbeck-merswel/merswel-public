@@ -16,3 +16,7 @@ The locked still includes four entrance references in the middle ground, in a sh
 | Play | 1095, 415, 110, 123 |
 
 Keep the same establishing view after sign-in; update the interface elements, not the initial camera. Enter a space only after deliberate selection. Use a fixed storefront threshold as the start of the planned door/camera transition, and offer a direct transition for reduced motion. For guests, use a deliberately public excerpt and an invitation to sign up; do not load restricted material and attempt to protect it with blur. Hover, motion, navigation, and access behavior are outside this visual polish.
+
+## Full-frame homepage study
+
+The full-frame homepage uses one responsive photographic still through the header and footer, without a vignette. The wide and phone framings are different artwork variants of the same approved location. This page's original depth cuts remain the prior registered source for later motion; do not assume those masks register to either new crop. The concept storyboard lives at /first-take/ and is a separate review route, not linked from the signed-out homepage or responsible for any account, recording, or stream behavior.
