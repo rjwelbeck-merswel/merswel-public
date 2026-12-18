@@ -381,6 +381,20 @@ body:has(.guest-home:not([hidden]) .night-home-stage)>.guest-set{display:none}
  .full-frame-home .lens-cta #get-started{padding-inline:.61rem}
 }
 @media(max-width:739px){.full-frame-home .home-feature-hero>.lens-copy{top:calc(var(--full-shot-height) * .18 - 58px)}.full-frame-home .lens-play .lens-wordmark{font-size:clamp(.67rem,2.7vw,1.06rem)}}
+
+.night-home-stage.full-frame-home{min-height:max(100svh,var(--full-shot-height))}
+@media(max-width:739px){
+ .night-home-stage.full-frame-home{--full-shot-height:max(100svh,clamp(775px,calc(100vw * 1.63),970px));--full-action-top:calc(var(--full-shot-height) * .548 - 70px)}
+ .full-frame-home>footer .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.12rem .35rem}
+ .full-frame-home>footer .links a,.full-frame-home>footer .links button{min-height:37px;padding:.28rem .08rem;line-height:1.17;text-align:center}
+ .full-frame-home>footer .quiet{margin:.38rem auto .12rem;font-size:.78rem}
+}
+@media(max-width:460px){
+ .night-home-stage.full-frame-home .full-frame-city .lens-sign{min-width:0}
+ .night-home-stage.full-frame-home .full-frame-city .lens-sign .lens-wordmark{min-width:44px;padding-inline:.06rem;font-size:clamp(.71rem,2.9vw,.89rem)}
+ .full-frame-home .home-feature-hero .home-feature-reel .feature-card{min-height:6.35rem}
+}
+@media(max-width:380px){.full-frame-home .full-frame-city .lens-panorama .roof-brand{font-size:.77rem}}
 </style></head><body><div class="guest-set" aria-hidden="true"></div><div data-guest-room><div class="guest-home" data-room-panel="/">
 <div class="night-home-stage full-frame-home"><div class="lens-city full-frame-city" aria-label="Merswel at night"><p class="lens-mobile-hint" data-i="lensSwipe">Swipe across the plaza to explore.</p><div class="lens-scroll"><div class="lens-panorama"><picture class="full-frame-picture"><source media="(max-width: 739px)" srcset="/merswel-full-frame-phone.webp"><img class="lens-art" src="/merswel-full-frame.webp" alt="Moonlit Merswel waterfront, with city towers, storefront entrances, a straight road and reflections across the pond" width="1448" height="1086" fetchpriority="high" decoding="async"></picture><a class="brand roof-brand" href="#top" aria-label="Merswel"><strong class="_wordmark_r4qti_14" aria-hidden="true"><svg viewBox="0 0 35 32" width="28" height="26" focusable="false"><defs><linearGradient id="merswel-metal" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8e1ad"></stop><stop offset=".48" stop-color="#d3a457"></stop><stop offset=".55" stop-color="#f1cf87"></stop><stop offset="1" stop-color="#9d6935"></stop></linearGradient></defs><path fill="url(#merswel-metal)" d="M1 5Q5 6 10 3L17.7 20 25 3Q30 5 34 3Q31 6 31 9V25Q31 29 34 28Q31 31 24 29Q26 27 26 24V11L18 28H15L7 11V24Q7 28 11 28Q8 31 1 29Q4 27 4 24V10Q4 7 1 5Z"></path></svg><span>erswel</span></strong></a><div class="city-projections" aria-hidden="true"><span class="facade-screen facade-gold-wall" data-projection-slot="gold-wall"></span><span class="facade-screen facade-skyline" data-projection-slot="skyline"></span><span class="facade-screen facade-upper" data-projection-slot="upper"></span><span class="facade-screen facade-marquee" data-projection-slot="marquee"></span><span class="skyline-feature" data-projection-slot="skyline-feature">
 <svg viewBox="0 0 300 145" preserveAspectRatio="none" focusable="false" aria-hidden="true"><defs>
