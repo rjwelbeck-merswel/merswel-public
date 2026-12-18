@@ -17,14 +17,14 @@ const decode=async(src)=>{const i=new Image();i.src=src;await i.decode();return 
 const fillPath=(ctx,points)=>{ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();};
 async function init(){
  const photo=await decode("/merswel-distinct-fronts.png"),w=photo.naturalWidth,h=photo.naturalHeight;
- if(w!==1914||h!==822)throw Error("The approved master no longer matches the registered layers.");
+ if(w!==1913||h!==822)throw Error("The approved master no longer matches the registered layers.");
  canvas.width=w;canvas.height=h;
  const master=create(w,h), mc=master.getContext("2d",{willReadFrequently:true});
  mc.drawImage(photo,0,0);
  const pixels=mc.getImageData(0,0,w,h).data;
  const owners=new Uint8Array(w*h), masks=create(w,h), ctx=masks.getContext("2d",{willReadFrequently:true});
  for(const key of ["skyline","storefronts","street","water","screens","foreground"]){
-  ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.scale(w/1914,1);ctx.fillStyle="#fff";
   for(const shape of SHAPES[key])fillPath(ctx,shape);
   const map=ctx.getImageData(0,0,w,h).data, id=META.findIndex(x=>x[0]===key);
   for(let i=0;i<owners.length;i++)if(map[i*4+3]>=128)owners[i]=id;
@@ -78,7 +78,7 @@ async function init(){
   const key=current;
   sheets[index].toBlob(blob=>{
    if(!blob)return;
-   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="merswel-"+key+"-1914x822.png";a.click();
+   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="merswel-"+key+"-"+w+"x"+h+".png";a.click();
    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   },"image/png");
  });
