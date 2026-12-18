@@ -1,17 +1,16 @@
 
 "use strict";
 (() => {
-const url=new URL(location.href);
-if(url.searchParams.get("motion")!=="1")return;
-const art=document.querySelector(".full-frame-picture .lens-art"),pane=art?.parentElement,nav=document.querySelector(".full-frame-home .top .nav");
-if(!art||!pane||!nav)return;
-const mq=matchMedia("(prefers-reduced-motion: reduce)"), framing=matchMedia("(max-width: 739px)");
+const art=document.querySelector(".full-frame-picture .lens-art"),pane=art?.parentElement;
+const control=document.getElementById("ambient-motion-pref");
+if(!art||!pane||!control)return;
+const mq=matchMedia("(prefers-reduced-motion: reduce)"),framing=matchMedia("(max-width: 739px)");
+const setting="merswel-ambient-motion";
+let wants=true;
+try{wants=localStorage.getItem(setting)!=="off";}catch(e){}
 const canvas=document.createElement("canvas");canvas.id="night-motion";canvas.setAttribute("aria-hidden","true");
 Object.assign(canvas.style,{position:"absolute",inset:"0",width:"100%",height:"100%",pointerEvents:"none",display:"none"});
 pane.append(canvas);
-const control=document.createElement("button");control.type="button";control.className="line";control.id="motion-control";control.textContent="Play motion";control.setAttribute("aria-pressed","false");
-const panel=document.createElement("div");Object.assign(panel.style,{position:"fixed",right:".7rem",bottom:".7rem",zIndex:"6"});panel.append(control);document.body.append(panel);
-const placeControl=()=>{const mobile=framing.matches;Object.assign(panel.style,{left:mobile?".7rem":"auto",right:mobile?"auto":".7rem",top:mobile?".78rem":"auto",bottom:mobile?"auto":".7rem"});};placeControl();
 let active=false,frame=0,origin=0,last=0,pending=0,state,goldMotion;
 const goldPattern=document.querySelector(".skyline-feature svg g[clip-path] > path");
 function lightGold(){if(!goldPattern?.animate)return;goldMotion?.cancel();goldMotion=goldPattern.animate([{opacity:.58,strokeDasharray:"18 9 42 12",strokeDashoffset:"0"},{opacity:.96,strokeDasharray:"18 9 42 12",strokeDashoffset:"-39"},{opacity:.58,strokeDasharray:"18 9 42 12",strokeDashoffset:"-81"}],{duration:9200,iterations:Infinity,easing:"linear"});}
@@ -87,10 +86,10 @@ function masks(image,def,key){
  cx.putImageData(m,0,0);return {matte:c,pts};
 }
 const gl=canvas.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:false});
-if(!gl){control.hidden=true;return;}
+if(!gl){control.disabled=true;return;}
 function shader(kind,src){const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
 const prog=gl.createProgram();
-try{gl.attachShader(prog,shader(gl.VERTEX_SHADER,V));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,F));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));}catch(e){control.hidden=true;return;}
+try{gl.attachShader(prog,shader(gl.VERTEX_SHADER,V));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,F));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));}catch(e){control.disabled=true;return;}
 gl.useProgram(prog);
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const attr=gl.getAttribLocation(prog,"a");gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
@@ -132,14 +131,15 @@ async function prepare(){
 function tick(ms){if(!active)return;frame=requestAnimationFrame(tick);if(ms-last<42)return;last=ms;if(!origin)origin=ms;
  gl.uniform1f(loc.t,(ms-origin)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);canvas.dataset.frame=String((ms-origin)|0);
 }
-function stop(){goldMotion?.cancel();goldMotion=undefined;pending++;cancelAnimationFrame(frame);active=false;canvas.style.display="none";control.textContent="Play motion";control.setAttribute("aria-pressed","false");}
-async function start(){if(active)return;const token=++pending;control.disabled=true;try{await prepare();if(token!==pending||document.hidden)return;
- origin=0;last=0;active=true;lightGold();canvas.style.display="block";control.textContent="Pause motion";control.setAttribute("aria-pressed","true");frame=requestAnimationFrame(tick);
- }catch(e){control.textContent="Motion unavailable";}finally{control.disabled=false;}}
-control.addEventListener("click",()=>active?stop():start());
-framing.addEventListener("change",()=>{placeControl();const was=active;stop();if(was)start()});
-mq.addEventListener("change",e=>{if(e.matches)stop()});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
-canvas.addEventListener("webglcontextlost",()=>{stop();control.hidden=true});
-if(!mq.matches)start();
+function stop(){goldMotion?.cancel();goldMotion=undefined;pending++;cancelAnimationFrame(frame);active=false;canvas.style.display="none";}
+async function start(){if(active||document.hidden||mq.matches||!wants)return;const token=++pending;try{await prepare();if(token!==pending||document.hidden||mq.matches||!wants)return;
+ origin=0;last=0;active=true;lightGold();gl.uniform1f(loc.t,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);canvas.style.display="block";frame=requestAnimationFrame(tick);
+ }catch(e){control.disabled=true;control.checked=false;}}
+function apply(){control.disabled=mq.matches;control.checked=wants&&!mq.matches;if(control.checked&&!document.hidden)start();else stop();}
+control.addEventListener("change",()=>{wants=control.checked;try{localStorage.setItem(setting,wants?"on":"off");}catch(e){}apply();});
+framing.addEventListener("change",()=>{stop();apply()});
+mq.addEventListener("change",apply);
+document.addEventListener("visibilitychange",apply);
+canvas.addEventListener("webglcontextlost",()=>{stop();control.disabled=true;control.checked=false});
+apply();
 })();
