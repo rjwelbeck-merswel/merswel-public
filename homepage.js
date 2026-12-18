@@ -231,7 +231,7 @@ requestAnimationFrame(()=>{const plaza=document.querySelector(".lens-scroll");if
  if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();}).observe(layer);
  sync();
  const motion=matchMedia("(prefers-reduced-motion: reduce)");
- const moments=["car-drive","studio-door","play-door"];
+ const moments=["walk-play","walk-shop","walk-studio","studio-door","play-door"];
  let timer=0,previous=-1,first=true;
  const schedule=delay=>{clearTimeout(timer);timer=setTimeout(play,delay);};
  function play(){
@@ -242,7 +242,7 @@ requestAnimationFrame(()=>{const plaza=document.querySelector(".lens-scroll");if
   previous=first?0:candidates[Math.floor(Math.random()*candidates.length)];
   first=false;
   layer.dataset.moment=moments[previous];
-  schedule((previous===0?34000:17000)+Math.random()*13000);
+  schedule((previous<3?23500:15000)+Math.random()*14000);
  }
  function reset(){clearTimeout(timer);delete layer.dataset.moment;if(!motion.matches)schedule(5200+Math.random()*3200);}
  motion.addEventListener?.("change",reset);
