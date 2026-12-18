@@ -220,3 +220,14 @@ document.querySelector('footer a[href="#media-center"]')?.addEventListener("clic
 
 /* Start mobile in front of the plaza; leave it freely pannable afterward. */
 requestAnimationFrame(()=>{const plaza=document.querySelector(".lens-scroll");if(plaza&&plaza.scrollWidth>plaza.clientWidth)plaza.scrollLeft=(plaza.scrollWidth-plaza.clientWidth)/2;});
+
+/* Keep decorative motion idle when it is out of view or the tab is hidden. */
+(function cityAmbient(){
+ const layer=document.querySelector(".city-ambient");
+ if(!layer)return;
+ let inView=true;
+ const sync=()=>layer.toggleAttribute("data-idle",document.hidden||!inView||Boolean(layer.closest("[inert]")));
+ document.addEventListener("visibilitychange",sync);
+ if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();}).observe(layer);
+ sync();
+})();
