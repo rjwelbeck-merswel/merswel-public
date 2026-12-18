@@ -19,6 +19,7 @@ const V="attribute vec2 a; varying vec2 v; void main(){v=vec2((a.x+1.0)*.5,(1.0-
 const F=
 "precision highp float;varying vec2 v;uniform sampler2D img,sky,mask;uniform vec2 dim,moon;uniform vec3 lamp[5];uniform float t,phone;"+
 "vec3 art(vec2 p){return texture2D(img,clamp(p,0.,1.)).rgb;} vec3 clean(vec2 p){return texture2D(sky,clamp(p,0.,1.)).rgb;} vec3 mat(vec2 p){return texture2D(mask,clamp(p,0.,1.)).rgb;}"+
+"vec3 cloudDetail(vec2 p){vec3 at=clean(p);vec3 low=.5*(clean(p-vec2(0.,.025))+clean(p+vec2(0.,.025)));vec3 ink=at-low;return ink*smoothstep(.005,.019,length(ink));}"+
 "float panel(vec2 p,vec4 r){vec2 q=(p-r.xy)/(r.zw-r.xy);return smoothstep(0.,.055,q.x)*smoothstep(0.,.075,q.y)*smoothstep(0.,.055,1.-q.x)*smoothstep(0.,.075,1.-q.y);}"+
 "void main(){vec2 p=v;vec3 b=art(p);vec3 m=mat(p);float f=1.-exp(-t*1.4);"+
 "float env=.72+.28*sin(t*.49);"+
@@ -30,14 +31,14 @@ const F=
 "if(m.b>.002){float leaf=(sin(t*1.26+p.x*10.+p.y*8.)+.37*sin(t*1.93-p.x*25.+p.y*14.))*env;"+
 "vec2 grass=vec2(leaf*2.3,leaf*.75)/dim*f; b=mix(b,art(p+grass),m.b*.9);}"+
 "if(p.y<mix(.27,.375,phone)){float boundary=mix(.248,.229,phone);"+
-"float driftMask=(1.-smoothstep(boundary-.04,boundary,p.y))*smoothstep(20.,42.,length((p-moon)*dim));"+
+"float driftMask=smoothstep(.078,.12,p.y)*(1.-smoothstep(boundary-.04,boundary,p.y))*smoothstep(48.,82.,length((p-moon)*dim));"+
 "float wind=mix(.25,1.,smoothstep(.06,.42,p.x)+phone*.36);"+
 "vec2 tree=vec2(sin(t*.98+p.x*4.+p.y*7.)*2.2+sin(t*1.49+p.y*17.)*.64,sin(t*.83-p.x*5.+p.y*4.)*1.32);"+
 "float anchor=smoothstep(.015,.17,p.x+p.y*.10); if(phone>.5){anchor=smoothstep(.004,.14,p.x);}"+
 "vec2 d=tree*anchor*wind*f/dim; vec2 moved=p-d; float a=mat(moved).r;"+
 "float cloudT=(1.-exp(-t*.55)); vec2 cDrift=vec2(sin(t*.139)*25.,sin(t*.087)*4.2)/dim*cloudT;"+
-"vec3 sameSky=clean(p),shiftedSky=clean(p-cDrift);"+
-"vec3 baseSky=mix(art(p),sameSky,m.r)+ (shiftedSky-sameSky)*driftMask*.9;"+
+"vec3 sameSky=clean(p),cloudMove=cloudDetail(p-cDrift)-cloudDetail(p);"+
+"vec3 baseSky=mix(art(p),sameSky,m.r)+ cloudMove*driftMask*.78;"+
 "float canopy=max(m.r,a); if(driftMask>0.||canopy>0.){vec3 restore=mix(baseSky,art(moved),a);b=mix(b,restore,max(driftMask,step(.001,canopy))*f);}}"+
 "if(p.y>.22&&p.y<.36){for(int i=0;i<5;i++){vec3 q=lamp[i];float dist=length((p-q.xy)*dim);float core=exp(-dist*dist/8.);float halo=exp(-dist*dist/24.);float phase=fract(t*q.z*.147+float(i)*.217+.09);float on=smoothstep(.075,.112,phase)*(1.-smoothstep(.23,.285,phase));b.r=mix(b.r,b.r*(.14+.86*on)+.52*on*core,core*f);b.gb*=1.-core*f*.36*(1.-on);b+=vec3(.11,.016,.006)*on*halo*f;}}"+
 "if(p.y>.337&&p.y<.529){vec4 c=mix(vec4(.468,.393,.521,.436),vec4(.487,.345,.537,.373),phone);vec4 side=mix(vec4(.819,.371,.864,.425),vec4(.840,.341,.891,.367),phone);vec4 board=mix(vec4(.810,.432,.951,.523),vec4(.834,.365,.976,.422),phone);"+
@@ -95,6 +96,24 @@ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.
 const attr=gl.getAttribLocation(prog,"a");gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
 const loc={};for(const u of ["img","sky","mask","dim","moon","lamp[0]","t","phone"])loc[u]=gl.getUniformLocation(prog,u);
 function tex(index,u,im){const a=gl.createTexture();gl.activeTexture(gl.TEXTURE0+index);gl.bindTexture(gl.TEXTURE_2D,a);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.uniform1i(loc[u],index);return a;}
+function cloudPlate(image,def){
+ const {w,h,moon:[mx,my]}=def;
+ const c=Object.assign(document.createElement("canvas"),{width:w,height:h});
+ const cx=c.getContext("2d",{willReadFrequently:true});
+ cx.drawImage(image,0,0,w,h);
+ // The painted moon stays in the still. Only the sky-motion source is patched.
+ const radius=36,wide=radius*2+1;
+ const left=mx-radius,top=my-radius;
+ const patch=cx.getImageData(left,top,wide,wide);
+ const l=cx.getImageData(mx-radius-9,top,1,wide).data;
+ const r=cx.getImageData(mx+radius+9,top,1,wide).data;
+ for(let y=0;y<wide;y++)for(let x=0;x<wide;x++){
+  const i=(y*wide+x)*4,weight=1-sm((Math.hypot(x-radius,y-radius)-19)/15),u=x/(wide-1);
+  for(let j=0;j<3;j++)patch.data[i+j]=patch.data[i+j]*(1-weight)+(l[y*4+j]*(1-u)+r[y*4+j]*u)*weight;
+ }
+ cx.putImageData(patch,left,top);
+ return c;
+}
 async function prepare(){
  const key=framing.matches?"phone":"wide",d=cfg[key];
  if(state?.key===key)return;
@@ -103,7 +122,7 @@ async function prepare(){
  if(state?.key===key)return;
  const {matte,pts}=masks(res,d,key);
  if(state)state.ts.forEach(t=>gl.deleteTexture(t));
- const ts=[tex(0,"img",res),tex(1,"sky",fill),tex(2,"mask",matte)];
+ const ts=[tex(0,"img",res),tex(1,"sky",cloudPlate(fill,d)),tex(2,"mask",matte)];
  gl.uniform2f(loc.dim,d.w,d.h);gl.uniform2f(loc.moon,d.moon[0]/d.w,d.moon[1]/d.h);gl.uniform3fv(loc["lamp[0]"],pts);
  gl.uniform1f(loc.phone,key==="phone"?1:0);
  state={key,ts};
