@@ -22,4 +22,4 @@ This is the platform default until the owner selects a different space theme. A 
 
 ## Guest and signed-in branding
 
-The guest preview uses the chosen refined city in dry weather. Merswel is a fixed, readable architectural sign centered above the storefront roofline, with no duplicate corner logo. Keep the wet still as a separate future weather reference. When the signed-in shell is designed, place its wordmark in the top-left header instead; do not simulate or enable sign-in to show the move. An eventual Studio arrival can use the same city framing as an establishing shot.
+The guest preview uses the chosen refined city in dry weather. Merswel is a fixed, readable architectural sign centered above the storefront roofline, with no duplicate corner logo. Keep the wet still as a separate future weather reference. The dry master has a planted bottom-right edge, not a canal. When the signed-in shell is designed, place its wordmark in the top-left header instead; do not simulate or enable sign-in to show the move. An eventual Studio arrival can use the same city framing as an establishing shot.
