@@ -9,13 +9,13 @@
 This is the platform default until the owner selects a different space theme. A supporting hue may appear in real imagery only where it complements the palette. Don’t assign blue or green as default halo or navigation colors. Use warm, faint gold and deep red glows rather than rainbow lighting, and don’t communicate state through color alone.
 
 ## Explore and motion
-- Merswel Home is one cinematic night city, not a hero plus a separate Explore section. Keep the logo, language, sign-in, headline and Get started inside the scene frame. Trending opens in a window; Media Center remains a separate destination.
-- Use one continuous Texas-inspired coastal scene with four accessible HTML signs positioned on the buildings: Studio, Build, Shop, Play. The text and focus must stay readable independently of the art. Provide a simple Spaces menu in the scene.
+- Merswel Home is one cinematic night city, not a hero plus a separate Explore section. Keep the logo, language, sign-in, headline and Get started inside the scene frame. Trending rotates in a glass screen paired with the FAQ display; Media Center remains a separate destination, linked in the footer.
+- Use one continuous Texas-inspired coastal scene with four accessible HTML signs positioned on the buildings: Studio, Build, Shop, Play. Match the header wordmark’s serif lettering and metallic-gold mark; use real keyboard-focusable links. Mobile visitors can swipe the plaza rather than relying on a duplicate button row.
 - Keep imagery cinematic rather than mascot-like. Mobile users can pan the same scene; do not split it into disconnected scenes.
 - The still artwork is an illustrated first pass. Any later motion must be nonessential, quiet, and respect reduced-motion preferences. Avoid continuous decorative motion without an accessible way to pause it.
 - Clearly label previews and separate attempted design direction from released product functionality.
 
 ## Wide city composition
-- Treat the whole landscape as the subject. The four destination buildings belong in the middle distance, with room for the city, coast, sky and countryside around them.
+- Keep the four storefronts centered, with a close skyline rising behind and around them. Keep incidental streets, water, and sky subordinate. Check storefronts, cars, trucks, people, and arcade cabinets against each other for believable scale.
 - Header and footer sit inside the same scene frame. Blend visual edges instead of using a hard divider.
-- A skyline surface and a separate street surface can carry future projected artwork. These layers are presentational, not a live ad service, and should never outrank the four navigation signs.
+- Leave a marquee projection wall on the far-right storefronts for future album, movie, or event art; smaller skyline panels should align with their building façades. These surfaces are presentational, not a live ad service, and should never outrank the four navigation signs.
