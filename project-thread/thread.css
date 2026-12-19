@@ -5,4 +5,19 @@
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:1rem}.panel{border:1px solid var(--line);border-radius:.65rem;padding:clamp(.95rem,2.6vw,1.45rem);background:var(--sheet)}.panel+.panel{min-width:0}.panel p{margin-top:.55rem;color:var(--sub)}.panel form{display:grid;gap:.7rem;margin-top:1rem}.panel label{font-weight:680}.panel input,.panel textarea{width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.35rem;padding:.65rem .75rem}.panel textarea{min-height:6rem;resize:vertical}.panel .red{color:var(--red)}.panel .flow-note{padding:.65rem .8rem;margin:1rem 0 0;border-left:2px solid var(--red);background:#241a18}.board{display:grid;place-items:center;border:1px solid var(--line);border-radius:.45rem;background:#111110;padding:1.2rem .8rem;min-height:9.5rem;text-align:center;margin-top:1rem}.board svg{width:min(100%,19rem);max-height:4rem}.board p{margin-top:.35rem}.asset{margin-top:.85rem;display:grid;gap:.45rem}.asset li{color:var(--sub)}.gear{display:flex;justify-content:space-between;gap:.8rem;align-items:center;border-bottom:1px solid var(--line);padding:.75rem 0}.gear p{font-size:.88rem;margin:0}.gear button{min-width:4.5rem}.tab-pair{display:flex;gap:.55rem;margin:.85rem 0 0;flex-wrap:wrap}.tab-pair button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.red-text{color:var(--red)}.project-chip{font-size:.9rem;color:var(--gold);text-underline-offset:.2em}.focus-title:focus{outline:none}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.skip:focus{position:absolute;top:.4rem;left:.6rem;background:var(--gold);color:#14110e;padding:.5rem;z-index:2}footer{padding:1rem 0 1.5rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;color:var(--sub)}
 @media(max-width:700px){.hero,.cols{grid-template-columns:1fr}.hero{gap:1.45rem}.shell{width:calc(100% - 2rem)}.hero-copy{max-width:32rem}.graphic svg{max-height:174px}.nav{gap:0;justify-content:space-between}.nav a{font-size:.88rem}.step-card{gap:.6rem;padding:.72rem}.topright{gap:.58rem}.badge{font-size:.72rem}.brand{letter-spacing:.1em}.hero h1{text-wrap:initial}.buttons{margin-top:1.05rem}.section-head{margin-bottom:1rem}}
 @media(max-width:360px){.brand{font-size:.9rem;gap:.33rem}.brand svg{width:1.26rem}.step-card .status{font-size:.74rem}}
-@media(prefers-reduced-motion:no-preference){.panel,.hero-copy,.section-head{animation:enter .21s ease-out both}@keyframes enter{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+
+/* The diagram reflects project actions without running any decorative effects. */
+.project-flow svg{max-height:none}
+.flow-rail{fill:none;stroke:#776a58;stroke-width:2;stroke-dasharray:5 5}
+.flow-rail.is-filled{stroke:var(--gold);stroke-dasharray:none}
+.flow-dot{fill:#171714;stroke:#9b8b73;stroke-width:2}
+.flow-dot.is-filled{fill:var(--gold);stroke:var(--gold)}
+.flow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.flow-steps li+li{border-left:1px solid var(--line)}
+.flow-steps a{display:grid;gap:.15rem;min-height:62px;padding:.48rem .28rem;text-align:center;text-decoration:none;align-content:center}
+.flow-steps a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.flow-steps a:focus-visible{outline-offset:-4px}
+.flow-steps strong{font-size:.94rem}
+.flow-steps span{color:var(--sub);font-size:.8rem;line-height:1.22}
+.flow-steps [data-progress=done] span{color:var(--gold)}
