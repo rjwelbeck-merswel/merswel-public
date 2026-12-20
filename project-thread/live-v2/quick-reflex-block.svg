@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+<defs><linearGradient id="ground" x2=".7" y2="1"><stop stop-color="#30272b"/><stop offset="1" stop-color="#151824"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#151623"/><stop offset="1" stop-color="#543334"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#ecd0ad" opacity=".12"/></pattern></defs>
+<path fill="url(#sky)" d="M0 0h720v420H0z"/><circle cx="575" cy="92" r="65" fill="#e98562" opacity=".74"/><path d="M0 170v-44h77v-26h40v42h58v-36h19V83h24v43h56v30h99v-47h45v24h46v-19h22v39h74v-50h29v35h61v-29h58v37h22v-17h50v80H0" fill="#262033"/>
+<path fill="url(#ground)" d="M0 170h720v250H0z"/><path fill="url(#grid)" d="M0 170h720v250H0z"/>
+<path d="M-15 343 591 172M139 171 706 435" stroke="#151820" stroke-width="49" fill="none"/><path d="M-15 343 591 172M139 171 706 435" stroke="#cc9865" stroke-width="1.5" stroke-dasharray="13 12" fill="none" opacity=".8"/>
+<!-- Home -->
+<path d="M45 194 122 149l92 35-78 50z" fill="#c86b5d"/><path d="m45 194 91 40v50l-91-39z" fill="#593747"/><path d="m136 234 78-50v50l-78 50z" fill="#8d4b49"/><path d="m154 234 18-12v30l-18 12zm30-20 18-12v20l-18 12zM63 212l22 10v16l-22-9zM97 227l22 9v16l-22-9z" fill="#ffd194"/><path d="m44 194 92 40 78-50" fill="none" stroke="#f0ab81" stroke-width="3"/>
+<!-- Bodega -->
+<path d="m255 207 113-59 104 43-113 62z" fill="#ad5948"/><path d="m255 207 104 46v67l-104-46z" fill="#63323d"/><path d="m359 253 113-62v66l-113 63z" fill="#86473e"/><path d="m250 231 110 46 118-64-7 15-111 61-109-44z" fill="#f5ad70"/><path d="m368 285 39-23v26l-39 22zm48-27 17-10v25l-17 10zm25-15 23-13v26l-23 13zM271 254l23 10v20l-23-10zM305 270l19 9v17l-19-9z" fill="#ffdd9e"/>
+<!-- Park -->
+<path d="m469 266 108-49 111 54-107 54z" fill="#466660" stroke="#88a596" stroke-width="3"/><path d="m489 267 87-40 92 44-87 43zm44-20 90 45m-60-25c8-4 19-4 27 1s8 9 1 13-20 4-28 0-8-10 0-14z" stroke="#d3e0b4" stroke-width="2" fill="none"/><path d="M493 265v-13l18-9v12m133 31v-13l17-8v13" stroke="#ffdea7" stroke-width="3" fill="none"/>
+<!-- Garage -->
+<path d="m65 346 105-49 97 40-100 51z" fill="#626479"/><path d="m65 346 102 42v29L65 374z" fill="#333750"/><path d="m167 388 100-51v37l-87 46h-13z" fill="#534d62"/><path d="m178 392 33-16v23l-33 17zm45-23 33-17v21l-33 17z" fill="#f9b47a"/>
+<path d="M219 275 274 297 361 251 476 302" fill="none" stroke="#ffb77d" stroke-width="2" stroke-dasharray="3 5" opacity=".72"/>
+<g fill="#ffb77d" stroke="#272131" stroke-width="3"><circle cx="219" cy="275" r="6"/><circle cx="274" cy="297" r="6"/><circle cx="476" cy="302" r="6"/><circle cx="272" cy="360" r="6"/></g>
+</svg>

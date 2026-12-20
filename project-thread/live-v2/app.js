@@ -1,0 +1,152 @@
+import {recoverDraft,writeRecovery,clearRecovery,renderExport,shouldHoldStudio} from './ux-state.js';
+import {mountAccess} from './access.js';
+import {projectHandoff} from './cinematic.js';
+import {renderStudio} from './studio.js';
+import {renderBuild,renderShop,templates,products} from './spaces.js';
+import {createOffAir,mountOffAir,paintOffAir} from './off-air.js';
+import {createBeatMonitor} from './booth-beat.js';
+import {createBoothMix} from './booth-mix.js';
+import {createStudioMonitor} from './studio-monitor.js';
+const boothMix=createBoothMix(), micMonitor=createStudioMonitor();
+import {mountQuickReflex} from './qr-game.js';
+
+const $=s=>document.querySelector(s), screen=$('#screen');
+const key='merswel.public.workspace.v2', priorKey='merswel.public.workspace.v1', legacyKey='merswel-project-thread-garage-v1';
+const fresh=()=>({draft:null,picks:[],takes:[],template:'project',studioRoom:'streaming',shopDraft:null,audiencePlan:null});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){
+ try{
+  const next=JSON.parse(localStorage.getItem(key)??localStorage.getItem(priorKey));
+  if(next&&Array.isArray(next.picks)&&Array.isArray(next.takes))return {...fresh(),...next};
+  const old=JSON.parse(localStorage.getItem(legacyKey));
+  if(old){
+   const ids={mount:'camera-mount',light:'key-light',mic:'desk-mic'};
+   return {...fresh(),draft:old.draft===true?{title:String(old.title??'').slice(0,100),body:String(old.copy??'').slice(0,2000)}:null,
+    takes:old.clip===true?[{name:'Sample studio clip'}]:[],
+    picks:Array.isArray(old.gear)?old.gear.filter(k=>Object.hasOwn(ids,k)).map(k=>ids[k]):[]};
+  }
+ }catch{}
+ return fresh();
+}
+const state=load();
+const recoveryKey=key+'.recovery';
+const badStorage={getItem(){return null;},setItem(){throw Error('Unavailable')},removeItem(){}};
+let recoveryStore=badStorage;try{recoveryStore=window.sessionStorage??badStorage;}catch{}
+const draftVersion=d=>JSON.stringify(d??null);
+let draftBase=draftVersion(state.draft);
+const recoveryBaseKey=recoveryKey+'.base';
+function recoverEdit(data){
+ try{recoveryStore.setItem(recoveryBaseKey,draftBase);}catch{return false;}
+ return writeRecovery(recoveryStore,recoveryKey,data);
+}
+async function mutate(edit){
+ if(!navigator.locks?.request)return 'unavailable';
+ try{return await navigator.locks.request(key,()=>{
+  // Reload only inside the lock. Never write a tab's old snapshot.
+  const latest=load();
+  if(edit(latest)===false)return 'conflict';
+  localStorage.setItem(key,JSON.stringify(latest));Object.assign(state,latest,{studioRoom:state.studioRoom});return 'ok';
+ });}catch{return 'unavailable';}
+}
+function refreshState(){Object.assign(state,load(),{studioRoom:state.studioRoom});}
+const announce=text=>{$('#status').textContent=text;};
+const note=(ok,text)=>announce(ok?text:text+' Your browser could not keep this after refresh.');
+const link=(to,label,primary=false)=>'<a class="button'+(primary?' primary':'')+'" href="#'+to+'">'+label+'</a>';
+const head=(area,title,sub)=>'<header class="panel welcome-hero stack"><p class="eyebrow">'+area+'</p><h1>'+title+'</h1><p class="lead">'+sub+'</p></header>';
+const steps=()=>[
+ ['Studio','studio','Record a take',state.takes.length?'Take recorded':''],
+ ['Build','build','Draft a page',state.draft?'Draft saved':''],
+ ['Create a shop','storefront','Plan a storefront',state.shopDraft?'Shop plan saved':''],
+ ['Reach your audience','audience','Plan your launch',state.audiencePlan?'Audience plan saved':'']
+];
+function home(){
+ const pts=[[20,77],[99,65],[179,48],[260,29],[342,11]];
+ const current=steps(), count=current.filter(row=>row[3]).length;
+ const plot='<svg viewBox="0 0 360 96" aria-hidden="true"><path d="M0 77H360M0 50H360M0 24H360" stroke="#574539" fill="none"/><polyline points="'+pts.map(x=>x.join(',')).join(' ')+'" fill="none" stroke="#97774a" stroke-dasharray="4 5" stroke-width="1.6"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4.7" stroke="#edc078" stroke-width="1.7" fill="'+(!i||current[i-1][3]?'#edc078':'#171719')+'"/>').join('')+'</svg>';
+ return '<div class="split"><header class="stack"><p class="eyebrow">Welcome to Merswel</p><h1>Keep your idea moving.</h1><p class="lead">Start with a take in Studio or a page in Build. Keep the pieces together as your project grows.</p><div class="row">'+link('studio','Start in Studio',true)+link('build','Start in Build')+'</div><p class="notice">No account needed. Drafts stay on this device.</p></header><section class="panel project-flow" aria-labelledby="flow-title"><div class="row"><p class="eyebrow">One idea, connected</p><span class="badge">'+count+' of 4 complete</span></div><h2 id="flow-title">Project Flow</h2>'+plot+'<ol class="flow-summary">'+current.map(([name,to,next,done])=>'<li><a href="#'+to+'"><b>'+name+'</b><small>'+(done||next)+'</small></a></li>').join('')+'</ol></section></div><section class="grid" aria-label="Explore Merswel"><article class="panel stack"><h2>Merswel Shop</h2><p>Explore ideas in automotive upgrades, robotics, and useful technology.</p><div>'+link('shop','Explore Shop')+'</div></article><article class="panel stack"><h2>Take a break</h2><p>Play a quick game like Egg Timing or Penalty Lab.</p><div>'+link('arcade','Open Arcade')+'</div></article></section>';
+}
+const arcade=()=>'<header class="panel qr-hero"><div class="qr-hero-copy stack"><p class="eyebrow">Arcade</p><h1>Take a break.</h1><p>Play a quick game like Egg Timing, Penalty Lab, or Reaction Test. No account needed. Use touch, keyboard, or a supported controller.</p><div>'+link('quick-reflex-free','Play Quick Reflex Free',true)+'</div></div><div class="qr-art"><img src="/project-thread/live-v2/quick-reflex-block.svg" alt="Illustrated Quick Reflex neighborhood at dusk." width="720" height="400"></div></header>';
+const routePlans={
+ storefront:{area:'Build / Storefront',title:'Give your shop a name.',intro:'Draft a shop of your own. It stays on this device and does not appear in Merswel Shop.',fields:[['name','Shop name',80],['offer','First offering (optional)',100]],button:'Save shop draft',slot:'shopDraft'},
+ audience:{area:'Project Flow / Audience',title:'Reach your audience.',intro:'Plan who you want to reach and how. This saves a plan, not a post or an email.',fields:[['who','Who is it for?',100],['channel','Where will you share it?',100]],button:'Save audience plan',slot:'audiencePlan'}
+};
+function plan(r){
+ const form=routePlans[r], old=state[form.slot];
+ return head(form.area,form.title,form.intro)+'<section class="panel stack"><form class="stack" id="plan-form">'+form.fields.map(([id,label,n])=>'<label for="plan-'+id+'">'+label+'</label><input id="plan-'+id+'" name="'+id+'" maxlength="'+n+'"'+(id==='offer'?'':' required')+' value="'+esc(old?.[id])+'">').join('')+'<div class="row"><button class="button primary" type="submit">'+form.button+'</button>'+link('thread','View Project Flow')+'</div></form>'+(old?'<p>Saved on this device.</p>':'')+'</section>';
+}
+const help=()=>head('Merswel','How can we help?','This first release works without an account.')+'<section class="panel stack"><h2>What’s available now</h2><p>Record and mix locally in Studio, draft a page in Build, save Shop picks, or play Quick Reflex Free. Public sign-up, site publishing, checkout, and live broadcasting aren’t available yet.</p><p>Studio asks for device permission only when you start a room. Your media isn’t uploaded. Download finished recordings before refreshing or closing the tab. Saved text and picks stay in this browser.</p><div>'+link('accessibility','Accessibility options')+'</div></section>';
+const accessPage=()=>head('Merswel','Accessibility.','Use the text and display options above to adjust size and contrast. Hear page uses an available local speech voice; the written guide is available when audio cannot play. You can also navigate with a keyboard.');
+const access=mountAccess({screen,root:document});
+const beat=createBeatMonitor();
+let edits=recoverDraft(recoveryStore,recoveryKey), recoverable=Boolean(edits), recovered=Boolean(edits);
+if(edits){try{draftBase=recoveryStore.getItem(recoveryBaseKey)??draftBase;}catch{}}
+
+let unmount=null,current='',lastRecording=null,previewMode='desktop',savedOnly=false;
+const unfinished=()=>shouldHoldStudio(recorder.view().phase);
+const pendingTake=()=>Boolean(recorder.view().result);
+const studioWarning=()=>{const n=$('[data-record-guard]');if(n)n.textContent='Stop recording and review your take before leaving this room.';$('#screen [data-device=stop]')?.focus({preventScroll:true});};
+const restoreHash=r=>history.replaceState(null,'','#'+r);
+const recorder=createOffAir({observe:(view,message)=>{
+ if(beat.isMonitoring()&&['idle','finishing'].includes(view.phase))beat.stop();
+ if(view.result&&lastRecording!==view.result.url){lastRecording=view.result.url;void mutate(l=>{l.takes=[{name:view.result.room==='booth'?'Booth take recorded':'Camera Lab take recorded'},...l.takes].slice(0,12);});}
+ paintOffAir(screen,view,message);micMonitor.sync(screen,view);screen.querySelector('[data-booth-beat]')?.updateBeat?.();
+}});
+const pages={thread:home,studio:()=>renderStudio(state),build:()=>renderBuild({...state,edits,recoverable,recovered,previewMode}),shop:()=>renderShop({...state,savedOnly},true),arcade,storefront:()=>plan('storefront'),audience:()=>plan('audience'),help,accessibility:accessPage};
+function route(){const r=location.hash.slice(1);return r==='quick-reflex-free'||Object.hasOwn(pages,r)?r:'thread';}
+function render({move=false}={}){
+ const r=route();if(move){refreshState();if(!edits)draftBase=draftVersion(state.draft);}unmount?.();unmount=null;micMonitor.stop();
+ if(r!==current){if(current==='studio'){micMonitor.release();screen.querySelector('[data-mix-audio]')?.pause();beat.stop();recorder.leave();}access.route(r);current=r;}
+ for(const a of document.querySelectorAll('[data-nav]')){
+  if(a.dataset.nav===(r==='quick-reflex-free'?'arcade':r))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ if(r==='quick-reflex-free'){
+  unmount=mountQuickReflex({screen,brand:$('.fang-wordmark'),member:false,onNavigate:()=>{},onExit:()=>{location.hash='arcade';}});return;
+ }
+ screen.className='view';screen.dataset.room=r;
+ screen.innerHTML=pages[r]()+projectHandoff(r,true);
+ if(r==='studio'){mountOffAir({screen,room:state.studioRoom,controller:recorder,beforeEnable:()=>{if(state.studioRoom==='booth')micMonitor.arm();return true;},startTake:()=>{if(!pendingTake()||window.confirm('Replace your previous take? Download it first if you want to keep it.')){screen.querySelector('[data-mix-audio]')?.pause();beat.start(recorder,state.studioRoom,screen);}},onDownload:()=>{const g=$('[data-record-guard]');if(g)g.textContent='Download requested. Open the file to confirm it saved.';}});const mountMix=()=>boothMix.mount(screen.querySelector('[data-booth-mix]'),beat,recorder);beat.mount(screen.querySelector('[data-booth-beat]'),recorder,state.studioRoom,mountMix);mountMix();micMonitor.sync(screen,recorder.view());}
+ if(move){const h=screen.querySelector('h1');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+document.addEventListener('click',async e=>{
+ const button=e.target.closest('[data-action]'), a=button?.dataset.action, v=button?.dataset.value, r=route();
+ if(e.target.closest('.skip')){e.preventDefault();const h=screen.querySelector('h1');h?.setAttribute('tabindex','-1');h?.focus();return;}
+ if(a==='studio-room'&&r==='studio'&&['booth','streaming'].includes(v)){if(state.studioRoom===v)return;if(unfinished()||beat.isMonitoring()){studioWarning();return;}screen.querySelector('[data-mix-audio]')?.pause();beat.stop();recorder.leave();state.studioRoom=v;void mutate(l=>{l.studioRoom=v;});}
+ else if(a==='edit-page'&&r==='build'){$('#build-title')?.focus();return;}
+ else if(a==='preview-size'&&r==='build'&&['phone','desktop'].includes(v)){previewMode=v;}
+ else if(a==='download-page'&&r==='build'){
+  const f=$('#build-form'), title=f.elements.title.value.trim();
+  if(!title){f.elements.title.focus();announce('Add a page title before downloading.');return;}
+  const out=renderExport(title,f.elements.body.value,state.template);
+  const url=URL.createObjectURL(new Blob([out],{type:'text/html'}));
+  const link=document.createElement('a');link.href=url;link.download='merswel-page.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  announce('Download started. The file is not published.');return;
+ }
+ else if(a==='filter-picks'&&r==='shop'){savedOnly=!savedOnly;}
+ else if(a==='template'&&r==='build'&&Object.hasOwn(templates,v)){state.template=v;const saved=await mutate(l=>{l.template=v;});if(saved!=='ok')note(false,'Template changed for this tab only.');}
+ else if(a==='toggle-pick'&&r==='shop'&&products.some(p=>p.id===v)){const had=state.picks.includes(v);const result=await mutate(l=>{l.picks=had?l.picks.filter(i=>i!==v):[...new Set([...l.picks,v])];});note(result==='ok',result==='ok'?(had?'Pick removed.':'Pick saved.'):'Pick was not saved.');}
+ else return;
+ render();const next=Array.from(document.querySelectorAll('[data-action]')).find(x=>x.dataset.action===a&&x.dataset.value===v);(next||(a==='toggle-pick'?$('[data-action=filter-picks]'):null))?.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{
+ const f=e.target.closest('#build-form');if(!f)return;
+ edits={title:f.elements.title.value,body:f.elements.body.value};
+ $('#preview-title').textContent=edits.title||'Untitled page';$('#preview-body').textContent=edits.body||'Your page copy appears here.';recovered=false;recoverable=recoverEdit(edits);$('#draft-note').textContent=recoverable?'Editing · recoverable in this tab':'Editing · keep this tab open or download';
+});
+document.addEventListener('submit',async e=>{
+ const f=e.target,r=route();
+ if(f.id==='build-form'&&r==='build'){
+  e.preventDefault();const title=f.elements.title.value.trim();if(!title)return;
+  const candidate={title,body:f.elements.body.value}, base=draftBase;
+  const outcome=await mutate(l=>{if(draftVersion(l.draft)!==base)return false;l.draft=candidate;});
+  if(outcome==='ok'){draftBase=draftVersion(candidate);if(!edits||(edits.title.trim()===title&&edits.body===candidate.body)){edits=null;recovered=false;recoverable=false;clearRecovery(recoveryStore,recoveryKey);clearRecovery(recoveryStore,recoveryBaseKey);}}
+  if(outcome==='conflict'){edits??=candidate;recoverable=recoverEdit(edits);if($('#draft-note'))$('#draft-note').textContent='Another tab saved a different draft. Download this version to keep both.';announce('Both versions are kept for now. Download this version before closing this tab.');return;}
+  if($('#draft-note'))$('#draft-note').textContent=outcome==='ok'?(edits?'Newer edits are still open':'Saved on this device · not published'):'Not saved · download a copy to keep it';note(outcome==='ok',outcome==='ok'?'Draft saved.':'Draft was not saved.');if(outcome==='ok'&&edits)recoverable=recoverEdit(edits);
+ }else if(f.id==='plan-form'&&Object.hasOwn(routePlans,r)){
+  e.preventDefault();const p=routePlans[r];const draft=Object.fromEntries(p.fields.map(([k])=>[k,f.elements[k].value.trim()]));if(!draft[p.fields[0][0]])return;
+  const status=await mutate(l=>{l[p.slot]=draft;});if(status==='ok')render({move:true});note(status==='ok',status==='ok'?p.button.replace('Save ','Saved ')+'.':'Plan was not saved.');
+ }
+});
+addEventListener('hashchange',()=>{if(current==='studio'&&route()!=='studio'&&(unfinished()||beat.isMonitoring())){restoreHash('studio');studioWarning();return;}render({move:true});});
+addEventListener('beforeunload',e=>{if(unfinished()||pendingTake()||boothMix.output()||(edits&&!recoverable)){e.preventDefault();e.returnValue=true;}});
+addEventListener('pagehide',()=>{beat.clear();boothMix.release();micMonitor.release();recorder.leave(true);});
+render();
