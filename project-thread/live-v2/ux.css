@@ -1,0 +1,22 @@
+/* Guest workflow: keep the next useful action close and the state visible. */
+.welcome-hero,.studio-stage,.site-window{border-radius:16px}
+.room-preflight{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+.room-preflight .badge{color:var(--ink);border-color:#8b755b}
+[data-record-guard]:empty{display:none}
+#screen[data-room="studio"] [data-device-playback] video{width:min(100%,680px)}
+#screen[data-room="studio"] [data-device-playback] a{justify-self:start}
+#screen[data-room="build"] .build-editor{border:1px solid #76614d;border-radius:14px;padding:clamp(.85rem,2vw,1.25rem);background:var(--panel)}
+.site-window{container-type:inline-size}
+.site-window-page{width:100%;margin-inline:auto;transition:none}
+.site-window[data-view="phone"] .site-window-page{width:min(100%,22.5rem);border-inline:1px solid #695147;padding:1.2rem}
+.site-window[data-view="phone"] h2{font-size:clamp(1.75rem,7cqi,2.5rem)}
+.site-window[data-template="portfolio"] .site-window-page{background:linear-gradient(130deg,#33213e,#1b1423 75%)}
+.site-window[data-template="portfolio"] .site-window-page .signal-trace{color:#e6aad9}
+.site-window[data-template="blank"] .site-window-page{background:#171719}
+.site-window[data-template="blank"] .site-window-page .signal-trace{display:none}
+.site-window[data-template="blank"] .site-window-page .eyebrow{visibility:hidden}
+.view-switch{gap:.3rem}
+.mast-actions,.mast>.brand{min-width:0}
+.mast{flex-wrap:wrap;row-gap:.35rem;padding-block:.6rem}
+.mast-actions{gap:.35rem}
+@media(max-width:440px){#read-guide{padding-inline:.5rem}.site-window-bar{padding-inline:.7rem}.button{overflow-wrap:anywhere}.site-window-bar small{flex-basis:100%}.nav a{white-space:nowrap}}

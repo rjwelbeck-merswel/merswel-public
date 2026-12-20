@@ -1,0 +1,43 @@
+/* One short signal, not an intro gate. All content is usable on first paint. */
+.fang-wordmark{animation:wordmark-open .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes wordmark-open{from{clip-path:inset(0 88% 0 0)}to{clip-path:inset(0)}}
+#screen[data-room]>.split{padding-block:clamp(.55rem,2vw,1.5rem)}
+#screen[data-room="thread"] .project-flow{border-color:#69513b;background:radial-gradient(ellipse at 85% 0%,#3d241d,transparent 65%),var(--panel)}
+#screen[data-room="thread"] .project-flow svg circle{transform-box:fill-box;transform-origin:center;animation:flow-beacon .54s ease-out both}
+#screen[data-room="thread"] .project-flow svg circle:nth-of-type(2){animation-delay:.06s}
+#screen[data-room="thread"] .project-flow svg circle:nth-of-type(3){animation-delay:.12s}
+#screen[data-room="thread"] .project-flow svg circle:nth-of-type(4){animation-delay:.18s}
+#screen[data-room="thread"] .project-flow svg circle:nth-of-type(5){animation-delay:.24s}
+@keyframes flow-beacon{0%{transform:scale(.7)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+.studio-stage,.welcome-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(1rem,4vw,2.5rem);padding:clamp(1.15rem,4vw,3rem);border-color:#6b5140;background:radial-gradient(ellipse at 90% 25%,#462721,transparent 64%),var(--panel)}
+.studio-display,.welcome-display{min-width:0;background:#120f11;border:1px solid #67433c;border-radius:14px;overflow:hidden;padding:clamp(.7rem,2vw,1.2rem)}
+.studio-signal,.signal-trace{width:100%;display:block;height:auto}
+.studio-signal{color:var(--gold);max-height:9rem}
+.studio-signal rect{fill:currentColor;transform-origin:center;transform-box:fill-box;animation:studio-beat .72s ease-in-out 3 alternate both;animation-delay:calc(var(--beat)*20ms)}
+.studio-signal rect:nth-child(3n+2){fill:var(--red)}
+.signal-rule{stroke:#85654c;stroke-width:1;opacity:.7}
+.signal-caption{font-size:.875rem;color:var(--muted)}
+@keyframes studio-beat{0%{transform:scaleY(.52)}63%{transform:scaleY(1.13)}100%{transform:scaleY(1)}}
+.signal-trace{color:var(--gold);max-height:6rem}
+.signal-trace polyline{fill:none;stroke:currentColor;stroke-width:1.5}
+.signal-trace .trace-bed{opacity:.35}
+.signal-trace .trace-run{stroke-dasharray:1;animation:trace-on .78s ease-out both}
+.signal-trace circle{fill:currentColor}
+@keyframes trace-on{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.build-heading h1{max-width:unset}
+.build-canvas{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
+.site-window{min-width:0;border:1px solid #856451;border-radius:17px;background:#151316;overflow:hidden}
+.site-window-bar{padding:.85rem 1.15rem;display:flex;justify-content:space-between;align-items:center;gap:.85rem;flex-wrap:wrap;background:#211a1c;border-bottom:1px solid #695147;font-weight:690}
+.site-window-bar small{font-size:.88rem;font-weight:500}
+.site-window-page{padding:clamp(1.1rem,4vw,3.1rem);min-height:clamp(15rem,29vw,25rem);background:radial-gradient(ellipse at 90% 8%,#472824,transparent 61%),#151215;overflow-wrap:anywhere}
+.site-window-page h2{font-size:clamp(1.95rem,5vw,4.3rem);line-height:1.04;letter-spacing:-.06em}
+.site-window-page .signal-trace{max-width:18rem;justify-self:end}
+#preview-body{white-space:pre-wrap}
+.build-editor{min-width:0;border-top:1px solid #76614d;padding-block:1rem}
+.build-templates .button[aria-pressed="true"]{background:#35261e}
+.build-business{border-left:3px solid var(--red)}
+.signal-handoff{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);align-items:center;gap:clamp(.75rem,2.5vw,1.75rem);padding:1rem clamp(1rem,3vw,1.75rem);border:1px solid #6b5140;border-radius:14px;background:var(--panel)}
+.signal-handoff-art{border-right:1px solid #6b5140;padding-right:1rem}
+@media(max-width:700px){.studio-stage,.welcome-stage,.build-canvas{grid-template-columns:1fr}.studio-display,.welcome-display{padding:.5rem}.studio-signal{max-height:5rem}.site-window-page .signal-trace{max-height:3.2rem}}
+@media(max-width:440px){.signal-handoff{grid-template-columns:1fr}.signal-handoff-art{display:none}}
+@media(prefers-reduced-motion:reduce){.fang-wordmark,.studio-signal rect,.signal-trace .trace-run,#screen[data-room="thread"] .project-flow svg circle{animation:none!important}}
