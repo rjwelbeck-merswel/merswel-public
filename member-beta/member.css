@@ -36,3 +36,7 @@ body[data-account-view="sign-in"] .providers .provider{display:grid;place-items:
 .embedded-account body[data-account-view="sign-in"] .card{padding:.6rem .85rem}
 @media(max-width:760px),(pointer:coarse){body[data-account-view="sign-in"] .chooser button,body[data-account-view="sign-in"] .providers button,.account-disclosure summary{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.account-disclosure[open]>p,.account-disclosure[open]>a{animation:none}}
+
+#auth.awaiting-code .divider,#auth.awaiting-code .providers{display:none}
+body[data-account-view="sign-in"] #auth:not(.awaiting-code){padding-top:.35rem}
+body[data-account-view="sign-in"] #auth.awaiting-code #otp-form{margin:.35rem 0}
