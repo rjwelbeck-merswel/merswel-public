@@ -1,5 +1,5 @@
 import {recoverDraft,writeRecovery,clearRecovery,renderExport,shouldHoldStudio} from './ux-state.js';
-import {mountAccess} from './access.js?v=20261223-public-entry2';
+import {mountAccess} from './access.js?v=20261223-public-entry3';
 import {projectHandoff} from './cinematic.js';
 import {renderStudio} from './studio.js';
 import {renderBuild,renderShop,templates,products} from './spaces.js';
@@ -60,7 +60,7 @@ const steps=()=>[
  ['Reach your audience','audience','Plan your launch',state.audiencePlan?'Audience plan saved':'']
 ];
 function home(){
- return '<header class="stack mw-front-hero mw-public-hero"><p class="mw-signature">Create. Connect. Showcase.</p><h1 class="mw-front-title">Keep your idea moving.</h1><p class="lead">A space to create, connect, and showcase your work.</p></header><section class="mw-faq" aria-labelledby="faq-heading"><h2 id="faq-heading">FAQs</h2><details><summary>What is Merswel?</summary><p>A workspace to discover, create, and showcase your work in one place. Member features are being connected in stages.</p></details><details><summary>How do I create an account?</summary><p>Select Sign up and enter your email. Founding access currently requires an approved email address; verify it using the code sent to your inbox. Google and Facebook buttons will become available once their sign-in connections are configured.</p></details><details><summary>Can I use Arcade without an account?</summary><p>Yes. You can explore Arcade as a guest, without linking an account.</p></details><details><summary>Do I need to connect social media accounts?</summary><p>No. Connecting supported platforms will be optional; Merswel will ask for permission before accessing a connected account.</p></details><details><summary>Who can find my profile?</summary><p>Your name and handle are discoverable by signed-in members by default. Make your account private in Settings to hide it from general search; exact handles can still open a limited profile.</p></details></section>';
+ return '<header class="stack mw-front-hero mw-public-hero"><p class="mw-signature">Create. Connect. Showcase.</p><h1 class="mw-front-title">Keep your idea moving.</h1><p class="lead">A space to create, connect, and showcase your work.</p></header><section class="mw-home-arcade" aria-labelledby="home-arcade-title"><div class="mw-arcade-title"><h2 id="home-arcade-title">Arcade</h2><span class="mw-arcade-caption">Play without an account</span></div><a class="mw-game-window" href="#quick-reflex-free" data-home-game aria-label="Play Quick Reflex"><img src="/project-thread/live-v2/quick-reflex-block.svg" alt="" width="720" height="400"><div class="mw-game-cover"><div><p class="mw-signature">Merswel Arcade</p><h3>Quick Reflex</h3><p>Step into the neighborhood.</p></div><span class="mw-game-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></a></section><section class="mw-faq" aria-labelledby="faq-heading"><h2 id="faq-heading">FAQs</h2><details><summary>What is Merswel?</summary><p>A workspace to discover, create, and showcase your work in one place. Member features are being connected in stages.</p></details><details><summary>How do I create an account?</summary><p>Select Sign up and enter your email. Founding access currently requires an approved email address; verify it using the code sent to your inbox. Google and Facebook buttons will become available once their sign-in connections are configured.</p></details><details><summary>Can I use Arcade without an account?</summary><p>Yes. You can explore Arcade as a guest, without linking an account.</p></details><details><summary>Do I need to connect social media accounts?</summary><p>No. Connecting supported platforms will be optional; Merswel will ask for permission before accessing a connected account.</p></details><details><summary>Who can find my profile?</summary><p>Your name and handle are discoverable by signed-in members by default. Make your account private in Settings to hide it from general search; exact handles can still open a limited profile.</p></details></section>';
 }
 const arcade=()=>'<header class="panel qr-hero"><div class="qr-hero-copy stack"><p class="eyebrow">Arcade</p><h1>Take a break.</h1><p>Enter the Quick Reflex world. No account needed. Use touch, keyboard, or a supported controller.</p><div>'+link('quick-reflex-free','Play Quick Reflex Free',true)+'</div></div><div class="qr-art"><img src="/project-thread/live-v2/quick-reflex-block.svg" alt="Illustrated Quick Reflex neighborhood at dusk." width="720" height="400"></div></header>';
 const routePlans={
@@ -91,6 +91,7 @@ const recorder=createOffAir({observe:(view,message)=>{
 const signup=()=>'<section class="panel stack mw-access-card mw-front-hero" aria-labelledby="member-signup-title"><p class="mw-signature">Create. Connect. Showcase.</p><h1 id="member-signup-title">Give your work a home.</h1><p class="lead">Create your Merswel account or sign in. Registration currently supports approved founding accounts.</p><a class="button primary" href="/signup/">Sign up / Sign in</a><p>Guest Studio, Build and Arcade remain available without an account.</p></section>';
 const pages={thread:home,signup,studio:()=>renderStudio(state),build:()=>renderBuild({...state,edits,recoverable,recovered,previewMode}),shop:()=>renderShop({...state,savedOnly},true),arcade,storefront:()=>plan('storefront'),audience:()=>plan('audience'),help,accessibility:accessPage};
 function route(){const r=location.hash.slice(1);return r==='quick-reflex-free'||Object.hasOwn(pages,r)?r:'thread';}
+let quickReturn='arcade';
 function render({move=false}={}){
  const r=route();document.body.dataset.publicRoute=r;if(move){refreshState();if(!edits)draftBase=draftVersion(state.draft);}unmount?.();unmount=null;micMonitor.stop();
  if(r!==current){if(current==='studio'){micMonitor.release();screen.querySelector('[data-mix-audio]')?.pause();beat.stop();recorder.leave();}access.route(r);current=r;}
@@ -98,7 +99,7 @@ function render({move=false}={}){
   if(a.dataset.nav===(r==='quick-reflex-free'?'arcade':r))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
  if(r==='quick-reflex-free'){
-  unmount=mountQuickReflex({screen,brand:$('.fang-wordmark'),member:false,onNavigate:()=>{},onExit:()=>{location.hash='arcade';}});return;
+  unmount=mountQuickReflex({screen,brand:$('.fang-wordmark'),member:false,onNavigate:()=>{},onExit:()=>{location.hash=quickReturn;quickReturn='arcade';}});return;
  }
  screen.className='view';screen.dataset.room=r;
  screen.innerHTML=pages[r]()+projectHandoff(r,true);
@@ -106,6 +107,7 @@ function render({move=false}={}){
  if(move){const h=screen.querySelector('h1');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});window.scrollTo(0,0);}
 }
 document.addEventListener('click',async e=>{
+ if(e.target.closest('[data-home-game]'))quickReturn='thread';
  const button=e.target.closest('[data-action]'), a=button?.dataset.action, v=button?.dataset.value, r=route();
  if(e.target.closest('.skip')){e.preventDefault();const h=screen.querySelector('h1');h?.setAttribute('tabindex','-1');h?.focus();return;}
  if(a==='studio-room'&&r==='studio'&&['booth','streaming'].includes(v)){if(state.studioRoom===v)return;if(unfinished()||beat.isMonitoring()){studioWarning();return;}screen.querySelector('[data-mix-audio]')?.pause();beat.stop();recorder.leave();state.studioRoom=v;void mutate(l=>{l.studioRoom=v;});}

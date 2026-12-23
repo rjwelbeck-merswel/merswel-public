@@ -78,3 +78,21 @@ body[data-public-route="thread"] footer{justify-content:flex-end;padding-block:.
 .mw-faq summary::-webkit-details-marker{display:none}.mw-faq summary::after{content:'+';font-size:1.15rem;color:var(--gold)}.mw-faq details[open] summary::after{content:'−'}
 .mw-faq details p{color:var(--muted);font-size:.86rem;margin:.4rem 0 .25rem;line-height:1.55}
 @media(max-width:600px){#member-dialog{width:96vw;max-height:94svh;border-radius:12px}#member-frame{height:calc(89svh - 48px)}.mw-faq summary{min-height:44px}}
+
+/* Unframed hero, with a playable Arcade entry directly below. */
+.mw-public-hero{min-height:clamp(16rem,44svh,30rem);border:0;border-radius:0;box-shadow:none;background:none;padding:clamp(1.7rem,6vw,4rem) .8rem}
+.mw-home-arcade{width:min(100%,780px);margin:0 auto clamp(1.7rem,5vw,3.5rem)}
+.mw-arcade-title{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .65rem}
+.mw-arcade-title h2{color:var(--gold);font-family:"Merswel Flow",cursive;font-weight:700;-webkit-text-stroke:.16px currentColor;font-size:1.25rem;margin:0}
+.mw-arcade-caption{color:var(--muted);font-size:.76rem}
+.mw-game-window{position:relative;display:block;overflow:hidden;isolation:isolate;border:1px solid #d8a65d55;border-radius:15px;aspect-ratio:16/8.2;background:#141116;box-shadow:0 12px 26px #0006;color:var(--ink);text-decoration:none}
+.mw-game-window img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.mw-game-window:where(:hover,:focus-visible){border-color:var(--mw-theme-rim)}
+.mw-game-window:hover img{transform:scale(1.025)}
+.mw-game-cover{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;padding:clamp(.8rem,3vw,1.5rem);background:linear-gradient(0deg,#080509ed 2%,#08050940 60%,transparent 100%)}
+.mw-game-cover h3{font-size:clamp(1.4rem,3.2vw,2.15rem);margin:.15rem 0;color:#fff;line-height:1.1}
+.mw-game-cover p{margin:0;color:#e4dcd2;font-size:clamp(.8rem,2vw,.96rem)}
+.mw-game-cover .mw-signature{color:var(--gold);font-size:.84rem}
+.mw-game-play{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--mw-theme-face);color:var(--mw-theme-ink);box-shadow:var(--mw-theme-depth);border:1px solid var(--mw-theme-rim)}
+@media(max-width:450px){.mw-public-hero{min-height:34svh}.mw-game-window{aspect-ratio:16/10}.mw-arcade-caption{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.mw-game-window img{transition:none}.mw-game-window:hover img{transform:none}}
