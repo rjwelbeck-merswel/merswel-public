@@ -1,4 +1,5 @@
 const guides={
+ signup:[['h1','Member registration is not open. Use Studio and Build as a guest. No account or email is collected.']],
  thread:[['h1','Start in Studio or Build. Project Flow shows the work you save on this device. Publishing and accounts are not available yet.']],
  studio:[['h1','Choose Camera Lab for video or Booth for audio. Start the room to request device access. You can record and save a take on this device. Streaming is not enabled.']],
  build:[['h1','Choose a template, edit the title and copy, and save a draft on this device. Nothing is published.']],
@@ -9,7 +10,7 @@ const guides={
  help:[['h1','Learn what is available now and what stays on this device.']],
  accessibility:[['h1','You can use a keyboard, larger text, a higher contrast mode, or the written guide.']]
 };
-const titles={thread:'Home',studio:'Studio',build:'Build',shop:'Shop',arcade:'Arcade','quick-reflex-free':'Quick Reflex',help:'Help',accessibility:'Accessibility',storefront:'Shop draft',audience:'Audience plan'};
+const titles={signup:'Member access',thread:'Home',studio:'Studio',build:'Build',shop:'Shop',arcade:'Arcade','quick-reflex-free':'Quick Reflex',help:'Help',accessibility:'Accessibility',storefront:'Shop draft',audience:'Audience plan'};
 export const libraryTitle=route=>'Merswel | '+(titles[route]??'Home');
 export function localGuideVoice(voices){return voices.find(v=>v.localService&&/^en(?:[-_]|$)/i.test(v.lang))??null;}
 export function createGuidePlayer({synth,Utterance,changed=()=>{}}){

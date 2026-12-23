@@ -1,0 +1,54 @@
+/* Merswel approved visual system: shared gold face, hollow alternative, compact controls.
+   Public guest edition: no member credentials, private assets, or account operations. */
+@font-face{font-family:"Merswel Flow";src:url("./fonts/Caveat-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+:root{
+ --mw-theme-ink:#211407;
+ --mw-theme-rim:#d8a65d;
+ --mw-theme-face:linear-gradient(163deg,#ffebba 0%,#efc77d 38%,#dbab5e 72%,#bf883d 100%);
+ --mw-theme-depth:inset 0 1px #fff9dfeb,inset 0 -2px #80522266,0 3px 0 -1px #5a3b21,0 8px 16px -9px #d187438c;
+ --mw-theme-burgundy:#31131c;
+ --mw-theme-surface:#141116;
+ --bg:#000;--panel:#100e11;--panel2:#171217;--ink:#faf8f2;--muted:#c9c6be;--gold:#e7c38a;--red:#9e394b;--line:#b499703b;
+ --mw-control-size:.75rem;--mw-control-height:30px;--mw-control-pad:.2rem .52rem;
+}
+body{background:radial-gradient(ellipse 70% 52% at 100% 0%,#31131c42,transparent 65%),#050405}
+body[data-client-preview=true] {background:var(--bg)}
+.mast .brand{color:var(--gold)}
+.mast{min-height:70px}
+.mast-actions {flex-wrap:wrap;justify-content:flex-end}
+.account-label{border-color:#b499704d;color:var(--muted);text-transform:none;letter-spacing:.015em;font-weight:550}
+.nav{gap:.42rem;border-color:transparent;position:relative;justify-content:flex-start;padding:.35rem 0 .65rem}
+.nav::after,.mw-divider{content:"";display:block;position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#d8a65d80 22%,#d8a65dca 48%,#96314274 77%,transparent);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}
+.nav a{display:inline-flex;gap:.38rem;min-height:36px;padding:.28rem .55rem;border:1px solid transparent;border-radius:.4rem;line-height:1.2;color:var(--ink);font-weight:600;text-decoration:none}
+.nav a[aria-current="page"]{color:var(--mw-theme-ink);background:var(--mw-theme-face);border-color:var(--mw-theme-rim);box-shadow:var(--mw-theme-depth)}
+.nav a:where(:hover,:focus-visible):not([aria-current]){border-color:#d8a65d67;background:#d8a65d15}
+.panel:not(.qr-game *),#screen[data-room="thread"] .project-flow,.welcome-hero{background:radial-gradient(ellipse at 100% 0%,#3517224d,transparent 55%),linear-gradient(150deg,#1a131933,#0c0b0e 60%);border:1px solid #d8a65d44;box-shadow:0 12px 32px #0004,inset 0 1px #fff3d112}
+.button,.minor,.primary{min-height:var(--mw-control-height);padding:var(--mw-control-pad);font-size:var(--mw-control-size);font-weight:580;line-height:1.2;border-radius:.45rem;gap:.38rem;text-shadow:none}
+.button:not(.primary),.minor:not(.primary){color:var(--ink);border-color:#d8a65d66;background:transparent;box-shadow:none}
+.button:not(.primary):is(:hover,:focus-visible),.minor:not(.primary):is(:hover,:focus-visible){background:#d8a65d15;border-color:var(--mw-theme-rim)}
+.button.primary,.primary:not(.client-hero .primary),.button[aria-pressed=true],.build-templates .button[aria-pressed=true]{
+ color:var(--mw-theme-ink);border-color:var(--mw-theme-rim);background:var(--mw-theme-face);box-shadow:var(--mw-theme-depth);text-shadow:none
+}
+.button.primary:is(:hover,:focus-visible),.primary:not(.client-hero .primary):is(:hover,:focus-visible){background:var(--mw-theme-face);border-color:#ffebba}
+.button:disabled,.primary:disabled{color:var(--muted);opacity:.6;background:transparent;box-shadow:none;border-color:var(--line);cursor:not-allowed}
+.mw-front-hero{padding:clamp(1.15rem,3vw,2.55rem);border-radius:16px;position:relative;overflow:hidden}
+.mw-front-title{font-size:clamp(2.2rem,5vw,4rem);line-height:1.06;letter-spacing:-.045em}
+.mw-signature{font-family:"Merswel Flow",cursive;font-size:var(--mw-control-size);font-weight:700;color:var(--gold);line-height:1.2;-webkit-text-stroke:.16px currentColor}
+.mw-member-note{border-left:2px solid #d8a65d; padding:.65rem .85rem;background:#3b1c2538;max-width:65ch;font-size:.86rem;color:var(--muted)}
+.mw-member-note strong{color:var(--ink)}
+.mw-front-card h2{font-size:1.15rem;font-weight:650;letter-spacing:0}
+.mw-access-card{max-width:44rem;margin:0 auto}
+.mw-access-card h1{font-size:clamp(2rem,5vw,3.5rem);max-width:none}
+.mw-access-card .button{align-self:start}
+.mw-signup-status{display:inline-flex;align-self:start;border-radius:99px;padding:.2rem .65rem;color:var(--gold);border:1px solid #d8a65d66;font-size:.78rem}
+.mw-status-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+@media(max-width:760px),(pointer:coarse){
+ :root{--mw-control-size:.8rem;--mw-control-height:44px;--mw-control-pad:.35rem .6rem}
+ .nav a{min-height:44px}.nav{gap:.25rem;flex-wrap:wrap}
+ .mast{min-height:74px}
+ .mast-actions {gap:.3rem}
+}
+@media(forced-colors:active){.nav a[aria-current],.button.primary,.button[aria-pressed=true]{color:ButtonText;background:ButtonFace;border:1px solid Highlight;box-shadow:none}.mw-signature{color:CanvasText;-webkit-text-stroke:0}}
+.mw-access-card > .button,.mw-access-card > .mw-signup-status{justify-self:start}
+.client-hero .primary{background:var(--client-accent);border-color:var(--client-accent);box-shadow:none;color:#fff}
+.mw-access-card .mw-access-back{width:var(--mw-control-height);min-width:var(--mw-control-height);height:var(--mw-control-height);padding:0}
