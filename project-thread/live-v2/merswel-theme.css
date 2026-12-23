@@ -100,11 +100,11 @@ body[data-public-route="thread"] footer{justify-content:flex-end;padding-block:.
 /* Celestial Merswel creator network: intentional, restrained gold accents. */
 .mw-celestial-hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.1fr);align-items:center;justify-items:stretch;gap:clamp(.8rem,3vw,2.5rem);min-height:clamp(26rem,57svh,38rem);text-align:left;padding:clamp(.9rem,3vw,2.8rem) 0;overflow:visible;border:0;background:none;box-shadow:none}
 .mw-celestial-copy{display:grid;align-content:center;gap:clamp(.65rem,2vw,1rem);padding:0 clamp(.2rem,1vw,.8rem)}
-.mw-celestial-copy .mw-front-title{font-size:clamp(2.55rem,5vw,4.45rem);font-weight:720;line-height:1.02;letter-spacing:-.047em;margin:0;color:var(--ink);max-width:none}
+.mw-celestial-copy .mw-front-title{font-size:clamp(2rem,4.2vw,3.8rem);font-weight:720;line-height:1.02;letter-spacing:-.047em;margin:0;color:var(--ink);max-width:none}
 .mw-celestial-copy .mw-front-title span{color:var(--gold);background:linear-gradient(150deg,#ffedbf,#e7c38a 45%,#bc8743);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .mw-celestial-copy .lead{max-width:45ch;font-size:clamp(.92rem,1.35vw,1.12rem);line-height:1.62;margin:0;color:var(--muted)}
 .mw-release-note{font-size:.72rem;color:#c2a779;margin:0;letter-spacing:.02em}
-.mw-orbit-scene{position:relative;isolation:isolate;min-width:0;aspect-ratio:600/430;display:grid;place-items:center;background:radial-gradient(ellipse 54% 54% at 48% 52%,#3f1e2659 0%,#21151d38 38%,transparent 100%);overflow:visible}
+.mw-orbit-scene{position:relative;isolation:isolate;min-width:0;aspect-ratio:600/430;display:grid;place-items:center;background:radial-gradient(ellipse 66% 56% at 48% 52%,#511e2a77 0%,#29182042 43%,transparent 100%);overflow:visible}
 .mw-orbit-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 28% 18%,#ffe7b955 0 1px,transparent 2px),radial-gradient(circle at 64% 76%,#d4a66f66 0 1px,transparent 2px),radial-gradient(circle at 85% 22%,#f4dfbe77 0 1px,transparent 2px),radial-gradient(circle at 12% 75%,#eAC08366 0 1px,transparent 2px),radial-gradient(circle at 49% 5%,#fff7df66 0 1px,transparent 2px);pointer-events:none}
 .mw-orbit-paths,.mw-orbit-screens{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mw-orbit-connect{stroke-dasharray:5 8;animation:mw-orbit-trace 9s linear infinite;filter:drop-shadow(0 0 3px #efc77d66)}
@@ -126,3 +126,6 @@ body[data-public-route="thread"] footer{justify-content:flex-end;padding-block:.
 @media(max-width:760px){.mw-celestial-hero{grid-template-columns:1fr;text-align:center;min-height:0;gap:.8rem;padding:1.1rem 0 1.45rem}.mw-celestial-copy{justify-items:center;gap:.55rem;padding:0 .35rem}.mw-celestial-copy .mw-front-title{font-size:clamp(2.2rem,7vw,3.6rem)}.mw-celestial-copy .lead{max-width:44ch;font-size:.91rem}.mw-orbit-scene{width:min(100%,520px);margin:auto;aspect-ratio:600/430}.mw-source-top{font-size:clamp(.49rem,2.15vw,.72rem)}.mw-source{padding:.28rem;gap:.18rem}.mw-hub-header strong{font-size:clamp(.55rem,2.55vw,.86rem)}.mw-hub-header svg{width:18px;height:18px}.mw-hub-tools i{font-size:clamp(.44rem,1.7vw,.65rem)}}
 @media(prefers-reduced-motion:reduce){.mw-source,.mw-orbit-connect{animation:none}}
 @media(forced-colors:active){.mw-celestial-copy .mw-front-title span{-webkit-text-fill-color:CanvasText;color:CanvasText;background:none}.mw-orbit-scene{display:none}}
+
+.mw-orbit-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 19% 30%,#fff3d4cc 0 1px,#e7c38a40 2px,transparent 5px),radial-gradient(circle at 76% 22%,#fff3d4bb 0 1px,#e7c38a33 2px,transparent 5px),radial-gradient(circle at 46% 7%,#f8e9c7bb 0 1px,transparent 3px),radial-gradient(circle at 80% 79%,#fff3d4bb 0 1px,#e7c38a33 2px,transparent 5px),radial-gradient(circle at 28% 88%,#f4d89acc 0 1px,transparent 3px)}
+.mw-orbit-connect{filter:drop-shadow(0 0 4px #efc77d99)}
