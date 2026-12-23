@@ -1,6 +1,6 @@
 const guides={
  signup:[['h1','Open the Merswel signup page for approved founding accounts. Studio and Build are also available as a guest.']],
- thread:[['h1','Sign up for a Merswel account, or select the Quick Reflex game window in Arcade below the hero. Registration is currently limited to approved founding accounts. Frequently asked questions follow.']],
+ thread:[['h1','Merswel is designed to bring favorite creators, channels, audiences, business and digital assets into one workspace. Connected experiences are rolling out in stages. Sign up with an approved founding email or enter Arcade below.']],
  studio:[['h1','Choose Camera Lab for video or Booth for audio. Start the room to request device access. You can record and save a take on this device. Streaming is not enabled.']],
  build:[['h1','Choose a template, edit the title and copy, and save a draft on this device. Nothing is published.']],
  shop:[['h1','Browse concepts or save gear picks on this device. Items are not for sale.']],
