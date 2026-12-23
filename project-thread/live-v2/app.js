@@ -1,5 +1,5 @@
 import {recoverDraft,writeRecovery,clearRecovery,renderExport,shouldHoldStudio} from './ux-state.js';
-import {mountAccess} from './access.js?v=20261223-public-entry1';
+import {mountAccess} from './access.js?v=20261223-public-entry2';
 import {projectHandoff} from './cinematic.js';
 import {renderStudio} from './studio.js';
 import {renderBuild,renderShop,templates,products} from './spaces.js';
@@ -60,7 +60,7 @@ const steps=()=>[
  ['Reach your audience','audience','Plan your launch',state.audiencePlan?'Audience plan saved':'']
 ];
 function home(){
- return '<header class="stack mw-front-hero mw-public-hero"><p class="mw-signature">Create. Connect. Showcase.</p><h1 class="mw-front-title">Keep your idea moving.</h1><p class="lead">A space to create, connect, and showcase your work.</p></header>';
+ return '<header class="stack mw-front-hero mw-public-hero"><p class="mw-signature">Create. Connect. Showcase.</p><h1 class="mw-front-title">Keep your idea moving.</h1><p class="lead">A space to create, connect, and showcase your work.</p></header><section class="mw-faq" aria-labelledby="faq-heading"><h2 id="faq-heading">FAQs</h2><details><summary>What is Merswel?</summary><p>A workspace to discover, create, and showcase your work in one place. Member features are being connected in stages.</p></details><details><summary>How do I create an account?</summary><p>Select Sign up and enter your email. Founding access currently requires an approved email address; verify it using the code sent to your inbox. Google and Facebook buttons will become available once their sign-in connections are configured.</p></details><details><summary>Can I use Arcade without an account?</summary><p>Yes. You can explore Arcade as a guest, without linking an account.</p></details><details><summary>Do I need to connect social media accounts?</summary><p>No. Connecting supported platforms will be optional; Merswel will ask for permission before accessing a connected account.</p></details><details><summary>Who can find my profile?</summary><p>Your name and handle are discoverable by signed-in members by default. Make your account private in Settings to hide it from general search; exact handles can still open a limited profile.</p></details></section>';
 }
 const arcade=()=>'<header class="panel qr-hero"><div class="qr-hero-copy stack"><p class="eyebrow">Arcade</p><h1>Take a break.</h1><p>Enter the Quick Reflex world. No account needed. Use touch, keyboard, or a supported controller.</p><div>'+link('quick-reflex-free','Play Quick Reflex Free',true)+'</div></div><div class="qr-art"><img src="/project-thread/live-v2/quick-reflex-block.svg" alt="Illustrated Quick Reflex neighborhood at dusk." width="720" height="400"></div></header>';
 const routePlans={
@@ -147,4 +147,13 @@ document.addEventListener('submit',async e=>{
 addEventListener('hashchange',()=>{if(current==='studio'&&route()!=='studio'&&(unfinished()||beat.isMonitoring())){restoreHash('studio');studioWarning();return;}render({move:true});});
 addEventListener('beforeunload',e=>{if(unfinished()||pendingTake()||boothMix.output()||(edits&&!recoverable)){e.preventDefault();e.returnValue=true;}});
 addEventListener('pagehide',()=>{beat.clear();boothMix.release();micMonitor.release();recorder.leave(true);});
+const memberDialog=$('#member-dialog'), memberFrame=$('#member-frame'), closeMemberDialog=$('#member-dialog-close');
+let accountOpener=null;
+document.addEventListener('click',e=>{
+ const opener=e.target.closest('[data-account-popup]');if(!opener||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!memberDialog?.showModal)return;
+ e.preventDefault();accountOpener=opener;memberFrame.src='/signup/?embed=1';memberDialog.showModal();document.body.classList.add('mw-account-open');closeMemberDialog.focus();
+});
+closeMemberDialog.onclick=()=>memberDialog.close();
+memberDialog.addEventListener('close',()=>{memberFrame.removeAttribute('src');document.body.classList.remove('mw-account-open');accountOpener?.focus();accountOpener=null;});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==memberFrame.contentWindow||!memberDialog.open||e.data?.type!=='merswel:member-ready')return;location.assign('/signup/');});
 render();

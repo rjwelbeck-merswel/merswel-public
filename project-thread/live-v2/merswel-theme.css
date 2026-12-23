@@ -62,3 +62,19 @@ body[data-public-route="thread"] footer{justify-content:flex-end;padding-block:.
 .mw-public-hero .lead{max-width:34ch;margin:0;font-size:clamp(.95rem,2vw,1.12rem)}
 .mw-public-hero .mw-signature{font-size:clamp(.95rem,2vw,1.2rem);margin:0}
 @media(max-width:450px){.mast{gap:.35rem}.mast .brand svg{max-width:45vw}#account-nav{gap:.35rem}.mw-public-hero{min-height:60svh}}
+
+/* Account modal shares the official same-origin signup page. */
+#member-dialog{position:fixed;inset:0;margin:auto;width:min(94vw,590px);max-height:90svh;padding:0;border:1px solid #d8a65d66;border-radius:18px;background:#100e11;color:var(--ink);overflow:hidden;box-shadow:0 20px 80px #000a;}
+#member-dialog:not([open]){display:none}
+#member-dialog::backdrop{background:#0806099c;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.mw-account-open{overflow:hidden}
+.mw-dialog-toolbar{min-height:44px;display:flex;justify-content:flex-end;align-items:center;padding:.45rem .6rem;border-bottom:1px solid #d8a65d26}
+.mw-dialog-close{width:var(--mw-control-height);min-width:var(--mw-control-height);height:var(--mw-control-height);padding:0;display:grid;place-items:center}
+#member-frame{display:block;width:100%;height:min(75svh,670px);border:0;background:transparent}
+.mw-faq{max-width:760px;margin:clamp(1rem,3vw,2rem) auto 2.5rem;padding:0 .2rem}
+.mw-faq h2{font-size:1.2rem;color:var(--gold);margin:0 0 .55rem;font-weight:650}
+.mw-faq details{border-bottom:1px solid #d8a65d30;padding:.72rem 0;color:var(--ink)}
+.mw-faq summary{font-size:.91rem;font-weight:600;cursor:pointer;color:var(--ink);min-height:32px;display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none}
+.mw-faq summary::-webkit-details-marker{display:none}.mw-faq summary::after{content:'+';font-size:1.15rem;color:var(--gold)}.mw-faq details[open] summary::after{content:'−'}
+.mw-faq details p{color:var(--muted);font-size:.86rem;margin:.4rem 0 .25rem;line-height:1.55}
+@media(max-width:600px){#member-dialog{width:96vw;max-height:94svh;border-radius:12px}#member-frame{height:calc(89svh - 48px)}.mw-faq summary{min-height:44px}}
