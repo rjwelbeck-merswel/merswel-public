@@ -1,5 +1,5 @@
 import {recoverDraft,writeRecovery,clearRecovery,renderExport,shouldHoldStudio} from './ux-state.js';
-import {mountAccess} from './access.js?v=20261223-signup';
+import {mountAccess} from './access.js?v=20261223-public-entry1';
 import {projectHandoff} from './cinematic.js';
 import {renderStudio} from './studio.js';
 import {renderBuild,renderShop,templates,products} from './spaces.js';
@@ -60,10 +60,7 @@ const steps=()=>[
  ['Reach your audience','audience','Plan your launch',state.audiencePlan?'Audience plan saved':'']
 ];
 function home(){
- const pts=[[20,77],[99,65],[179,48],[260,29],[342,11]];
- const current=steps(), count=current.filter(row=>row[3]).length;
- const plot='<svg viewBox="0 0 360 96" aria-hidden="true"><path d="M0 77H360M0 50H360M0 24H360" stroke="#574539" fill="none"/><polyline points="'+pts.map(x=>x.join(',')).join(' ')+'" fill="none" stroke="#97774a" stroke-dasharray="4 5" stroke-width="1.6"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4.7" stroke="#edc078" stroke-width="1.7" fill="'+(!i||current[i-1][3]?'#edc078':'#171719')+'"/>').join('')+'</svg>';
- return '<div class="split"><header class="stack mw-front-hero"><p class="mw-signature">Create. Connect. Showcase.</p><h1 class="mw-front-title">Keep your idea moving.</h1><p class="lead">Record in Studio, build a page, and give your work a home. Explore a workspace designed for creators.</p><div class="row">'+link('studio','Start in Studio',true)+link('build','Start in Build')+'</div><p class="mw-member-note"><strong>Guest workspace</strong> · Try the tools without an account. Drafts stay on this device. Member access is open for approved founding accounts.</p><div><a class="button" href="/signup/">Sign up / Sign in</a></div></header><section class="panel project-flow" aria-labelledby="flow-title"><div class="row"><p class="eyebrow">One idea, connected</p><span class="badge">'+count+' of 4 complete</span></div><h2 id="flow-title">Project Flow</h2>'+plot+'<ol class="flow-summary">'+current.map(([name,to,next,done])=>'<li><a href="#'+to+'"><b>'+name+'</b><small>'+(done||next)+'</small></a></li>').join('')+'</ol></section></div><section class="grid" aria-label="Explore Merswel"><article class="panel stack mw-front-card"><h2>Merswel Shop</h2><p>Explore ideas in automotive upgrades, robotics, and useful technology.</p><div>'+link('shop','Explore Shop')+'</div></article><article class="panel stack mw-front-card"><h2>Quick Reflex</h2><p>Take a break and explore the Quick Reflex world.</p><div>'+link('arcade','Open Arcade')+'</div></article></section>';
+ return '<header class="stack mw-front-hero mw-public-hero"><p class="mw-signature">Create. Connect. Showcase.</p><h1 class="mw-front-title">Keep your idea moving.</h1><p class="lead">A space to create, connect, and showcase your work.</p></header>';
 }
 const arcade=()=>'<header class="panel qr-hero"><div class="qr-hero-copy stack"><p class="eyebrow">Arcade</p><h1>Take a break.</h1><p>Enter the Quick Reflex world. No account needed. Use touch, keyboard, or a supported controller.</p><div>'+link('quick-reflex-free','Play Quick Reflex Free',true)+'</div></div><div class="qr-art"><img src="/project-thread/live-v2/quick-reflex-block.svg" alt="Illustrated Quick Reflex neighborhood at dusk." width="720" height="400"></div></header>';
 const routePlans={
@@ -95,7 +92,7 @@ const signup=()=>'<section class="panel stack mw-access-card mw-front-hero" aria
 const pages={thread:home,signup,studio:()=>renderStudio(state),build:()=>renderBuild({...state,edits,recoverable,recovered,previewMode}),shop:()=>renderShop({...state,savedOnly},true),arcade,storefront:()=>plan('storefront'),audience:()=>plan('audience'),help,accessibility:accessPage};
 function route(){const r=location.hash.slice(1);return r==='quick-reflex-free'||Object.hasOwn(pages,r)?r:'thread';}
 function render({move=false}={}){
- const r=route();if(move){refreshState();if(!edits)draftBase=draftVersion(state.draft);}unmount?.();unmount=null;micMonitor.stop();
+ const r=route();document.body.dataset.publicRoute=r;if(move){refreshState();if(!edits)draftBase=draftVersion(state.draft);}unmount?.();unmount=null;micMonitor.stop();
  if(r!==current){if(current==='studio'){micMonitor.release();screen.querySelector('[data-mix-audio]')?.pause();beat.stop();recorder.leave();}access.route(r);current=r;}
  for(const a of document.querySelectorAll('[data-nav]')){
   if(a.dataset.nav===(r==='quick-reflex-free'?'arcade':r))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');

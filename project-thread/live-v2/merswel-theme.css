@@ -52,3 +52,13 @@ body[data-client-preview=true] {background:var(--bg)}
 .mw-access-card > .button,.mw-access-card > .mw-signup-status{justify-self:start}
 .client-hero .primary{background:var(--client-accent);border-color:var(--client-accent);box-shadow:none;color:#fff}
 .mw-access-card .mw-access-back{width:var(--mw-control-height);min-width:var(--mw-control-height);height:var(--mw-control-height);padding:0}
+
+/* Minimal public entrance. Existing guest routes and content remain intact. */
+body[data-public-route="thread"] #access-tools,body[data-public-route="thread"] .public-footer-brand{display:none}
+body[data-public-route="thread"] footer{justify-content:flex-end;padding-block:.85rem 1.15rem}
+#account-nav a[aria-current="page"]{background:var(--mw-theme-face);color:var(--mw-theme-ink);border-color:var(--mw-theme-rim);box-shadow:var(--mw-theme-depth)}
+.mw-public-hero{min-height:clamp(25rem,calc(100svh - 190px),48rem);display:grid;place-content:center;justify-items:center;text-align:center;gap:.8rem;padding:clamp(1.4rem,4vw,3.2rem) .8rem;border:1px solid #d8a65d28;border-radius:18px;background:radial-gradient(ellipse 60% 48% at 50% 52%,#31131c65,transparent 100%);box-shadow:inset 0 1px #ffdf9b15}
+.mw-public-hero .mw-front-title{max-width:18ch;margin:0;line-height:1.08}
+.mw-public-hero .lead{max-width:34ch;margin:0;font-size:clamp(.95rem,2vw,1.12rem)}
+.mw-public-hero .mw-signature{font-size:clamp(.95rem,2vw,1.2rem);margin:0}
+@media(max-width:450px){.mast{gap:.35rem}.mast .brand svg{max-width:45vw}#account-nav{gap:.35rem}.mw-public-hero{min-height:60svh}}

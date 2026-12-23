@@ -1,6 +1,6 @@
 const guides={
  signup:[['h1','Open the Merswel signup page for approved founding accounts. Studio and Build are also available as a guest.']],
- thread:[['h1','Start in Studio or Build. Project Flow shows the work you save on this device. Publishing is not available. Approved founding accounts may sign up separately.']],
+ thread:[['h1','Sign up for a Merswel account or enter Arcade. Registration is currently limited to approved founding accounts.']],
  studio:[['h1','Choose Camera Lab for video or Booth for audio. Start the room to request device access. You can record and save a take on this device. Streaming is not enabled.']],
  build:[['h1','Choose a template, edit the title and copy, and save a draft on this device. Nothing is published.']],
  shop:[['h1','Browse concepts or save gear picks on this device. Items are not for sale.']],
