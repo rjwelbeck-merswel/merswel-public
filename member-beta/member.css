@@ -8,3 +8,31 @@ footer{justify-content:flex-end}#visitor-profile{display:grid;gap:.6rem}#back-re
 .embedded-account .card{border:0;background:transparent;box-shadow:none;border-radius:0;padding:clamp(.65rem,3vw,1.4rem);gap:.6rem}
 .embedded-account h1{font-size:clamp(1.7rem,5vw,2.65rem)}
 .embedded-account footer{padding:.1rem 1.4rem .75rem}
+
+/* Compact sign-in surface; information stays available in the disclosure. */
+body[data-account-view="sign-in"] .signature,body[data-account-view="sign-in"] #sub,body[data-account-view="sign-in"] footer{display:none}
+body[data-account-view="sign-in"] #title{position:absolute!important;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+body[data-account-view="sign-in"] .card{gap:.3rem}
+body[data-account-view="sign-in"] .chooser{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.4rem 0 .65rem}
+body[data-account-view="sign-in"] .chooser button{min-height:38px}
+body[data-account-view="sign-in"] #email-form{gap:.45rem;margin:.6rem 0}
+body[data-account-view="sign-in"] input{padding:.55rem .65rem}
+body[data-account-view="sign-in"] .providers{grid-template-columns:1fr;gap:.45rem}
+body[data-account-view="sign-in"] .providers button{min-height:38px}
+body[data-account-view="sign-in"] .providers .provider{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;font-size:1.05rem;line-height:1}
+#google .provider{color:#e5b963;background:#271d16}
+#facebook .provider{color:#a8bfe9;background:#172336}
+.account-disclosure{border:1px solid #d8a65d40;border-radius:7px;margin:.75rem 0 0;padding:.45rem .6rem;background:linear-gradient(150deg,#30212755,#100d12)}
+.account-disclosure summary{display:flex;justify-content:space-between;align-items:center;gap:.5rem;list-style:none;cursor:pointer;color:var(--gold);font-size:.78rem;font-weight:650;min-height:28px}
+.account-disclosure summary::-webkit-details-marker{display:none}
+.account-disclosure summary::after{content:'+';font-size:1.05rem;color:var(--gold)}
+.account-disclosure[open] summary::after{content:'−'}
+.account-disclosure>p,.account-disclosure>a{font-size:.76rem;line-height:1.45;margin:.5rem 0;display:block}
+.account-disclosure[open]>p,.account-disclosure[open]>a{animation:disclosure-reveal .18s ease both}
+@keyframes disclosure-reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.account-disclosure .status{margin-top:.6rem;padding:.4rem;font-size:.75rem}
+#notice:empty{display:none}
+.embedded-account body[data-account-view="sign-in"] main{padding:.15rem .6rem .6rem}
+.embedded-account body[data-account-view="sign-in"] .card{padding:.6rem .85rem}
+@media(max-width:760px),(pointer:coarse){body[data-account-view="sign-in"] .chooser button,body[data-account-view="sign-in"] .providers button,.account-disclosure summary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.account-disclosure[open]>p,.account-disclosure[open]>a{animation:none}}

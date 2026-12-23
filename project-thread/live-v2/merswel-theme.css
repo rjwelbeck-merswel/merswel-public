@@ -129,3 +129,9 @@ body[data-public-route="thread"] footer{justify-content:flex-end;padding-block:.
 
 .mw-orbit-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 19% 30%,#fff3d4cc 0 1px,#e7c38a40 2px,transparent 5px),radial-gradient(circle at 76% 22%,#fff3d4bb 0 1px,#e7c38a33 2px,transparent 5px),radial-gradient(circle at 46% 7%,#f8e9c7bb 0 1px,transparent 3px),radial-gradient(circle at 80% 79%,#fff3d4bb 0 1px,#e7c38a33 2px,transparent 5px),radial-gradient(circle at 28% 88%,#f4d89acc 0 1px,transparent 3px)}
 .mw-orbit-connect{filter:drop-shadow(0 0 4px #efc77d99)}
+
+/* Lightweight account overlay: form elements rather than a second landing page. */
+#member-dialog{width:min(94vw,440px);background:#100e11ee;border-color:#d8a65d55;border-radius:14px}
+.mw-dialog-toolbar{min-height:40px;border-bottom:0;padding:.35rem .6rem 0}
+#member-frame{height:min(72svh,430px)}
+@media(max-width:600px){#member-dialog{width:min(96vw,440px)}#member-frame{height:min(76svh,440px)}}

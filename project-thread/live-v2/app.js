@@ -156,6 +156,6 @@ document.addEventListener('click',e=>{
  e.preventDefault();accountOpener=opener;memberFrame.src='/signup/?embed=1';memberDialog.showModal();document.body.classList.add('mw-account-open');closeMemberDialog.focus();
 });
 closeMemberDialog.onclick=()=>memberDialog.close();
-memberDialog.addEventListener('close',()=>{memberFrame.removeAttribute('src');document.body.classList.remove('mw-account-open');accountOpener?.focus();accountOpener=null;});
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==memberFrame.contentWindow||!memberDialog.open||e.data?.type!=='merswel:member-ready')return;location.assign('/signup/');});
+memberDialog.addEventListener('close',()=>{memberFrame.removeAttribute('src');memberFrame.style.removeProperty('height');document.body.classList.remove('mw-account-open');accountOpener?.focus();accountOpener=null;});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==memberFrame.contentWindow||!memberDialog.open)return;if(e.data?.type==='merswel:member-ready'){location.assign('/signup/');return;}if(e.data?.type==='merswel:account-height'&&Number.isFinite(e.data.height)&&e.data.height>0&&e.data.height<3000){const max=Math.max(230,Math.floor(innerHeight*.9)-48);memberFrame.style.height=Math.max(220,Math.min(max,e.data.height+8))+'px';}});
 render();
