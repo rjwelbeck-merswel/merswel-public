@@ -18,3 +18,8 @@ html,body{background:#030303}.scene{filter:brightness(.17) saturate(.78);backgro
 @media(max-width:700px){.scene{background-image:url('/os/lounge-mobile-night-loop.webp'),url('/os/lounge-mobile-night-still.webp');background-size:cover;background-position:center center;filter:none}.furnace-motion{display:none!important}}
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.scene{background-image:url('/os/lounge-mobile-night-still.webp')}}
 @media(min-width:701px) and (prefers-reduced-motion:reduce){.furnace-motion{display:block}}
+
+/* Room sign has its own visual breathing room before the tool grid. */
+.launcher>.mw-room-sign{margin-bottom:clamp(1.25rem,3vh,2rem)}
+@media(max-width:700px){.launcher>.mw-room-sign{margin-bottom:1.25rem}}
+@media(max-height:560px) and (min-width:701px){.launcher>.mw-room-sign{margin-bottom:.8rem}}
