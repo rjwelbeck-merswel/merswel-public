@@ -19,8 +19,8 @@ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3
 
 const apps=[['compbine','Compbine'],['camera','Camera Lab'],['booth','Booth'],['studio','Studio'],['finance','Finance'],['inbox','Inbox'],['resume','Résumé'],['crm','CRM'],['workspace','Workspace'],['arcade','Arcade'],['browser','Browser'],['media','Media'],['profile','Profile'],['settings','Settings'],['help','Help & Support']];
 const gate=document.getElementById('gate'),frame=document.getElementById('account-frame'),grid=document.getElementById('grid');let prior=null;
-function openGate(name){prior=document.activeElement;document.getElementById('gate-title').textContent=name?'Access '+name:'One Merswel account';frame.src='/signup/?embed=1';gate.showModal();}
-for(const [id,name] of apps){const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+name+'</span>';b.onclick=()=>openGate(name);grid.append(b);}
+function openGate(name,id){try{if(id)sessionStorage.setItem("merswel.requested-app.v1",id);else sessionStorage.removeItem("merswel.requested-app.v1")}catch{}prior=document.activeElement;document.getElementById('gate-title').textContent=name?'Access '+name:'One Merswel account';frame.src='/signup/?embed=1';gate.showModal();}
+for(const [id,name] of apps){const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+name+'</span>';b.onclick=()=>openGate(name,id);grid.append(b);}
 document.getElementById('sign-in').onclick=e=>{e.preventDefault();openGate('')};
 document.getElementById('gate-close').onclick=()=>gate.close();
 gate.addEventListener('close',()=>{frame.removeAttribute('src');prior?.focus()});

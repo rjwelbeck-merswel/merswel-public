@@ -40,3 +40,5 @@ body[data-account-view="sign-in"] .providers .provider{display:grid;place-items:
 #auth.awaiting-code .divider,#auth.awaiting-code .providers{display:none}
 body[data-account-view="sign-in"] #auth:not(.awaiting-code){padding-top:.35rem}
 body[data-account-view="sign-in"] #auth.awaiting-code #otp-form{margin:.35rem 0}
+
+.remember-device{align-items:center;font-size:.86rem;margin:0 0 .15rem}.remember-note{font-size:.74rem;margin:.15rem 0 .8rem}.member-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:.75rem 0}.member-app{display:flex;justify-content:center;align-items:center;min-height:44px;padding:7px 5px;text-align:center;border:1px solid #776040;border-radius:8px;font-size:.78rem;color:#f2dba9;text-decoration:none;line-height:1.3;background:#181414}.member-app[aria-current=true]{background:#e6c385;color:#160e08;font-weight:700}.member-app:disabled{opacity:.55}.provider-connection-list{list-style:none;padding:0;margin:0}.provider-connection-list li{display:flex;justify-content:space-between;gap:8px;padding:.45rem 0;border-bottom:1px solid #604b3c}.provider-connection-list small{color:#d6c298;text-align:right;font-size:.72rem}
