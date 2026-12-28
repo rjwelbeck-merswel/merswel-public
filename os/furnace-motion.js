@@ -7,7 +7,7 @@
  const assetBase=new URL('.',document.currentScript.src);
  const scenes=[
   {file:'lounge-window.webp',iw:1672,ih:941,l:394,r:1287,t:458,b:558,coal:548,reflectY:655,reflectH:180},
-  {file:'lounge-window-mobile.webp',iw:941,ih:1672,l:200,r:776,t:848,b:921,coal:911,reflectY:1045,reflectH:250}
+  {file:'lounge-window-mobile.webp',iw:941,ih:1672,l:200,r:776,t:1090,b:1185,coal:1173,reflectY:1270,reflectH:160}
  ];
  let scene,photo,fire,light,ready=false,raf=0,last=0,w=0,h=0,dpr=1,generation=0;
  const tau=2*Math.PI,period=16;
@@ -25,6 +25,9 @@
   lc.fillStyle=mask;lc.fillRect(-1,-1,2,2);lc.restore();
  }
  function load(){
+  // Portrait viewport uses the pre-rendered native image loop. No rAF,
+  // viewport canvas resizes, or start-up CPU load on phones.
+  if(mobile.matches){++generation;ready=false;cancelAnimationFrame(raf);raf=0;return}
   const mine=++generation;scene=scenes[mobile.matches?1:0];ready=false;cancelAnimationFrame(raf);raf=0;photo=new Image();
   photo.onload=()=>{if(mine!==generation)return;prepare();ready=true;resize();sync()};
   photo.src=new URL(scene.file,assetBase).href;
