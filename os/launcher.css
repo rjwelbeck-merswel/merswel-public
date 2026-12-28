@@ -19,7 +19,8 @@ html,body{background:#030303}.scene{filter:brightness(.17) saturate(.78);backgro
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.scene{background-image:url('/os/lounge-mobile-night-still.webp')}}
 @media(min-width:701px) and (prefers-reduced-motion:reduce){.furnace-motion{display:block}}
 
-/* Room sign has its own visual breathing room before the tool grid. */
-.launcher>.mw-room-sign{margin-bottom:clamp(1.25rem,3vh,2rem)}
-@media(max-width:700px){.launcher>.mw-room-sign{margin-bottom:1.25rem}}
-@media(max-height:560px) and (min-width:701px){.launcher>.mw-room-sign{margin-bottom:.8rem}}
+/* Shared v28 launcher spacing — independent signage and tool field. */
+.launcher>.mw-room-sign{margin-block-end:clamp(1.25rem,3vh,2rem);line-height:1.35}
+.launcher-grid{row-gap:clamp(12px,2vh,24px)}
+@media(max-width:700px){.launcher>.mw-room-sign{margin-block-end:clamp(1.25rem,3vh,2rem)}.launcher-grid{row-gap:clamp(8px,1.3vh,14px);column-gap:6px}.launcher .tile{min-height:clamp(60px,8.5vh,76px)}}
+@media(max-height:560px) and (min-width:701px){.launcher>.mw-room-sign{margin-block-end:18px}.launcher-grid{row-gap:8px}}
