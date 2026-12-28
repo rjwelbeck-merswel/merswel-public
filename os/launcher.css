@@ -9,3 +9,7 @@ dialog{width:min(440px,calc(100vw - 24px));max-height:90svh;padding:13px 15px;bo
 @media(prefers-reduced-motion:reduce){.furnace-motion{display:none}}
 /* OS-only Remote Desk: sixteen unframed tools, four by four. */
 .launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px clamp(10px,2vw,24px)}@media(min-width:701px){.launcher{width:min(680px,100%)}.tile{min-height:clamp(57px,7.5vh,70px)}.tile svg{width:36px;height:36px}}@media(max-width:700px){.launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 3px}.launcher{width:min(350px,100%)}.tile{min-height:clamp(57px,8vh,72px);gap:5px}.tile svg{width:29px;height:29px}.tile span{font-size:11px;line-height:1.1}}
+
+/* Night room: only the fire and nearby reflected surfaces remain lit. */
+html,body{background:#030303}.scene{filter:brightness(.17) saturate(.78);background-color:#030303}.furnace-motion{display:block;mix-blend-mode:normal}.topbar .brand img{width:clamp(36px,4vw,52px)}.launcher-grid .tile::before{animation:none!important;opacity:.78}.launcher-grid .tile{min-width:0}
+@media(max-width:700px){.topbar{padding:14px 16px}.topbar .brand img{width:37px}.tile span{font-size:11.5px}.footer{font-size:11px}}
