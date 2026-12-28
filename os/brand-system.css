@@ -22,3 +22,61 @@
 @media(max-width:700px){.mw-brand-lockup{letter-spacing:.11em}.mw-room-sign{font-size:.63rem;letter-spacing:.22em;margin-bottom:.2rem}.launcher-grid .tile::before{width:3.6rem;height:3.6rem}.draft-head-left .mw-brand-lockup,.rd-header .mw-brand-lockup{font-size:.71rem}.draft-head-left .mw-brand-lockup img,.rd-header .mw-brand-lockup img{width:24px}}
 @media(prefers-reduced-motion:reduce){.launcher-grid .tile::before{animation:none;opacity:.82}.launcher-grid .tile,.launcher-grid .tile svg{transition:none}}
 .launcher-grid .tile span{color:var(--mw-brand-light);text-shadow:0 2px 6px #000c}
+
+/* MERSWEL v1 — canonical approved interface, mobile-first.
+   Icon-only controls retain their accessible name and native action. */
+:root {
+ --mw-brand-body:"Aptos","Segoe UI Variable Text","Helvetica Neue",system-ui,sans-serif;
+ --mw-display:"Iowan Old Style",Baskerville,"Baskerville Old Face",Georgia,serif;
+ --mw-type-page:clamp(2.05rem,4.7vw,3.65rem);
+ --mw-type-section:clamp(1.25rem,2.5vw,1.55rem);
+ --mw-type-body:1rem;--mw-type-note:.875rem;--mw-type-label:.75rem;
+ --mw-space-1:4px;--mw-space-2:8px;--mw-space-3:12px;--mw-space-4:16px;--mw-space-5:24px;--mw-space-6:32px;--mw-space-7:48px;
+ --mw-control-size:44px;--mw-control-radius:9px;--mw-icon-size:20px;
+ --mw-focus:#ffe4ab;
+ --mw-icon-back:url('/os/icons/back.svg');--mw-icon-search:url('/os/icons/search.svg');--mw-icon-close:url('/os/icons/close.svg');
+}
+@media(max-width:670px){:root{--mw-type-page:clamp(2rem,8.8vw,3.2rem)}}
+/* The interface stack and display stack are taken directly from Compbine. */
+.member-darkroom{--display:var(--mw-display);--interface:var(--mw-brand-body)}
+body:has(.launcher-grid),.draft-shell,.rd-workspace{font-family:var(--mw-brand-body)}
+/* Back has one geometry everywhere: original Merswel arrow, no written text. */
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return) {
+ inline-size:var(--mw-control-size)!important;block-size:var(--mw-control-size)!important;min-inline-size:var(--mw-control-size)!important;min-block-size:var(--mw-control-size)!important;
+ flex:none!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;
+ color:var(--gold,var(--mw-brand-gold))!important;border-radius:var(--mw-control-radius)!important;font-size:0!important;line-height:0!important;
+ background:none!important;border:1px solid transparent!important;box-shadow:none!important;text-shadow:none!important;
+}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back]){display:inline-flex!important}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return) > :is(span,svg,img){display:none!important}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return)::before{
+ content:"";display:block;inline-size:var(--mw-icon-size);block-size:var(--mw-icon-size);flex:none;
+ background:currentColor;
+ -webkit-mask:var(--mw-icon-back) center/contain no-repeat;mask:var(--mw-icon-back) center/contain no-repeat
+}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return):is(:hover,:focus-visible){background:#a29a811c!important;border-color:#c7bba741!important}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return):focus-visible{outline:2px solid var(--mw-focus);outline-offset:3px}
+.member-darkroom .top .os-mobile-return{margin-inline-end:auto}
+.member-darkroom .top .search-launch{
+ align-items:center!important;justify-content:center!important;flex:none!important;gap:0!important;
+ inline-size:var(--mw-control-size)!important;block-size:var(--mw-control-size)!important;min-block-size:var(--mw-control-size)!important;min-inline-size:var(--mw-control-size)!important;
+ padding:0!important;border-radius:var(--mw-control-radius)!important;
+}
+.member-darkroom .top .search-launch > :is(span,svg){display:none!important}
+.member-darkroom .top .search-launch::before{
+ content:"";inline-size:var(--mw-icon-size);block-size:var(--mw-icon-size);flex:none;background:currentColor;
+ -webkit-mask:var(--mw-icon-search) center/contain no-repeat;mask:var(--mw-icon-search) center/contain no-repeat
+}
+body .mw-close{
+ inline-size:var(--mw-control-size)!important;block-size:var(--mw-control-size)!important;min-inline-size:var(--mw-control-size)!important;min-block-size:var(--mw-control-size)!important;
+ display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0!important;font-size:0!important;line-height:0!important;border-radius:var(--mw-control-radius)!important
+}
+body .mw-close > :is(span,svg,img){display:none!important}
+body .mw-close::before{content:"";display:block;inline-size:var(--mw-icon-size);block-size:var(--mw-icon-size);background:currentColor;-webkit-mask:var(--mw-icon-close) center/contain no-repeat;mask:var(--mw-icon-close) center/contain no-repeat}
+@media(forced-colors:active){
+ :is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return,.member-darkroom .top .search-launch,body .mw-close)::before{background:ButtonText;forced-color-adjust:none}
+}
+/* Older retained journeys share the exact current M asset; no second lockup. */
+body .mw-classic-mark{display:block;inline-size:40px;block-size:40px;object-fit:contain}
+
+body[data-account-view],body:has(.launcher-grid){font-family:var(--mw-brand-body)}
