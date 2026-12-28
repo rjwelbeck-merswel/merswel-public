@@ -19,12 +19,12 @@ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3
 
 const apps=[['compbine','Compbine'],['camera','Camera Lab'],['booth','Booth'],['studio','Studio'],['finance','Finance'],['inbox','Inbox'],['resume','Résumé'],['crm','CRM'],['workspace','Workspace'],['arcade','Arcade'],['browser','Browser'],['media','Media'],['profile','Profile'],['settings','Settings'],['help','Help & Support']];
 const gate=document.getElementById('gate'),frame=document.getElementById('account-frame'),grid=document.getElementById('grid');let prior=null;
-function openGate(name,id){try{if(id)sessionStorage.setItem("merswel.requested-app.v1",id);else sessionStorage.removeItem("merswel.requested-app.v1")}catch{}prior=document.activeElement;document.getElementById('gate-title').textContent=name?'Access '+name:'One Merswel account';frame.src='/signup/?embed=1';gate.showModal();}
+function openGate(name,id){try{if(id)sessionStorage.setItem("merswel.requested-app.v1",id);else sessionStorage.removeItem("merswel.requested-app.v1")}catch{}prior=document.activeElement;document.getElementById('gate-title').textContent=name?'Access '+name:'One Merswel account';frame.src='/signup/?embed=1&v=20261228-identity';gate.showModal();}
 for(const [id,name] of apps){const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+name+'</span>';b.onclick=()=>openGate(name,id);grid.append(b);}
 document.getElementById('sign-in').onclick=e=>{e.preventDefault();openGate('')};
 document.getElementById('gate-close').onclick=()=>gate.close();
 gate.addEventListener('close',()=>{frame.removeAttribute('src');prior?.focus()});
 gate.addEventListener('click',e=>{if(e.target===gate){const r=gate.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gate.close();}});
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type==='merswel:account-height'&&Number.isFinite(d.height)){frame.style.height=Math.min(Math.max(d.height,240),Math.round(innerHeight*.79))+'px';}if(d?.type==='merswel:member-ready'){location.assign('/signup/');}});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type==='merswel:account-height'&&Number.isFinite(d.height)){frame.style.height=Math.min(Math.max(d.height,240),Math.round(innerHeight*.79))+'px';}if(d?.type==='merswel:member-ready'){location.assign('/signup/?v=20261228-identity');}});
 const legacy=new Set(['thread','studio','build','shop','arcade','help','accessibility','watch','play','live','project','business-workspaces']);
 const hash=location.hash.slice(1).split('/')[0];if(legacy.has(hash)&&hash!=='thread')location.replace('/guest/'+location.hash);
