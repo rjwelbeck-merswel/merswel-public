@@ -2,7 +2,7 @@
 export const TRUST_KEY='merswel.auth.trusted-device.v1';
 export const SESSION_KEY='merswel.member.beta.session.v1';
 export const APP_INTENT_KEY='merswel.requested-app.v1';
-export const APPS=Object.freeze({compbine:'Compbine',camera:'Camera Lab',booth:'Booth',studio:'Studio',finance:'Finance',inbox:'Inbox',resume:'Résumé',crm:'CRM',workspace:'Workspace',arcade:'Arcade',browser:'Browser',media:'Media',profile:'Profile',settings:'Settings',help:'Help & Support'});
+export const APPS=Object.freeze({compbine:'Compbine',camera:'Camera Lab',booth:'Booth',studio:'Studio',finance:'Finance',inbox:'Inbox',resume:'Résumé',crm:'CRM',workspace:'Workspace',arcade:'Arcade',browser:'Browser',media:'Media',profile:'Profile',settings:'Settings',remoteDesk:'Remote Desk',help:'Help & Support'});
 export function deviceSession({local,session}){
  const get=(store,key)=>{try{return store.getItem(key)}catch{return null}};
  const put=(store,key,value)=>{try{store.setItem(key,value);return true}catch{return false}};

@@ -14,17 +14,18 @@ browser:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 3 4 15 0 18m0-1
 media:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 6 3-6 3zM6 17h12"/>',
 profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
 settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3 4 0 1 3 3 1 3 2-1 4 1 3-3 2-3 1-1 3h-4l-1-3-3-1-3-2 1-3-1-4 3-2 3-1z"/>',
+remoteDesk:'<rect x="2" y="3" width="15" height="12" rx="2"/><path d="M9.5 15v5m-4 0h8"/><rect x="16" y="10" width="6" height="12" rx="1.3"/><path d="M18 19h2"/>',
 help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/>'
 };
 
-const apps=[['compbine','Compbine'],['camera','Camera Lab'],['booth','Booth'],['studio','Studio'],['finance','Finance'],['inbox','Inbox'],['resume','Résumé'],['crm','CRM'],['workspace','Workspace'],['arcade','Arcade'],['browser','Browser'],['media','Media'],['profile','Profile'],['settings','Settings'],['help','Help & Support']];
+const apps=[['compbine','Compbine'],['camera','Camera Lab'],['booth','Booth'],['studio','Studio'],['finance','Finance'],['inbox','Inbox'],['resume','Résumé'],['crm','CRM'],['workspace','Workspace'],['arcade','Arcade'],['browser','Browser'],['media','Media'],['profile','Profile'],['settings','Settings'],['remoteDesk','Remote Desk'],['help','Help & Support']];
 const gate=document.getElementById('gate'),frame=document.getElementById('account-frame'),grid=document.getElementById('grid');let prior=null;
-function openGate(name,id){try{if(id)sessionStorage.setItem("merswel.requested-app.v1",id);else sessionStorage.removeItem("merswel.requested-app.v1")}catch{}prior=document.activeElement;document.getElementById('gate-title').textContent=name?'Access '+name:'One Merswel account';frame.src='/signup/?embed=1&v=20261228-identity';gate.showModal();}
+function openGate(name,id){try{if(id)sessionStorage.setItem("merswel.requested-app.v1",id);else sessionStorage.removeItem("merswel.requested-app.v1")}catch{}prior=document.activeElement;document.getElementById('gate-title').textContent=name?'Access '+name:'One Merswel account';frame.src='/signup/?embed=1&v=20261228-remote';gate.showModal();}
 for(const [id,name] of apps){const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+name+'</span>';b.onclick=()=>openGate(name,id);grid.append(b);}
 document.getElementById('sign-in').onclick=e=>{e.preventDefault();openGate('')};
 document.getElementById('gate-close').onclick=()=>gate.close();
 gate.addEventListener('close',()=>{frame.removeAttribute('src');prior?.focus()});
 gate.addEventListener('click',e=>{if(e.target===gate){const r=gate.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gate.close();}});
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type==='merswel:account-height'&&Number.isFinite(d.height)){frame.style.height=Math.min(Math.max(d.height,240),Math.round(innerHeight*.79))+'px';}if(d?.type==='merswel:member-ready'){location.assign('/signup/?v=20261228-identity');}});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type==='merswel:account-height'&&Number.isFinite(d.height)){frame.style.height=Math.min(Math.max(d.height,240),Math.round(innerHeight*.79))+'px';}if(d?.type==='merswel:member-ready'){location.assign('/signup/?v=20261228-remote');}});
 const legacy=new Set(['thread','studio','build','shop','arcade','help','accessibility','watch','play','live','project','business-workspaces']);
 const hash=location.hash.slice(1).split('/')[0];if(legacy.has(hash)&&hash!=='thread')location.replace('/guest/'+location.hash);
