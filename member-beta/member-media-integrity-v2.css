@@ -1,0 +1,7 @@
+/* Additive canonical Media disclosure; exact hashes and recovery copy controls wrap on phone. */
+.member-media-integrity{min-width:0;max-width:100%;margin:.35rem 0;color:#e7c38a;font-size:.75rem}
+.member-media-integrity summary{cursor:pointer}
+.member-media-integrity code{display:block;overflow-wrap:anywhere;word-break:normal;color:var(--ink);font-size:.72rem;margin:.25rem 0}
+.member-media-recovery{flex-basis:100%;min-width:0;display:grid;gap:.3rem}
+.member-media-recovery p{font-size:.75rem;overflow-wrap:anywhere}
+.member-media-recovery button{white-space:normal}
