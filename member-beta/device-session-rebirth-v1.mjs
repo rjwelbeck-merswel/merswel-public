@@ -1,0 +1,48 @@
+/* Same-origin Merswel session persistence. No provider tokens or secrets are added here. */
+export const TRUST_KEY='merswel.auth.trusted-device.v1';
+export const SESSION_KEY='merswel.member.beta.session.v1';
+export const APP_INTENT_KEY='merswel.requested-app.v1';
+export const APPS=Object.freeze({compbine:'Compbine',camera:'Camera Lab',booth:'Booth',studio:'Studio',finance:'Finance',inbox:'Inbox',resume:'Résumé',crm:'CRM',workspace:'Workspace',arcade:'Arcade',browser:'Browser',media:'Media',profile:'Profile',settings:'Settings',remoteDesk:'Remote Desk',help:'Help & Support'});
+export function deviceSession({local,session}){
+ const get=(store,key)=>{try{return store.getItem(key)}catch{return null}};
+ const put=(store,key,value)=>{try{store.setItem(key,value);return true}catch{return false}};
+ const remove=(store,key)=>{try{store.removeItem(key)}catch{}};
+ let trusted=get(local,TRUST_KEY)==='yes';
+ // Keep an already-open old tab on its original session until the person chooses persistence at sign-in.
+ const store=()=>trusted?local:session;
+ const clearKey=key=>{remove(local,key);remove(session,key)};
+ const authStorage={getItem:key=>get(store(),key),setItem:(key,value)=>{if(!put(store(),key,value))throw Error('Browser session storage is unavailable.');},removeItem:clearKey};
+ function choose(remember){
+  const desired=Boolean(remember);
+  if(desired!==trusted){
+   // Only called from sign-in before requesting a code or starting a provider consent.
+   // Never move a prior user's token between storage areas.
+   clearKey(SESSION_KEY);clearKey(SESSION_KEY+'-code-verifier');
+  }
+  trusted=desired&&put(local,TRUST_KEY,'yes');
+  if(!trusted)remove(local,TRUST_KEY);
+  return trusted;
+ }
+ function clear(){clearKey(SESSION_KEY);clearKey(SESSION_KEY+'-code-verifier');remove(local,TRUST_KEY);trusted=false;}
+ return {storage:authStorage,choose,clear,remembered:()=>trusted};
+}
+export function requestedApp(session){try{let k=session.getItem(APP_INTENT_KEY);return Object.hasOwn(APPS,k)?k:null}catch{return null}}
+export function requestApp(session,key){try{if(Object.hasOwn(APPS,key))session.setItem(APP_INTENT_KEY,key);else session.removeItem(APP_INTENT_KEY)}catch{}}
+const founderURL='https://merswel-os-launcher-preview.merswel.chatgpt.site/#';
+export function renderMemberApps(doc,account,session,openMedia){
+ const root=doc.getElementById('member-apps');if(!root)return;
+ const selected=requestedApp(session);const status=doc.getElementById('app-intent');
+ status.textContent=selected?'Your selected app: '+APPS[selected]+'. This is your shared verified identity; account-backed tool connections are being phased in.':'One verified Merswel identity; tools are being connected in stages.';
+ root.replaceChildren();
+ for(const [key,label] of Object.entries(APPS)){
+  let el=doc.createElement('button');el.type='button';el.className='member-app';el.textContent=label;
+  if(key===selected)el.setAttribute('aria-current','true');
+  if(key==='media'&&typeof openMedia==='function'){el.onclick=openMedia;el.setAttribute('aria-label','Media — your device-local library');}else if(key==='profile'||key==='settings')el.onclick=()=>{doc.getElementById(key+'-tab').click()};
+  else if(account.memberRole==='founder'){
+   el=doc.createElement('a');el.className='member-app';el.textContent=label;el.href=founderURL+key;
+   el.setAttribute('aria-label',label+' — protected founder workspace');
+   if(key===selected)el.setAttribute('aria-current','true');
+  }else{el.disabled=true;el.title='Member connection not active yet';}
+  root.append(el);
+ }
+}

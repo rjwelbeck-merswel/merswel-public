@@ -1,0 +1,1 @@
+const u=new URL("/signup/",location.origin);if(new URLSearchParams(location.search).get("embed")==="1")u.searchParams.set("embed","1");if(/^#member\/[a-z0-9_]{3,24}$/.test(location.hash)||location.hash==="#room/media")u.hash=location.hash;location.replace(u.href);
