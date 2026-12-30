@@ -1,0 +1,6 @@
+/* Full profile names are presentation only. Keep long names visible and wrapped. */
+#account-panel,#account-panel>*,#profile-content,#search-results>article{min-width:0}
+#title,#title bdi,#profile-name,#visitor-name,#search-results strong{max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
+#profile-name,#visitor-name,#search-results strong{unicode-bidi:isolate}
+#profile-name{font-weight:700;color:var(--ink)}
+#name-help{margin:0;font-size:.78rem}
