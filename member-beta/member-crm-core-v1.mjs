@@ -1,0 +1,27 @@
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const activeOwner=a=>a?.view==='member-home'&&uuid.test(a.userId||'')?a.userId.toLowerCase():null;
+const field=(v,n,required=false)=>{if(typeof v!=='string'||v.length>n||/[\u0000-\u001f\u007f]/.test(v)||(required&&!v.trim()))throw Error('Enter valid contact, project and action text.');return v};
+export function validDate(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+'T00:00:00Z');return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===v&&v>='1900-01-01'}
+export function cleanFields(x){if(!x||typeof x!=='object')throw Error('Invalid follow-up.');return {contact:field(x.contact,160,true),project:field(x.project,160),action:field(x.action,300,true),due:validDate(x.due)?x.due:(()=>{throw Error('Enter a valid next-action date.')})()}}
+function validRevision(n){if(!Number.isSafeInteger(n)||n<0)throw Error('Invalid revision.');}
+export function nextRecord(prev,id,revision,change,now){if(!uuid.test(id))throw Error('Invalid follow-up.');validRevision(revision);if((prev?.revision??0)!==revision)throw Error('This follow-up changed elsewhere. Refresh and review before saving.');
+ if(!['save','complete','archive'].includes(change?.type))throw Error('Invalid action.');if(prev?.status==='archived')throw Error('Archived records are read-only.');if(!prev&&change.type!=='save')throw Error('Follow-up not found.');
+ let data,status,event;
+ if(change.type==='save'){data=cleanFields(change.fields);status='open';event={type:prev?.status==='completed'?'reopened':prev?'edited':'created',at:now,fields:data};}
+ else {data=prev.fields;if(change.type==='complete'){if(prev.status!=='open')throw Error('Already completed.');status='completed';event={type:'completed',at:now,fields:data};}else{status='archived';event={type:'archived',at:now,fields:data};}}
+ if((prev?.history.length||0)>=500)throw Error('History capacity reached. Export and create a new follow-up.');return {id,revision:revision+1,fields:{...data},status,createdAt:prev?.createdAt||now,updatedAt:now,history:[...prev?.history||[],event]};}
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const finish=t=>new Promise((ok,no)=>{t.oncomplete=ok;t.onabort=()=>no(t.error||Error('Device storage aborted.'));t.onerror=()=>{}});
+export function crmStore(idb=globalThis.indexedDB){let opened;async function db(){return opened??=new Promise((ok,no)=>{const r=idb.open('merswel.member.crm.metadata.v1',1);r.onupgradeneeded=()=>{const s=r.result.createObjectStore('followups',{keyPath:['owner','id']});s.createIndex('owner','owner')};r.onsuccess=()=>ok(r.result);r.onerror=()=>{opened=null;no(r.error)}})}
+ return {async list(owner){let d=await db(),t=d.transaction('followups','readonly');return req(t.objectStore('followups').index('owner').getAll(owner))},
+ async change(owner,id,revision,change,guard){let d=await db();guard();let t=d.transaction('followups','readwrite'),done=finish(t),s=t.objectStore('followups');try{let old=await req(s.get([owner,id]));guard();let row={...nextRecord(old,id,revision,change,new Date().toISOString()),owner};await req(s.put(row));guard();await done;return row;}catch(e){try{t.abort()}catch{}await done.catch(()=>{});throw e;}}};}
+export const filterRows=(rows,{query='',status='open',today=''}={})=>rows.filter(r=>(status==='all'||status==='due'&&r.status==='open'&&r.fields.due<=today||r.status===status)&&[r.fields.contact,r.fields.project,r.fields.action].join(' ').toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.fields.due.localeCompare(b.fields.due)||a.id.localeCompare(b.id));
+const safeCsv=v=>{let s=String(v??'');if(/^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+const exportRows=rows=>rows.map(({owner,...r})=>r).sort((a,b)=>a.id.localeCompare(b.id));
+export function jsonExport(rows){return JSON.stringify({schema:'merswel.crm.followups.v1',followups:exportRows(rows)},null,2)+'\n'}
+export function csvExport(rows){let cols=['id','revision','status','contact','project','action','due','created_at','updated_at','history_json'];return [cols.join(','),...exportRows(rows).map(r=>[r.id,r.revision,r.status,r.fields.contact,r.fields.project,r.fields.action,r.fields.due,r.createdAt,r.updatedAt,JSON.stringify(r.history)].map(safeCsv).join(','))].join('\r\n')+'\r\n'}
+export function createCrmService({verify,store=crmStore()}={}){let owner=null,epoch=0;
+ function bind(a){let n=activeOwner(a);if(n!==owner){owner=n;epoch++;}}
+ function reset(){owner=null;epoch++;}
+ async function authorized(){let id=owner,e=epoch;if(!id)throw Error('Verified member required.');let a;try{a=await verify()}catch{if(e===epoch)reset();throw Error('Member access changed.');}if(id!==owner||e!==epoch||activeOwner(a)!==id){if(e===epoch)reset();throw Error('Member access changed.');}return ()=>{if(id!==owner||e!==epoch)throw Error('Member access changed.');return id};}
+ return {bind,reset,async list(){let guard=await authorized(),r=await store.list(guard());guard();return r;},async change(id,revision,change){let g=await authorized(),r=await store.change(g(),id,revision,change,g);g();return r;},async export(format){if(!['json','csv'].includes(format))throw Error('Invalid export format.');let g=await authorized(),r=await store.list(g());g();return format==='json'?jsonExport(r):csvExport(r);}};}

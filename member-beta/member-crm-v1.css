@@ -1,0 +1,10 @@
+#crm-content{min-width:0}
+#crm-content .member-crm-actions,#crm-content .member-crm-filters{display:flex;gap:.5rem;flex-wrap:wrap;align-items:end;margin:.75rem 0}
+#crm-content .member-crm-filters label{flex:1 1 11rem;min-width:0}
+#crm-content label{display:grid;gap:.25rem}
+#crm-content input,#crm-content select{width:100%;min-width:0;box-sizing:border-box}
+#crm-content article,#member-crm-editor form{border:1px solid var(--line,rgba(255,255,255,.18));border-radius:.75rem;padding:1rem;margin:.75rem 0;min-width:0;overflow-wrap:anywhere}
+#member-crm-editor form{display:grid;gap:.65rem}
+#crm-content article p{white-space:pre-wrap;margin:.5rem 0}
+#crm-content details{margin:.75rem 0}
+#crm-content summary{cursor:pointer}
