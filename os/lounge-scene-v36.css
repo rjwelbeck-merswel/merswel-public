@@ -1,0 +1,14 @@
+/* v36: nine primary destinations, room composition shifted below the tool plane. */
+:root{--mw-hearth-drop:clamp(80px,19svh,210px)}
+.scene,.room-ambient{transform:translateY(var(--mw-hearth-drop));mask-image:linear-gradient(to bottom,transparent,#000 12%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%)}
+.launcher-grid .tile::before{display:none!important;content:none!important}
+.stage{padding-block:0;min-height:0;place-items:center}
+.launcher{width:min(670px,100%)}
+.launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,3svh,32px) clamp(20px,5vw,72px)}
+.launcher .tile{min-height:clamp(56px,9svh,76px)}
+.launcher>.mw-room-sign{margin-block:0 clamp(22px,3svh,38px)}
+.launcher .welcome{color:#fff;margin-block-start:clamp(18px,3svh,30px)}
+.gate-note{font-size:.83rem;line-height:1.4;color:#f3dfb5;margin:6px 0 10px}
+@media(max-aspect-ratio:3/4){:root{--mw-hearth-drop:clamp(85px,20svh,180px)}.launcher{width:min(380px,100%)}.stage{padding-block:0}.launcher-grid{gap:clamp(14px,2.8svh,23px) 13px}.launcher .tile{min-height:clamp(48px,7.5svh,65px)}}
+@media(max-height:620px) and (min-aspect-ratio:4/3){:root{--mw-hearth-drop:clamp(60px,18svh,110px)}.launcher{width:min(960px,100%)}.launcher-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.launcher .tile{min-height:48px}.launcher>.mw-room-sign{margin-block-end:16px}.launcher .welcome{margin-top:15px}}
+@media(max-height:540px) and (max-aspect-ratio:3/4){.launcher-grid{gap:7px}.launcher .tile{min-height:44px}.launcher>.mw-room-sign{margin-block-end:12px}.launcher .welcome{margin-top:12px}}
