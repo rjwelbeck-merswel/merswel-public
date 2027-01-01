@@ -12,3 +12,26 @@
 .member-booth .member-booth-beat-list .member-booth-beat-row[aria-pressed=true]{background:#30291d;color:#f6d991;opacity:1}
 .member-booth .member-booth-beat-list .member-booth-beat-row:focus-visible{outline:2px solid #e1c68b;outline-offset:-2px}
 .member-booth-loaded{margin:0;color:#e1c68b;font-size:.92rem}.member-booth-advanced summary{cursor:pointer;padding:12px 0;color:#e1c68b}.member-booth-advanced[open]{display:grid;gap:10px}
+/* Vocal-first workstation, compact at phone widths. */
+.member-booth-transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:#191815;border:1px solid #6b5637;border-radius:10px;min-width:0}
+.member-booth-clock{font-variant-numeric:tabular-nums;font-size:1.35rem;font-weight:700;line-height:1.25;color:#f4e0ac;min-width:3.5rem}
+.member-booth-mic-state{font-size:.78rem;color:#d3c49f;flex:1;min-width:4.4rem}
+.member-booth .member-booth-record{background:#be3d45!important;color:#fff!important;border:1px solid #d9565d!important;font-weight:700;min-height:44px;white-space:nowrap}
+.member-booth .member-booth-stop{min-height:44px;white-space:nowrap}
+.member-booth-track-stack{display:grid;gap:10px;min-width:0}
+.member-booth-lane{display:grid;gap:8px;background:#181715;border:1px solid #514633;border-radius:10px;padding:12px;min-width:0}
+.member-booth-lane h3{margin:0;color:#e7c984;font-size:1rem;letter-spacing:.02em}
+.member-booth-lane audio{max-width:100%;min-width:0}
+.member-booth-meter{display:flex;align-items:center;gap:8px;min-width:0}
+.member-booth-meter meter{flex:1;height:13px;min-width:60px;accent-color:#d4ac55}
+.member-booth-meter-label{font-size:.76rem;color:#c4b694;text-align:right;flex:none;max-width:50%}
+.member-booth-input-settings summary{cursor:pointer;font-size:.85rem;color:#dfc990;margin-bottom:4px}
+.member-booth-brief{margin:0;color:#c7bba4;font-size:.83rem;line-height:1.4}
+@media(max-width:480px){.member-booth-transport{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}.member-booth-transport .member-booth-record,.member-booth-transport .member-booth-stop{width:100%;min-width:0;padding:8px 6px}.member-booth-clock{font-size:1.18rem}.member-booth-mic-state{text-align:right}.member-booth-lane{padding:10px}.member-booth-lane .member-booth-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.member-booth-lane .member-booth-actions button{min-width:0;padding:8px 5px;font-size:.82rem}}
+
+.member-booth-stem-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.member-booth-stems{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+.member-booth .member-booth-stem,.member-booth .member-booth-add-stem{padding:7px 9px;min-height:36px;font-size:.82rem;white-space:nowrap}
+.member-booth .member-booth-stem[aria-pressed=true]{background:#d9b66a!important;color:#211708!important;border-color:#d9b66a!important;opacity:1}
+.member-booth-stem-hint{margin:0;font-size:.78rem;line-height:1.35;color:#c7bba4}
+.member-booth-open-media{min-height:44px;margin:4px}

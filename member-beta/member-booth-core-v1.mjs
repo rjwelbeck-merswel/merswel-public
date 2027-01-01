@@ -4,6 +4,8 @@ const ownerOf=a=>a?.view==='member-home'&&UUID.test(a.userId||'')&&['member','fo
 const stale=()=>Object.assign(Error('Member access changed. Reopen Booth from your Home.'),{code:'ACCOUNT_CHANGED'});
 const typeOf=x=>String(x||'').split(';')[0].toLowerCase();
 const ext={'audio/webm':'webm','audio/mp4':'m4a','audio/ogg':'ogg','audio/wav':'wav'};
+const stemInfo=t=>Number.isInteger(t?.stemNumber)&&t.stemNumber>=1&&t.stemNumber<=5&&Number.isInteger(t.takeNumber)&&t.takeNumber>=1?{stemNumber:t.stemNumber,takeNumber:t.takeNumber}:null;
+const stemName=t=>{const x=stemInfo(t);return x?'Vocal '+x.stemNumber+' - Take '+x.takeNumber:null;};
 const LIMIT=100*1024*1024, ACCOUNT_LIMIT=500*1024*1024;
 export function createBoothVault({verify,mediaStore,newId=()=>crypto.randomUUID(),now=()=>new Date().toISOString(),onInvalidate=()=>{}}){
  let owner=null,generation=0;
@@ -13,30 +15,32 @@ export function createBoothVault({verify,mediaStore,newId=()=>crypto.randomUUID(
  function ticket(){if(!owner)throw stale();return{owner,generation}}
  async function checked(t){current(t);let fresh;try{fresh=await verify()}catch{current(t);reset();throw stale()}current(t);if(ownerOf(fresh)!==t.owner){reset();throw stale()}}
  const sameBytes=async(a,b)=>{for(let p=0;p<a.size;p+=1048576){let x=new Uint8Array(await a.slice(p,p+1048576).arrayBuffer()),y=new Uint8Array(await b.slice(p,p+1048576).arrayBuffer());if(x.length!==y.length||x.some((v,i)=>v!==y[i]))return false}return true};
- const matches=async(row,t,take,type)=>row?.owner===t.owner&&row.id===take.id&&row.type===type&&row.kind==='audio'&&row.size===take.blob.size&&row.blob instanceof Blob&&row.blob.size===take.blob.size&&row.blob.type===type&&row.lineage?.kind==='booth-dry'&&row.lineage.captureId===take.id&&row.lineage.partial===!!take.partial&&await sameBytes(row.blob,take.blob);
+ const matches=async(row,t,take,type)=>row?.owner===t.owner&&row.id===take.id&&row.type===type&&row.kind==='audio'&&row.size===take.blob.size&&row.blob instanceof Blob&&row.blob.size===take.blob.size&&row.blob.type===type&&row.lineage?.kind==='booth-dry'&&row.lineage.captureId===take.id&&row.lineage.partial===!!take.partial&&(!stemInfo(take)||(row.lineage.stemNumber===take.stemNumber&&row.lineage.takeNumber===take.takeNumber))&&await sameBytes(row.blob,take.blob);
  return {bind,reset,current,ticket,checked,
- async list(){const t=ticket();await checked(t);let rows=await mediaStore.list(t.owner);await checked(t);return rows.filter(x=>x.owner===t.owner&&x.kind==='audio').map(({id,name})=>({id,name}));},
+ async list(){const t=ticket();await checked(t);let rows=await mediaStore.list(t.owner);await checked(t);return rows.filter(x=>x.owner===t.owner&&x.kind==='audio'&&x.lineage?.kind!=='booth-dry').map(({id,name})=>({id,name}));},
  async read(id){let t=ticket();await checked(t);let row=await mediaStore.read(t.owner,String(id));await checked(t);if(row?.owner!==t.owner||row.kind!=='audio'||!(row.blob instanceof Blob))throw Error('Choose audio in your own Media library.');return row;},
  async newCapture(){let t=ticket();await checked(t);return {owner:t.owner,id:newId(),createdAt:now()}},
  async save(take){let t=ticket();await checked(t);const type=typeOf(take?.blob?.type);if(take?.owner!==t.owner||!UUID.test(take.id||'')||!(take.blob instanceof Blob)||!take.blob.size||take.blob.size>LIMIT||!ext[type]||!take.createdAt)throw Error('Recording empty, unsupported or over 100 MB. Download original if available.');
  const blob=take.blob.slice(0,take.blob.size,type),read=()=>mediaStore.read(t.owner,take.id);
  let existing=await read();await checked(t);if(existing&&!await matches(existing,t,take,type))throw Error('Capture ID already in use. No file was overwritten.');
- if(!existing){const meta={owner:t.owner,id:take.id,name:'Booth '+(take.partial?'partial ':'dry ')+take.id+'.'+ext[type],kind:'audio',type,size:blob.size,createdAt:take.createdAt,lineage:{kind:'booth-dry',captureId:take.id,partial:!!take.partial}};try{await mediaStore.add(meta,blob,ACCOUNT_LIMIT)}catch(e){current(t);existing=await read();if(!await matches(existing,t,take,type))throw e;}}
+ if(!existing){const meta={owner:t.owner,id:take.id,name:stemName(take)?stemName(take)+(take.partial?' partial':'')+' - '+take.id+'.'+ext[type]:'Booth '+(take.partial?'partial ':'dry ')+take.id+'.'+ext[type],kind:'audio',type,size:blob.size,createdAt:take.createdAt,lineage:{kind:'booth-dry',captureId:take.id,partial:!!take.partial,...(stemInfo(take)||{})}};try{await mediaStore.add(meta,blob,ACCOUNT_LIMIT)}catch(e){current(t);existing=await read();if(!await matches(existing,t,take,type))throw e;}}
  current(t);const confirmed=await read();await checked(t);if(!await matches(confirmed,t,take,type))throw Error('Media save not confirmed. Keep original and retry.');await checked(t);return {id:confirmed.id,name:confirmed.name};}
  };
 }
 export const stopTracks=s=>{for(const t of s?.getTracks?.()||[])try{t.stop()}catch{}};
-export const captureName=t=>'Booth '+(t.partial?'partial ':'dry ')+t.id+'.'+(ext[typeOf(t.blob.type)]||'bin');
-export function createDryRecorder({devices,Recorder,observe=()=>{},schedule=setTimeout,cancel=clearTimeout,finalMs=4000}){
+export const captureName=t=>(stemName(t)?stemName(t)+(t.partial?' partial':'')+' - ':'Booth '+(t.partial?'partial ':'dry '))+t.id+'.'+(ext[typeOf(t.blob.type)]||'bin');
+export function createDryRecorder({devices,Recorder,observe=()=>{},schedule=setTimeout,cancel=clearTimeout,finalMs=4000,keepReadyAfterTake=false}){
  let stream=null,job=null,takes=[],serial=0,pending=false,phase='idle',msg='',timer=null,watch=null;
  const view=()=>({stream,takes:[...takes],pending,phase,msg});
  function tell(s){msg=s;observe(view())}
  function release(){let s=stream;stream=null;stopTracks(s)}
  function clearTimers(){cancel(timer);cancel(watch);timer=watch=null}
- function finish(j,reason=''){if(job!==j)return;job=null;clearTimers();release();phase='idle';const partial=!!(reason||j.reason);
+ function finish(j,reason=''){if(job!==j)return;job=null;clearTimers();const partial=!!(reason||j.reason);
+ const retained=keepReadyAfterTake&&!partial&&stream?.getAudioTracks()?.some(t=>t.readyState==='live');
+ if(!retained)release();phase=retained?'ready':'idle';
  if(!j.chunks.length){tell('Recording empty. Earlier takes are unchanged.');return;}
  const type=typeOf(j.rec.mimeType||j.chunks.find(c=>c.type)?.type||''),blob=new Blob(j.chunks,{type});
- takes.push({...j.identity,blob,partial,saved:false});tell(partial?'Partial audio retained. Preview, download or save it before leaving.':'Dry vocal ready. Microphone released.');
+ takes.push({...j.identity,blob,partial,saved:false});tell(partial?'Partial audio retained. Preview, download or save it before leaving.':(retained?'Dry vocal ready. Mic is still enabled for the next layer.':'Dry vocal ready. Microphone released.'));
  }
  function stop(reason=''){let j=job;if(!j)return;if(reason)j.reason=j.reason||reason;if(phase==='finishing'){if(reason)release();return;}
  phase='finishing';cancel(timer);timer=null;watch=schedule(()=>finish(j,'Recorder timeout'),finalMs);tell(reason?'Capture interrupted. Recovering audio…':'Finishing dry take…');
