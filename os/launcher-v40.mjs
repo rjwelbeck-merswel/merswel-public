@@ -1,4 +1,4 @@
-import {appAvailable,launcherDestination,memberEntry} from "/member-beta/launcher-routing-v2.mjs?v=20270101-member";
+import {appAvailable,launcherDestination,memberEntry} from "/member-beta/launcher-routing-v2.mjs?v=20270101-search";
 const icons={
 compbine:'<path d="M3 5h4c4 0 5 3 5 7s1 7 5 7h4M3 19h4c4 0 5-3 5-7s1-7 5-7h4"/><path d="m18 2 3 3-3 3m0 8 3 3-3 3"/>',
 camera:'<rect x="3" y="6" width="15" height="13" rx="3"/><circle cx="10.5" cy="12.5" r="3.5"/><path d="m18 10 4-2v9l-4-2M7 6l2-3h4l2 3"/>',
@@ -24,7 +24,7 @@ function forgetIntent(){try{sessionStorage.removeItem('merswel.requested-app.v1'
 function announce(message){note.textContent=message;note.hidden=!message;}
 function openApp(name,id){const href=launcherDestination(id);if(!href){announce(name+' · Coming soon');return;}forgetIntent();location.assign(href);}
 for(const [id,name] of apps){const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',appAvailable(id)?name:name+' — coming soon');if(!appAvailable(id))b.title='Coming soon';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+name+'</span>';b.onclick=()=>openApp(name,id);grid.append(b);}
-account.addEventListener('click',forgetIntent);document.getElementById('people-search').addEventListener('click',forgetIntent);
+account.addEventListener('click',forgetIntent);
 // The only iframe is an invisible verified-session probe. Links never wait for it or open a modal.
 window.addEventListener('message',e=>{if(e.origin!==location.origin||!frame||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type!=='merswel:member-ready'||d.probe!==true)return;account.textContent=typeof d.handle==='string'&&/^[a-z0-9_]{3,24}$/.test(d.handle)?'@'+d.handle:'My account';account.href=memberEntry('section=profile','#room/compbine');});
 try{if(frame&&(localStorage.getItem('merswel.member.beta.session.v1')||sessionStorage.getItem('merswel.member.beta.session.v1')))frame.src=memberEntry('embed=1&probe=1');}catch{}

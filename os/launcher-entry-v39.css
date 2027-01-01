@@ -1,8 +1,8 @@
 .launcher-account-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex-wrap:wrap}
 .launcher-account-actions .account{white-space:nowrap}
-#people-search{font-size:.82rem;padding:7px 9px;color:#211407;text-decoration:none}
+
 #launcher-status{max-width:32rem;margin:8px auto;text-align:center;background:rgba(16,12,12,.72);border-radius:8px;padding:8px 12px;color:#f0d8a5}
 #launcher-status[hidden]{display:none!important}
-@media(max-width:480px){.launcher-account-actions{gap:3px}.launcher-account-actions .account{font-size:.72rem;padding:6px 8px}#people-search{font-size:.72rem;padding:5px 6px}}
+@media(max-width:480px){.launcher-account-actions{gap:3px}.launcher-account-actions .account{font-size:.72rem;padding:6px 8px}}
 
 #account-frame[hidden]{display:none!important}
