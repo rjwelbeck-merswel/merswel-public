@@ -53,3 +53,10 @@ body[data-account-view="member-home"] #compbine-content[data-ui-load-error="true
 
 /* Minimal member entry; empty status and secondary copy must not reserve space. */
 #sub:empty,#notice:empty,#app-intent:empty{display:none!important}
+
+/* Existing live standalone tool pages must not render a generic welcome card. */
+body[data-account-view="member-home"] #account-panel>#title{display:none!important}
+body[data-account-view="member-home"][data-member-room]:not([data-member-room="home"]):not([data-member-room="search"]):not([data-member-room="profile"]):not([data-member-room="settings"]):not([data-member-room="compbine"]){display:block}
+body[data-account-view="member-home"][data-member-room]:not([data-member-room="home"]):not([data-member-room="search"]):not([data-member-room="profile"]):not([data-member-room="settings"]):not([data-member-room="compbine"]) :is(.mast,footer,#account-panel>#sub,#home>.line,#home>.nav,#account-panel>#signout){display:none!important}
+body[data-account-view="member-home"][data-member-room]:not([data-member-room="home"]):not([data-member-room="search"]):not([data-member-room="profile"]):not([data-member-room="settings"]):not([data-member-room="compbine"]) #main{width:min(100%,1120px);padding:clamp(.7rem,2vw,1.5rem)}
+body[data-account-view="member-home"][data-member-room]:not([data-member-room="home"]):not([data-member-room="search"]):not([data-member-room="profile"]):not([data-member-room="settings"]):not([data-member-room="compbine"]) #account-panel{background:transparent;border:0;box-shadow:none;padding:0}
