@@ -2,6 +2,8 @@
   "supabaseUrl": "https://fedhzqmjrupfybobrcxt.supabase.co",
   "publishableKey": "sb_publishable__tOfvaHX7Xv3pbaKTDzZFw_bY9X1qel",
   "registrationReady": true,
-  "providers": [],
+  "providers": [
+    "google"
+  ],
   "callbackUrl": "https://www.merswel.com/signup/"
 }
