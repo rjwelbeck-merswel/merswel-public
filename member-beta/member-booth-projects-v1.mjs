@@ -4,21 +4,27 @@ const prefix='merswel.booth.projects.v1.';
 const safeId=v=>typeof v==='string'&&v.length<=180&&/^[a-zA-Z0-9_.:-]*$/.test(v)?v:'';
 const safeText=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
 const num=(v,lo,hi,fallback)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):fallback;
-const trackKey=k=>k==='beat'||/^vocal[1-5]$/.test(k);
+const trackKey=k=>k==='beat'||/^vocal[1-6]$/.test(k);
 export function cleanProjectSnapshot(s){
  if(!s||typeof s!=='object')throw Error('No arrangement to save.');
- const stemCount=Math.round(num(s.stemCount,0,5,0)),activeStem=Math.round(num(s.activeStem,0,stemCount,0));
+ const requestedRows=Array.isArray(s.trackSettings)?s.trackSettings:Object.entries(s.trackSettings||{}).map(([key,v])=>({key,...v}));
+ const hasExtraEffect=requestedRows.some(t=>t?.key==='vocal6'&&t.sourceKind==='effect'&&safeId(t.id));
+ const stemCount=Math.round(num(s.stemCount,0,hasExtraEffect?6:5,0)),activeStem=Math.round(num(s.activeStem,0,stemCount,0));
  const backingId=safeId(s.backingId);
  if(s.backingId&&!backingId)throw Error('Invalid backing media reference.');
  const array=Array.isArray(s.trackSettings), rows=array?s.trackSettings.map(t=>[t?.key,t]):Object.entries(s.trackSettings||{});
  const trackSettings=array?[]:{},seen=new Set();
  for(const [key,t] of rows){
-  if(!trackKey(key)||seen.has(key)||!t||typeof t!=='object')continue;seen.add(key);
+  if(!trackKey(key)||seen.has(key)||!t||typeof t!=='object'||(key==='vocal6'&&(!hasExtraEffect||stemCount!==6||t.sourceKind!=='effect')))continue;seen.add(key);
   const id=safeId(t.id);if(t.id&&!id)throw Error('Invalid track media reference.');
   const f=t.settings||{};
   const settings={trimStart:num(f.trimStart,0,900,0),trimEnd:f.trimEnd==null?null:num(f.trimEnd,0,900,null),offset:num(f.offset,-30,30,0),fadeIn:num(f.fadeIn,0,10,0),fadeOut:num(f.fadeOut,0,10,0),highpass:num(f.highpass,0,250,0),presence:num(f.presence,-12,12,0),compression:num(f.compression,0,1,0),reverb:num(f.reverb,0,.45,0)};
   if(settings.trimEnd!==null&&settings.trimEnd<settings.trimStart)settings.trimEnd=settings.trimStart;
   const track={id,volume:num(t.volume,0,1,key==='beat'?.68:.7),mute:t.mute===true,solo:t.solo===true,settings};
+  if(t.sourceKind!==undefined){
+   if(!id||key==='beat'||!['imported-vocal','effect'].includes(t.sourceKind))throw Error('Invalid imported track reference.');
+   track.sourceKind=t.sourceKind;
+  }
   if(array)trackSettings.push({key,...track});else trackSettings[key]=track;
  }
  return {backingId,trackSettings,stemCount,activeStem};
@@ -171,5 +177,5 @@ export function createBoothProjects({doc,make,verify,report,getSnapshot,restoreS
   const href=url.createObjectURL(blob),a=make('a');a.href=href;a.download=(draft.title.replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'Booth-Mix')+'.wav';doc.body.append(a);try{a.click()}finally{a.remove();setTimeout(()=>revoke(href),30000).unref?.()}report('WAV download requested. Nothing published.');return true;
  }
  paint();
- return {host,reset,canLeave,suspend,open};
+ return {host,reset,canLeave,suspend,open,async saveNamed(name){if(!await open('projects'))return false;pName.value=name;return run(saveProject);}};
 }

@@ -6,7 +6,7 @@ import {createMediaRoom,indexedMediaStore} from "./member-media-integrity-v2.mjs
 import {createMemberWorkspaceRoom} from "./member-workspace-v2.mjs?v=20270101-walkthrough";
 import {createMemberStudioRoom} from "./member-studio-v1.mjs";
 import {createMemberCameraRoom} from "./member-camera-v1.mjs?v=20270101-walkthrough";
-import {createMemberBoothRoom} from "./member-booth-v2-mix.mjs?v=20270101-walkthrough";
+import {createMemberBoothRoom} from "./member-booth-v2-mix.mjs?v=20270101-rehearsal";
 import {createMemberFinanceRoom} from "./member-finance-v1.mjs?v=20270101-walkthrough";
 import {createMemberCrmRoom} from "./member-crm-v1.mjs?v=20270101-walkthrough";
 import {createMemberResumeRoom} from "./member-resume-v1.mjs";
