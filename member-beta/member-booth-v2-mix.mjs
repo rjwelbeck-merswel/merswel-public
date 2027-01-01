@@ -2,7 +2,7 @@ import {createBoothVault,createDryRecorder,captureName} from './member-booth-cor
 import {createBoothMixRoom} from './member-booth-mix-v1.mjs';
 export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalThis.navigator?.mediaDevices,Recorder=()=>globalThis.MediaRecorder,AudioContext=()=>globalThis.AudioContext||globalThis.webkitAudioContext,now=()=>performance.now(),tick=setInterval,untick=clearInterval,url=URL,confirm=message=>globalThis.confirm(message)}){
  const get=id=>doc.getElementById('member-booth-'+id),make=(tag,value)=>{let e=doc.createElement(tag);if(value)e.textContent=value;return e};
- let active=false,busy=false,epoch=0,backingUrl=null,backingId="",takeUrls=new Map(),rendered=new Map(),libraryRows=[],libraryButtons=new Map(),activeStem=1,stemCount=1,stemCounters={},stemButtons=new Map(),attemptedAutoSaves=new Set(),autoSaveScheduled=false;
+ let active=false,busy=false,epoch=0,backingUrl=null,backingId="",takeUrls=new Map(),rendered=new Map(),libraryRows=[],libraryButtons=new Map(),activeStem=1,stemCount=1,stemCounters={},stemButtons=new Map(),attemptedAutoSaves=new Set(),autoSaveScheduled=false,beatDuration=0,beatName="";
  const status=s=>{get('status').textContent=s};
  const select=get('assets'),legacyLabel=select.parentElement,legacyLoad=get('load'),refresh=get('refresh');
  const library=make('section');library.className='member-booth-library';library.setAttribute('aria-label','Beats from Media');
@@ -21,6 +21,7 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
  const record=get('record'),stop=get('stop'),enable=get('enable'),release=get('release'),audio=get('backing');
  const booth=doc.getElementById('booth-content');if(booth){const title=booth.querySelector('.member-booth-head h2');if(title)title.textContent='Booth Studio';const hint=booth.querySelector(':scope > p');if(hint){hint.className='member-booth-brief';hint.textContent='Use headphones. Record vocals separately from the beat; no live monitoring or broadcast.';}}
  enable.textContent='Enable mic';release.textContent='Release mic';
+ const formatTime=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
  const clock=make('output','0:00');clock.className='member-booth-clock';clock.setAttribute('aria-label','Elapsed recording time');
  const transport=make('div');transport.className='member-booth-transport';record.classList?.add('member-booth-record');stop.classList?.add('member-booth-stop');
  const micStatus=make('span','Mic off');micStatus.className='member-booth-mic-state';micStatus.setAttribute('aria-live','polite');transport.append(clock,micStatus,record,stop);
@@ -54,7 +55,7 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
    try{const C=AudioContext();if(C){context=new C();source=context.createMediaStreamSource(micStream);analyser=context.createAnalyser();analyser.fftSize=1024;buffer=new Float32Array(analyser.fftSize);source.connect(analyser);context.resume?.()?.catch?.(()=>{});}}catch{resetMonitor();micStream=v.stream;}
   }}
   function sample(){
-   const elapsed=recordStarted===null?lastElapsed:Math.max(0,now()-recordStarted);const secs=Math.floor(elapsed/1000);clock.textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+   const elapsed=recordStarted===null?lastElapsed:Math.max(0,now()-recordStarted);const secs=Math.floor(elapsed/1000);clock.textContent=formatTime(secs)+(beatDuration?' / '+formatTime(beatDuration):'');
    if(!micStream){meter.value=0;meterText.textContent='Enable mic to check level';return;}
    if(!analyser||context?.state!=='running'){meter.value=0;meterText.textContent='Mic ready · input meter unavailable';return;}
    try{analyser.getFloatTimeDomainData(buffer);let peak=0;for(const n of buffer)peak=Math.max(peak,Math.abs(n));meter.value=Math.min(1,peak);meterText.textContent=peak>=.98?'Clipping · reduce input':(peak>.000001?Math.round(20*Math.log10(peak))+' dBFS':'Silent');}catch{meter.value=0;meterText.textContent='Input meter unavailable';}
@@ -78,7 +79,7 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
  search.oninput=renderLibrary;
 
  function pauseBacking(){get('backing').pause()}
- function clearBacking(){backingId='';pauseBacking();get('backing').removeAttribute('src');get('backing').hidden=true;if(backingUrl)url.revokeObjectURL(backingUrl);backingUrl=null;selectedTrack.textContent='No beat added';}
+ function clearBacking(){backingId='';beatDuration=0;beatName='';pauseBacking();get('backing').removeAttribute('src');get('backing').hidden=true;if(backingUrl)url.revokeObjectURL(backingUrl);backingUrl=null;selectedTrack.textContent='No beat added';}
  function clearTakeViews(){for(let u of takeUrls.values())url.revokeObjectURL(u);takeUrls.clear();rendered.clear();get('takes').replaceChildren()}
  function option(label,value){let e=make('option',label);e.value=value;return e}
  function clear(){epoch++;active=false;busy=false;resetMonitor();recordStarted=null;lastElapsed=0;activeStem=stemCount=1;stemCounters={};attemptedAutoSaves.clear();autoSaveScheduled=false;renderStems();clearBacking();clearTakeViews();mix.reset();get('assets').replaceChildren(option('No backing track',''));libraryRows=[];search.value='';panel.open=false;rowsHost.replaceChildren();libraryButtons.clear();recorder.reset();status('')}
@@ -92,7 +93,7 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
  addStem.disabled=blocked||stemCount>=5;
  get('enable').disabled=!active||busy||mix.busy()||v.pending||!!v.stream||capturing||!devices()?.getUserMedia||!Recorder();
  get('release').disabled=!active||(!v.pending&&!v.stream&&!capturing);
- get('record').disabled=!active||busy||mix.busy()||v.phase!=='ready'||v.takes.some(t=>!t.saved);
+ get('record').disabled=!active||busy||mix.busy()||v.phase!=='ready'||v.takes.some(t=>!t.saved)||!!(backingId&&!beatDuration);
  get('stop').disabled=v.phase!=='recording';get('load').disabled=busy||capturing||mix.busy();get('refresh').disabled=busy||capturing||mix.busy();
  syncLibraryButtons();if(syncMixer)mix.update();if(!active)return;const ids=new Set(v.takes.map(t=>t.id));
  for(let [id,row]of rendered){if(!ids.has(id)){row.remove();rendered.delete(id);url.revokeObjectURL(takeUrls.get(id));takeUrls.delete(id);}}
@@ -117,9 +118,11 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
   // usable track. Do not upload, attach, duplicate or start playback.
   const item=await vault.read(id);if(!ok())return;
   const nextUrl=url.createObjectURL(item.blob);clearBacking();
-  backingId=item.id;backingUrl=nextUrl;select.value=backingId;
+  backingId=item.id;backingUrl=nextUrl;beatName=item.name;select.value=backingId;
   const a=get('backing');a.hidden=false;a.preload='metadata';a.src=backingUrl;
-  a.onerror=()=>{if(active&&backingId===item.id)status('This browser cannot play that beat. Choose another.');};
+  a.onloadedmetadata=()=>{if(!active||backingId!==item.id||a.src!==backingUrl)return;const d=a.duration;beatDuration=Number.isFinite(d)&&d>0?d:0;selectedTrack.textContent='Backing track: '+beatName+(beatDuration?' · '+formatTime(beatDuration):' · duration unavailable');update(recorder.view());};
+  a.onerror=()=>{if(active&&backingId===item.id){beatDuration=0;update(recorder.view());status('This browser cannot play that beat. Choose another.');}};
+  a.onended=()=>{if(active&&backingId===item.id&&recorder.view().phase==='recording')recorder.stop();};
   selectedTrack.textContent='Backing track: '+item.name;
   const mixBacking=get('mix-backing');
   if(!get('mix-result').hidden){/* Preserve any unsaved rendered mix. */}
@@ -135,8 +138,10 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
   let identity=await vault.newCapture();if(!ok()||doc.hidden)return;const stem=activeStem;identity={...identity,stemNumber:stem,takeNumber:(stemCounters[stem]||0)+1};
   const selected=backingId,track=get('backing');pauseBacking();
   if(selected)try{track.currentTime=0;}catch{}
-  if(!recorder.start(identity))return;stemCounters[stem]=identity.takeNumber;
-  if(selected){try{await track.play();if(!ok()||recorder.view().phase!=='recording'||backingId!==selected){pauseBacking();return;}status('Recording vocal over beat · dry vocal saved separately.');}catch{if(ok()&&recorder.view().phase==='recording')status('Vocal recording started. Browser blocked beat playback; tap Play to hear it.');}}
+  if(selected&&!beatDuration){status('Wait for the beat duration to load.');return;}
+  // End with backing playback; a small wall-time guard covers an interrupted player.
+  if(!recorder.start(identity,{durationMs:selected?Math.ceil(beatDuration*1000)+1500:120000}))return;stemCounters[stem]=identity.takeNumber;
+  if(selected){try{await track.play();if(!ok()||recorder.view().phase!=='recording'||backingId!==selected){pauseBacking();return;}status('Recording vocal over beat · stops at the end of '+formatTime(beatDuration)+'. Dry vocal saved separately.');}catch{if(ok()&&recorder.view().phase==='recording')status('Vocal recording started. Browser blocked beat playback; tap Play to hear it.');}}
  });
  get('stop').onclick=()=>recorder.stop();get('backing').onplay=()=>{if(!active){pauseBacking();return;}doc.getElementById('member-booth-mix-preview').pause();};
  function suspend(){epoch++;busy=false;mix.suspend();recorder.suspend();pauseBacking();for(let row of rendered.values())row.querySelector('audio')?.pause()}
