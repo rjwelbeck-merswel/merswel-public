@@ -55,7 +55,7 @@ export function writeBoothProjects(storage,owner,record,base){
 export function createBoothProjects({doc,make,verify,report,getSnapshot,restoreSnapshot,getMix,storage=null,url=URL,available=()=>true}){
  // Access localStorage lazily: blocked storage must never prevent Booth from opening.
  const store=()=>storage??globalThis.localStorage;
- let owner='',record=initial(),generation=0,busy=false,dirty=false,activeProject='',mixURL='',coverURL='';
+ let owner='',record=initial(),generation=0,busy=false,opening=false,dirty=false,activeProject='',mixURL='',coverURL='';
  const host=make('section');host.className='member-booth-projects';host.setAttribute('aria-label','Booth projects and release review');
  const nav=make('div');nav.className='member-booth-project-nav';
  const button=(label,fn)=>{const b=make('button',label);b.type='button';b.onclick=fn;return b};
@@ -99,22 +99,22 @@ export function createBoothProjects({doc,make,verify,report,getSnapshot,restoreS
   save.disabled=locked||!activeProject;saveNew.disabled=locked;refresh.disabled=busy;saveDraft.disabled=locked;preview.disabled=locked;download.disabled=locked||!fields.rights.checked;discard.disabled=locked||!dirty;
   for(const input of Object.values(fields))input.disabled=locked;
  }
- function reset(){generation++;busy=false;dirty=false;activeProject='';record=initial();owner='';selectedView='';pName.value='';pList.replaceChildren();populateRelease(releaseDefaults());clearCover();clearPreview();paint();}
- function suspend(){generation++;busy=false;clearCover();clearPreview();paint();}
- function canLeave(){return !busy&&!dirty}
+ function reset(){generation++;busy=false;opening=false;dirty=false;activeProject='';record=initial();owner='';selectedView='';pName.value='';pList.replaceChildren();populateRelease(releaseDefaults());clearCover();clearPreview();paint();}
+ function suspend(){generation++;busy=false;opening=false;clearCover();clearPreview();paint();}
+ function canLeave(){return (!busy||opening)&&!dirty}
  async function check(t,expected){const a=await verify();if(t!==generation)throw Error('Access changed.');const id=ownerOf(a);if(!id||id!==expected){reset();report('Account changed. Reopen Projects.');throw Error('Account changed. Reopen Projects.');}if(!available())throw Error('Finish the current Booth action first.');return id}
  async function open(view='projects'){
   if(!['projects','release'].includes(view)||!available())return false;
   if(busy)return false;
   if(dirty&&selectedView!==view){report('Save or discard the release draft before switching views.');return false;}
-  const token=++generation;busy=true;paint();
+  const token=++generation;busy=true;opening=true;paint();
   try{
    const a=await verify();if(token!==generation)return false;
    const id=ownerOf(a);if(!id){reset();report('Verify your member account first.');return false;}
    if(owner!==id){clearCover();clearPreview();dirty=false;activeProject='';pName.value='';pList.replaceChildren();}
    owner=id;record=readBoothProjects(store(),owner);if(!dirty)populateRelease(record.release);
    if(selectedView!==view)clearPreview();selectedView=view;drawProjects();return true;
-  }catch(e){if(token===generation){reset();report(e.message||'Projects unavailable.');}return false;}finally{if(token===generation){busy=false;paint();}}
+  }catch(e){if(token===generation){reset();report(e.message||'Projects unavailable.');}return false;}finally{if(token===generation){busy=false;opening=false;paint();}}
  }
  async function run(operation){
   if(busy||!owner||!available())return false;

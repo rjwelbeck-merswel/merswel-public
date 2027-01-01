@@ -111,3 +111,9 @@
 .member-booth-focus-panel .member-booth-mastering>h3{display:none}
 .member-booth-focus-panel .member-booth-project-panel,
 .member-booth-focus-panel .member-booth-release-panel{border:0;padding:0;background:transparent}
+/* Visible, single-row workspace controls replace the hidden overflow menu. */
+.member-booth-production-strip{display:flex;gap:5px;align-items:center;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:3px 0;overscroll-behavior-inline:contain}
+.member-booth .member-booth-production-strip button{flex:1 0 auto;padding:7px 10px;min-height:38px;white-space:nowrap;font-size:.8rem;background:#211c15;color:#ead3a0;border:1px solid #56452c;border-radius:5px}
+.member-booth .member-booth-production-strip button[aria-pressed=true]{background:#d9b66a;color:#1b1408;border-color:#d9b66a}
+.member-booth-production-hint,.member-booth-library-notice,.member-booth-owned-label{margin:0;color:#bfb198;font-size:.78rem;line-height:1.35}.member-booth-owned-label{font-weight:700;color:#dfc48e;margin:.3rem 0}
+@media(max-width:650px){.member-booth .member-booth-production-strip button{flex:0 0 auto;padding:6px 9px;min-height:40px;font-size:.75rem}}

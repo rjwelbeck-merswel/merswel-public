@@ -2,7 +2,7 @@ import {createCameraService,requestInput,stopTracks,liveTrack,readyVideo,validOu
 export function createMemberCameraRoom({doc,verify,mediaStore,mediaDevices=doc.defaultView.navigator.mediaDevices,Recorder=doc.defaultView.MediaRecorder,URLApi=doc.defaultView.URL}){
  const get=id=>doc.getElementById('member-camera-'+id),win=doc.defaultView,video=doc.createElement('video');
  video.muted=true;video.playsInline=true;
- const blank=()=>({title:'',visual:false,sound:false});let scene=blank(),active=false,busy=false,owner=null,view=0,deviceEpoch=0,streams={video:null,audio:null},capture=null,take=null,receipt=null,playUrl=null,frame=0,devicesKnown=false;
+ const blank=()=>({title:'',visual:false,sound:false});let scene=blank(),active=false,busy=false,readOnlyBusy=false,owner=null,view=0,deviceEpoch=0,streams={video:null,audio:null},capture=null,take=null,receipt=null,playUrl=null,frame=0,devicesKnown=false;
  const status=msg=>{get('status').textContent=msg},valid=token=>active&&view===token,live=kind=>streams[kind]?.getTracks().some(t=>t.kind===kind&&liveTrack(t));
  const preview=()=>({title:get('title').value.trim().slice(0,100),visual:get('visual').checked,sound:get('sound').checked});
  const content=s=>!!s.title||(s.visual&&live('video')&&readyVideo(video))||(s.sound&&live('audio'));
@@ -31,13 +31,13 @@ export function createMemberCameraRoom({doc,verify,mediaStore,mediaDevices=doc.d
  function release(kind){const old=streams[kind];streams[kind]=null;stopTracks(old);if(kind==='video'){video.pause();video.srcObject=null;}}
  function releaseAll(){release('video');release('audio');}
  function clearTake(){if(playUrl)URLApi.revokeObjectURL(playUrl);playUrl=null;const player=get('playback');player.pause();player.removeAttribute('src');player.load();take=null;receipt=null;}
- function resetView(){view++;deviceEpoch++;active=false;busy=false;win.cancelAnimationFrame(frame);releaseAll();if(capture){const c=capture;capture=null;clearTimeout(c.timer);try{if(c.rec.state!=='inactive')c.rec.stop()}catch{}stopTracks(c.output);}clearTake();scene=blank();devicesKnown=false;get('title').value='';get('visual').checked=false;get('sound').checked=false;for(const k of ['video','audio']){const opt=doc.createElement('option');opt.value='';opt.textContent='Default '+(k==='video'?'camera':'microphone');get(k+'-device').replaceChildren(opt);}status('');render();}
+ function resetView(){view++;deviceEpoch++;active=false;busy=false;readOnlyBusy=false;win.cancelAnimationFrame(frame);releaseAll();if(capture){const c=capture;capture=null;clearTimeout(c.timer);try{if(c.rec.state!=='inactive')c.rec.stop()}catch{}stopTracks(c.output);}clearTake();scene=blank();devicesKnown=false;get('title').value='';get('visual').checked=false;get('sound').checked=false;for(const k of ['video','audio']){const opt=doc.createElement('option');opt.value='';opt.textContent='Default '+(k==='video'?'camera':'microphone');get(k+'-device').replaceChildren(opt);}status('');render();}
  const service=createCameraService({verify,mediaStore,onInvalidate:resetView});
  function bind(a){const prev=owner;const bound=service.bind(a);owner=bound?a.userId.toLowerCase():null;if(prev!==owner&&!bound)resetView();return bound}
  function reset(){owner=null;service.reset();}
  function close(){resetView();}
- function canLeave(){return !capture&&!busy&&(!take||!!receipt)}
- async function job(fn){if(!active||busy)return;const token=view,epoch=deviceEpoch;busy=true;render();try{const t=service.ticket();await service.checked(t);if(!valid(token))return;await fn(token,t,epoch)}catch(e){if(valid(token))status(e?.message||'Camera Lab action failed.')}finally{if(valid(token)){busy=false;render();}}}
+ function canLeave(){return !capture&&(!busy||readOnlyBusy)&&(!take||!!receipt)}
+ async function job(fn,readOnly=false){if(!active||busy)return;const token=view,epoch=deviceEpoch;busy=true;readOnlyBusy=readOnly;render();try{const t=service.ticket();await service.checked(t);if(!valid(token))return;await fn(token,t,epoch)}catch(e){if(valid(token))status(e?.message||'Camera Lab action failed.')}finally{if(valid(token)){busy=false;readOnlyBusy=false;render();}}}
  async function enumerate(token){if(!mediaDevices?.enumerateDevices)return;try{const rows=await mediaDevices.enumerateDevices();if(!valid(token))return;devicesKnown=true;for(const k of ['video','audio']){const select=get(k+'-device'),previous=select.value;const defaultOption=doc.createElement('option');defaultOption.value='';defaultOption.textContent='Default '+(k==='video'?'camera':'microphone');const list=rows.filter(d=>d.kind===k+'input'&&d.deviceId);const options=list.map((d,i)=>{const o=doc.createElement('option');o.value=d.deviceId;o.textContent=d.label||((k==='video'?'Camera ':'Microphone ')+(i+1));return o});if(previous&&!options.some(o=>o.value===previous)){const unavailable=doc.createElement('option');unavailable.value=previous;unavailable.textContent='Previously selected device is unavailable';options.push(unavailable)}select.replaceChildren(defaultOption,...options);select.value=previous;}}catch{}}
  async function changeInput(kind,token,ticket,epoch){
   if(epoch!==deviceEpoch||doc.hidden)return;
@@ -80,7 +80,7 @@ export function createMemberCameraRoom({doc,verify,mediaStore,mediaDevices=doc.d
  function suspend(){// Backgrounding is intentionally off-air; never reacquire on return.
   if(!active)return;deviceEpoch++;if(capture)stopRecording('Page backgrounded; stopping and finishing local recording.');releaseAll();render();
  }
- async function open(){if(!owner)return;resetView();active=true;loop();await job(async()=>status('Off air. Start with a title or explicitly enable a device.'));}
+ async function open(){if(!owner)return;resetView();active=true;loop();await job(async()=>status('Off air. Start with a title or explicitly enable a device.'),true);}
  mediaDevices?.addEventListener?.('devicechange',()=>{if(active&&devicesKnown)void enumerate(view)});
  return {bind,reset,close,open,canLeave,suspend};
 }

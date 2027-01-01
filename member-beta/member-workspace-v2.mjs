@@ -2,17 +2,17 @@ import {createWorkspaceService} from './member-workspace-core-v2.mjs';
 import {workingStore} from './member-workspace-working-v1.mjs';
 export function createMemberWorkspaceRoom({doc,verify,mediaStore,store,working=workingStore(),url=URL,newId=()=>crypto.randomUUID()}){
  const get=id=>doc.getElementById('member-workspace-'+id),make=(tag,text)=>{const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;return e;},service=createWorkspaceService({verify,mediaStore,store});
- let owner=null,view=0,active=false,busy=false,dirty=false,protectedDraft=false,selected=null,revision=0,workId=null,workVersion=0,staleDraft=false;const downloads=new Set();
+ let owner=null,view=0,active=false,busy=false,readOnlyBusy=false,dirty=false,protectedDraft=false,selected=null,revision=0,workId=null,workVersion=0,staleDraft=false;const downloads=new Set();
  const status=s=>{get('status').textContent=s;};
  function download(json,name){const u=url.createObjectURL(new Blob([json],{type:'application/json'}));downloads.add(u);const link=make('a');link.href=u;link.download=name;doc.body.append(link);link.click();link.remove();globalThis.setTimeout(()=>{if(downloads.delete(u))url.revokeObjectURL(u);},30000);}
  const form=get('form'),ids=['name','brief','criteria','date','progress'];
- function clear(){view++;active=false;dirty=false;protectedDraft=false;busy=false;selected=null;revision=0;workId=null;workVersion=0;staleDraft=false;for(const id of ['drafts','list','assets','history'])get(id).replaceChildren();for(const id of ids)get(id).value=id==='progress'?'planned':'';form.hidden=true;form.inert=false;get('drafts').inert=false;get('list').inert=false;get('new').disabled=false;for(const u of downloads)url.revokeObjectURL(u);downloads.clear();status('');}
+ function clear(){view++;active=false;dirty=false;protectedDraft=false;busy=false;readOnlyBusy=false;selected=null;revision=0;workId=null;workVersion=0;staleDraft=false;for(const id of ['drafts','list','assets','history'])get(id).replaceChildren();for(const id of ids)get(id).value=id==='progress'?'planned':'';form.hidden=true;form.inert=false;get('drafts').inert=false;get('list').inert=false;get('new').disabled=false;for(const u of downloads)url.revokeObjectURL(u);downloads.clear();status('');}
  const bind=a=>{const valid=service.bind(a),next=valid?a.userId:null;if(owner!==next){clear();owner=next;}};
  const reset=()=>{service.reset();owner=null;clear();};
  const close=()=>{service.invalidate();clear();};
  function btn(label,fn){const b=make('button',label);b.type='button';b.onclick=fn;return b;}
- function canLeave(){return !busy&&(!dirty||protectedDraft);}
- async function job(fn){if(!active||busy)return;busy=true;const token=view;const ok=()=>active&&view===token;form.inert=true;get('drafts').inert=true;get('list').inert=true;get('new').disabled=true;try{await fn(ok);}catch(e){if(ok()){if(e.code==='ACCOUNT_CHANGED'){reset();status('Account changed. Reopen Workspace.');}else status(e.message||'Workspace action failed.');}}finally{if(ok()){busy=false;form.inert=false;get('drafts').inert=false;get('list').inert=false;get('new').disabled=false;}}}
+ function canLeave(){return (!busy||readOnlyBusy)&&(!dirty||protectedDraft);}
+ async function job(fn,readOnly=false){if(!active||busy)return;busy=true;readOnlyBusy=readOnly;const token=view;const ok=()=>active&&view===token;form.inert=true;get('drafts').inert=true;get('list').inert=true;get('new').disabled=true;try{await fn(ok);}catch(e){if(ok()){if(e.code==='ACCOUNT_CHANGED'){reset();status('Account changed. Reopen Workspace.');}else status(e.message||'Workspace action failed.');}}finally{if(ok()){busy=false;readOnlyBusy=false;form.inert=false;get('drafts').inert=false;get('list').inert=false;get('new').disabled=false;}}}
  function read(){return {name:get('name').value,brief:get('brief').value,criteria:get('criteria').value,targetDate:get('date').value,status:get('progress').value,assetIds:[...get('assets').querySelectorAll('input:checked')].map(x=>x.value)};}
  function backup(){const draft=read();return job(async ok=>{await service.media();if(!ok())return;download(JSON.stringify({schema:'merswel-local-project-draft-v1',projectId:selected,expectedRevision:revision,project:draft},null,2),'workspace-draft.json');status('Draft JSON download started. Your editing state is unchanged; Media bytes are not bundled.');});}
  function checkpoint(){
@@ -45,5 +45,5 @@ export function createMemberWorkspaceRoom({doc,verify,mediaStore,store,working=w
  get('review').onclick=()=>{if(dirty){status('Save project changes before recording review.');return;}if(!selected)return;
  const yes=globalThis.confirm('Record an immutable local self-review snapshot of the saved revision and exact selected files? This is not a client approval or publication.');
  if(!yes)return;return job(async ok=>{const r=await service.review(selected,revision,true);if(!ok())return;await list(ok);await editor(r,ok);if(ok())status('Self-review recorded locally. It is not a client approval.');});};
- return {bind,close,reset,canLeave,async open(){if(!owner)return;clear();active=true;await job(list);}};
+ return {bind,close,reset,canLeave,async open(){if(!owner)return;clear();active=true;await job(list,true);}};
 }

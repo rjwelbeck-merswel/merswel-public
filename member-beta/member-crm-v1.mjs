@@ -1,6 +1,6 @@
 import {activeOwner,createCrmService,filterRows} from './member-crm-core-v1.mjs';
 export function createMemberCrmRoom({doc=document,verify,service=createCrmService({verify}),win=window}={}){
- let owner=null,epoch=0,rows=[],working=null,active=false,locked=true,busy=false,urls=new Set();
+ let owner=null,epoch=0,rows=[],working=null,active=false,locked=true,busy=false,opening=false,urls=new Set();
  const get=id=>doc.getElementById('member-crm-'+id),status=s=>get('status').textContent=s;
  const node=(tag,t)=>{let el=doc.createElement(tag);if(t!==undefined)el.textContent=t;return el;};
  const btn=(label,fn)=>{let b=node('button',label);b.type='button';b.onclick=fn;return b;};
@@ -8,13 +8,13 @@ export function createMemberCrmRoom({doc=document,verify,service=createCrmServic
  function controls(){for(let k of ['add','refresh','csv','json','search','filter'])get(k).disabled=locked||busy;for(let n of get('list').querySelectorAll('button'))n.disabled=locked||busy;for(let n of get('editor').querySelectorAll('button,input'))n.disabled=locked||busy||n.dataset.stale==='true';}
  function purge(){for(let u of urls)URL.revokeObjectURL(u);urls.clear();}
  function clearUI(){rows=[];get('list').replaceChildren();get('editor').replaceChildren();status('');controls();purge()}
- function bind(a){let next=activeOwner(a);service.bind(a);if(next!==owner){owner=next;epoch++;working=null;active=false;locked=true;busy=false;get('search').value='';get('filter').value='open';clearUI()}}
- function reset(){service.reset();owner=null;epoch++;working=null;active=false;locked=true;busy=false;get('search').value='';get('filter').value='open';clearUI()}
- function suspend(){epoch++;active=false;locked=true;busy=false;clearUI()}
+ function bind(a){let next=activeOwner(a);service.bind(a);if(next!==owner){owner=next;epoch++;working=null;active=false;locked=true;busy=false;opening=false;get('search').value='';get('filter').value='open';clearUI()}}
+ function reset(){service.reset();owner=null;epoch++;working=null;active=false;locked=true;busy=false;opening=false;get('search').value='';get('filter').value='open';clearUI()}
+ function suspend(){epoch++;active=false;locked=true;busy=false;opening=false;clearUI()}
  function close(){suspend();working=null}
  function fail(e,g){if(g!==epoch)return;let message=e?.message||'Unable to access device records.';if(/Member access changed|Verified member required/i.test(message)){reset();status('Member access changed. Reopen after verification.')}else status(message);}
- async function job(fn){if(locked||busy||!active)return;let g=epoch;busy=true;controls();try{await fn(g)}catch(e){fail(e,g)}finally{if(epoch===g){busy=false;controls();}}}
- async function open(){let g=++epoch;active=true;locked=true;busy=true;clearUI();try{let x=await service.list();if(g!==epoch||!owner)return;rows=x;locked=false;render();editor();status('Ready. Records remain on this device.');}catch(e){fail(e,g)}finally{if(g===epoch){busy=false;controls()}}}
+ async function job(fn){if(locked||busy||!active)return;let g=epoch;busy=true;controls();try{await fn(g)}catch(e){fail(e,g)}finally{if(epoch===g){busy=false;opening=false;controls();}}}
+ async function open(){let g=++epoch;active=true;locked=true;busy=true;opening=true;clearUI();try{let x=await service.list();if(g!==epoch||!owner)return;rows=x;locked=false;render();editor();status('Ready. Records remain on this device.');}catch(e){fail(e,g)}finally{if(g===epoch){busy=false;opening=false;controls()}}}
  function begin(r){working={id:r?.id||crypto.randomUUID(),revision:r?.revision||0,fields:{...(r?.fields||{contact:'',project:'',action:'',due:today()})},dirty:false};editor()}
  async function fresh(g){let next=await service.list();if(g!==epoch)return false;rows=next;return true;}
  function conflict(){return working&&((rows.find(r=>r.id===working.id)?.revision??0)!==working.revision)}
@@ -27,5 +27,5 @@ export function createMemberCrmRoom({doc=document,verify,service=createCrmServic
  get('refresh').onclick=refreshView;get('search').onchange=refreshView;get('filter').onchange=refreshView;
  function output(format){void job(async g=>{let text=await service.export(format);if(g!==epoch||!active)return;let u=URL.createObjectURL(new Blob([text],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));urls.add(u);let a=node('a');a.href=u;a.download='merswel-crm-followups.'+format;doc.body.append(a);a.click();a.remove();setTimeout(()=>{URL.revokeObjectURL(u);urls.delete(u)},3000);status('Saved follow-ups export started. Review before sharing.')})}
  get('csv').onclick=()=>output('csv');get('json').onclick=()=>output('json');clearUI();
- return {bind,reset,suspend,close,open,canLeave:()=>!busy&&!working?.dirty};
+ return {bind,reset,suspend,close,open,canLeave:()=>(!busy||opening)&&!working?.dirty};
 }

@@ -1,6 +1,6 @@
 import {activeOwner,createFinanceService,scopedRows,normalizeScope,totals,localDay,centsText,CATEGORIES,TYPES} from './member-finance-core-v1.mjs';
 export function createMemberFinanceRoom({doc=document,verify,service=createFinanceService({verify}),win=window}={}){
- let owner=null,epoch=0,rows=[],visible=[],working=null,active=false,locked=true,busy=false,scopeError='',urls=new Set();
+ let owner=null,epoch=0,rows=[],visible=[],working=null,active=false,locked=true,busy=false,opening=false,scopeError='',urls=new Set();
  const get=id=>doc.getElementById('member-finance-'+id),status=t=>get('status').textContent=t;
  const node=(tag,t)=>{const el=doc.createElement(tag);if(t!==undefined)el.textContent=t;return el};
  const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
@@ -10,14 +10,14 @@ export function createMemberFinanceRoom({doc=document,verify,service=createFinan
  function purge(){for(const url of urls)URL.revokeObjectURL(url);urls.clear();}
  function clearScope(){for(const k of ['search','from','to','type','category'])get(k).value='';scopeError='';get('scope').textContent='';}
  function clearUI(){rows=[];visible=[];get('editor').replaceChildren();get('list').replaceChildren();get('summary').replaceChildren();get('scope').textContent='';status('');purge();controls();}
- function bind(account){const next=activeOwner(account);service.bind(account);if(next!==owner){owner=next;epoch++;active=false;locked=true;busy=false;working=null;clearScope();clearUI();}}
- function reset(){service.reset();owner=null;epoch++;active=false;locked=true;busy=false;working=null;clearScope();clearUI();}
+ function bind(account){const next=activeOwner(account);service.bind(account);if(next!==owner){owner=next;epoch++;active=false;locked=true;busy=false;opening=false;working=null;clearScope();clearUI();}}
+ function reset(){service.reset();owner=null;epoch++;active=false;locked=true;busy=false;opening=false;working=null;clearScope();clearUI();}
  // A hidden room must not keep sensitive records or an old operation's authorization.
  function suspend(){reset();}
  function close(){reset();}
- async function open(){const g=++epoch;active=true;locked=true;busy=true;clearUI();try{const x=await service.list();if(!current(g))return;rows=x;locked=false;render();editor();status('Ready. Ledger records stay on this device.');}catch(e){fail(e,g);}finally{if(current(g)){busy=false;controls();}}}
+ async function open(){const g=++epoch;active=true;locked=true;busy=true;opening=true;clearUI();try{const x=await service.list();if(!current(g))return;rows=x;locked=false;render();editor();status('Ready. Ledger records stay on this device.');}catch(e){fail(e,g);}finally{if(current(g)){busy=false;opening=false;controls();}}}
  function fail(e,g){if(g!==epoch)return;if(e?.code==='ACCOUNT_CHANGED'){reset();status('Member access changed. Reopen after verification.');}else status(e?.message||'Device ledger unavailable.');}
- async function job(fn){if(locked||busy||!active)return;const g=epoch;busy=true;controls();try{await fn(g);}catch(e){fail(e,g);}finally{if(current(g)){busy=false;controls();}}}
+ async function job(fn){if(locked||busy||!active)return;const g=epoch;busy=true;controls();try{await fn(g);}catch(e){fail(e,g);}finally{if(current(g)){busy=false;opening=false;controls();}}}
  async function fresh(g){const x=await service.list();if(!current(g))return false;rows=x;return true;}
  const conflict=()=>working&&((rows.find(r=>r.id===working.id)?.revision??0)!==working.revision);
  function begin(r){working={id:r?.id||crypto.randomUUID(),revision:r?.revision||0,dirty:false,fields:r?{...r.fields,amount:centsText(r.fields.amountCents)}:{date:localDay(),description:'',type:'Income',category:'Other',amount:'',notes:''}};editor();}
@@ -39,5 +39,5 @@ export function createMemberFinanceRoom({doc=document,verify,service=createFinan
  get('clear').onclick=()=>{clearScope();refreshView();};
  function output(format){void job(async g=>{const scope=normalizeScope(inputScope());const {text,rows:latest}=await service.export(format,scope);if(!current(g))return;rows=latest;render();editor();const url=URL.createObjectURL(new Blob([text],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));urls.add(url);const a=node('a');a.href=url;a.download='merswel-current-ledger.'+format;doc.body.append(a);a.click();a.remove();setTimeout(()=>{URL.revokeObjectURL(url);urls.delete(url)},3000);status('Current saved view export started. Review before sharing.');});}
  get('csv').onclick=()=>output('csv');get('json').onclick=()=>output('json');clearUI();
- return {bind,reset,suspend,close,open,canLeave:()=>!busy&&!working?.dirty};
+ return {bind,reset,suspend,close,open,canLeave:()=>(!busy||opening)&&!working?.dirty};
 }

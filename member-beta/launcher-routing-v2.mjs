@@ -2,7 +2,7 @@
 export const LIVE_APPS=Object.freeze({compbine:'compbine',workspace:'workspace',browser:'browser',booth:'booth',camera:'camera',studio:'studio-hub',media:'media',resume:'resume',crm:'crm',finance:'finance'});
 export const ACCOUNT_TABS=Object.freeze(['profile','search','settings']);
 export const appAvailable=id=>Object.hasOwn(LIVE_APPS,id)||ACCOUNT_TABS.includes(id);
-export const RELEASE='20270101-navigation';
+export const RELEASE='20270101-return';
 export const memberEntry=(params='',hash='')=>'/signup/?v='+RELEASE+(params?'&'+params:'')+hash;
 export function launcherDestination(id){
  if(ACCOUNT_TABS.includes(id))return memberEntry('account=1&tab='+id);
@@ -22,11 +22,11 @@ export function initialAccountTab(search){
 
 // Navigation metadata is presentation-only. Every destination still requires
 // the original member verification. Only known same-origin routes are allowed.
-export const COMPBINE_SECTIONS=Object.freeze(['home','explore','channels','studio','inbox','profile']);
+export const COMPBINE_SECTIONS=Object.freeze(['home','explore','channels','studio','inbox','profile','profile.posts','profile.music','profile.art','profile.sites','profile.resume','profile.saved']);
 export const MORE_DETAILS=Object.freeze({language:'Language',appearance:'Appearance',promote:'Promote a project',support:'Support & payouts',shop:'Sell on Merswel',business:'Business Suite',feedback:'Feedback'});
 export function compbineSection(value){
  if(COMPBINE_SECTIONS.includes(value))return value;
- const m=typeof value==='string'&&value.match(/^more\.([a-z-]+)\.([a-z-]+)$/);
+ const m=typeof value==='string'&&value.match(/^more\.([a-z-]+)\.(.+)$/);
  return m&&Object.hasOwn(MORE_DETAILS,m[1])&&COMPBINE_SECTIONS.includes(m[2])?value:'home';
 }
 export function compbineHref(section='home'){return memberEntry('section='+encodeURIComponent(compbineSection(section)),'#room/compbine');}
