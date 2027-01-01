@@ -1,0 +1,9 @@
+/* Merswel: one smooth metal face shared by signup and the member workspace. */
+:root {
+ --mw-theme-ink: #211407;
+ --mw-theme-rim: #d8a65d;
+ --mw-theme-face: linear-gradient(163deg,#ffebba 0%,#efc77d 38%,#dbab5e 72%,#bf883d 100%);
+ --mw-theme-depth: inset 0 1px #fff9dfeb,inset 0 -2px #80522266,0 3px 0 -1px #5a3b21,0 8px 16px -9px #d187438c;
+ --mw-theme-burgundy: #31131c;
+ --mw-theme-surface: #141116;
+}

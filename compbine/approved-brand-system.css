@@ -1,0 +1,168 @@
+/* MERSWEL brand: black (dark matter), mineral gold, human burgundy, white light.
+   The OS station name is scenery, never a second logo. */
+:root{--mw-brand-gold:#e7c98b;--mw-brand-gold-bright:#ffe4ab;--mw-brand-ink:#171008;--mw-brand-dark:#100d10;--mw-brand-blood:#68131d;--mw-brand-light:#f8f1e6;--mw-brand-wordmark:Georgia,'Times New Roman',serif;--mw-brand-body:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mw-brand-halo:0 0 18px #ddae6b38,0 7px 18px #0008}
+.mw-brand-lockup{display:inline-flex;align-items:center;gap:.5rem;min-width:0;color:var(--mw-brand-gold);white-space:nowrap;text-decoration:none;font-family:var(--mw-brand-wordmark)!important;font-weight:600;letter-spacing:.13em;line-height:1.1;}
+.mw-brand-lockup img{display:block;object-fit:contain;width:clamp(29px,3vw,42px);height:auto;filter:drop-shadow(0 2px 5px #0009)}
+.mw-brand-lockup .mw-brand-word{font:inherit;color:inherit;letter-spacing:inherit}
+.mw-room-sign{position:relative;text-align:center;margin:0 auto .5rem;width:max-content;max-width:100%;font:600 clamp(.72rem,1.35vw,1rem)/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.25em;color:#f3cf94b5;text-shadow:0 0 7px #e6ae65b8,0 0 20px #9d4b2ea0,0 2px 5px #000;pointer-events:none}
+.mw-room-sign::before,.mw-room-sign::after{content:'·';color:#ecb67dcc;margin:0 .35em}
+.launcher-grid .tile{position:relative;isolation:isolate;border:0!important;background:none!important;box-shadow:none!important;overflow:visible;transition:transform .2s ease}
+.launcher-grid .tile::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:50%;top:42%;width:4.7rem;height:4.7rem;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ebc77d1e 0,#9e4b2820 42%,transparent 71%);box-shadow:inset 0 0 8px #eec88b12;opacity:.8;animation:mw-halo-breathe 8s ease-in-out infinite;}
+.launcher-grid .tile:nth-child(4n+2)::before{animation-delay:-2s}.launcher-grid .tile:nth-child(4n+3)::before{animation-delay:-4s}.launcher-grid .tile:nth-child(4n+4)::before{animation-delay:-6s}
+.launcher-grid .tile svg{stroke:var(--mw-brand-gold-bright);filter:drop-shadow(0 0 4px #edbf7277) drop-shadow(0 6px 4px #100907c0);transition:filter .2s ease}
+.launcher-grid .tile label{color:var(--mw-brand-light);text-shadow:0 2px 6px #000c}
+.launcher-grid .tile:hover,.launcher-grid .tile:focus-visible{transform:translateY(-2px)}.launcher-grid .tile:hover::before,.launcher-grid .tile:focus-visible::before{opacity:1;background:radial-gradient(circle,#ffe2aa35,#d47c4325 43%,transparent 72%)}
+.launcher-grid .tile:hover svg,.launcher-grid .tile:focus-visible svg{filter:drop-shadow(0 0 7px #ffe0a2b0) drop-shadow(0 6px 5px #100907b0)}
+@keyframes mw-halo-breathe{0%,100%{opacity:.58}45%{opacity:.92}70%{opacity:.71}}
+:where(.gold,.rd-primary,.business-primary,.social-primary,.draft-button.primary):not(:disabled){background:var(--mw-brand-gold)!important;color:var(--mw-brand-ink)!important;border-color:var(--mw-brand-gold-bright)!important;box-shadow:inset 0 1px #fff0c466,var(--mw-brand-halo)}
+:where(.draft-shell button,.rd-actions button,.draft-button,.member-darkroom .btn):not(:disabled):hover{border-color:var(--mw-brand-gold-bright);box-shadow:0 0 12px #d5a56338}
+.draft-shell,.rd-workspace{font-family:var(--mw-brand-body)}
+.draft-head-left .mw-brand-lockup{font-size:.83rem}.draft-head-left .mw-brand-lockup img{width:29px}
+.rd-header .mw-brand-lockup{font-size:.83rem}.rd-header .mw-brand-lockup img{width:31px}
+@media(max-width:700px){.mw-brand-lockup{letter-spacing:.11em}.mw-room-sign{font-size:.63rem;letter-spacing:.22em;margin-bottom:.2rem}.launcher-grid .tile::before{width:3.6rem;height:3.6rem}.draft-head-left .mw-brand-lockup,.rd-header .mw-brand-lockup{font-size:.71rem}.draft-head-left .mw-brand-lockup img,.rd-header .mw-brand-lockup img{width:24px}}
+@media(prefers-reduced-motion:reduce){.launcher-grid .tile::before{animation:none;opacity:.82}.launcher-grid .tile,.launcher-grid .tile svg{transition:none}}
+
+/* Shared surfaces for newly-added source workspaces and independent tool rooms.
+   Established Compbine cards, typography and media controls are left alone. */
+:root{
+ --mw-stage:#000;
+ --mw-surface:linear-gradient(177deg,#cfd9dc19 0%,#a3a7a40b 14%,transparent 44%),linear-gradient(117deg,#080808a8 4%,#1c1d1c55 62%,#0808089c);
+ --mw-surface-border:#c9c8bb38;
+ --mw-surface-shadow:inset 0 1px #e7e9e135,inset 1px 0 #c7d4d41a,inset -1px -1px #a1a49912,0 16px 40px #000a;
+ --mw-control:linear-gradient(170deg,#c9d1d026,#babcb013 38%,#0b0b0bf0);
+ --mw-control-border:#d6d1c143;
+ --mw-control-shadow:inset 0 1px #f9f4e733,0 5px 11px #0009;
+ --mw-accent-control:linear-gradient(168deg,#f4dfad,#cc9d55 55%,#e8c98a);
+ --mw-field:#080808df;
+ --mw-field-border:#d0d2ca42;
+ --mw-radius:12px;
+ --mw-gap:clamp(.75rem,2vw,1.25rem);
+ --mw-text:#faf8f2;
+ --mw-secondary:#c9c6be;
+}
+html:not([data-theme=light]) .member-darkroom :is(#inbox-provider-workspace,.founder-resume-note,.os-shared-media) {
+ color:var(--mw-text);
+}
+html:not([data-theme=light]) .member-darkroom :is(#inbox-provider-workspace .social-card,#inbox-provider-workspace .social-record,#inbox-provider-workspace .social-voice,.founder-resume-note,.os-shared-media){
+ background:var(--mw-surface);
+ border:1px solid var(--mw-surface-border);
+ box-shadow:var(--mw-surface-shadow);
+ border-radius:var(--mw-radius);
+ padding:var(--mw-gap);
+}
+html:not([data-theme=light]) .member-darkroom #inbox-provider-workspace .social-draft{
+ gap:var(--mw-gap);color:var(--mw-text);
+}
+html:not([data-theme=light]) .member-darkroom #inbox-provider-workspace .social-draft :is(h2,h3){
+ color:var(--mw-text);
+}
+html:not([data-theme=light]) .member-darkroom #inbox-provider-workspace .social-draft :is(.social-label,.social-subtitle,.social-empty,.social-ref){
+ color:var(--mw-secondary);
+}
+html:not([data-theme=light]) .member-darkroom #inbox-provider-workspace .social-draft :is(input:not([type=checkbox]),select,textarea){
+ background:var(--mw-field);border-color:var(--mw-field-border);
+}
+html:not([data-theme=light]) .member-darkroom #inbox-provider-workspace .social-draft :is(button,.social-link){
+ min-height:44px;max-width:100%;border-radius:9px;color:var(--mw-text);
+ background:var(--mw-control);border:1px solid var(--mw-control-border);box-shadow:var(--mw-control-shadow);
+}
+html:not([data-theme=light]) .member-darkroom #inbox-provider-workspace .social-draft :is(.social-primary,.social-thread[aria-pressed=true]){
+ color:var(--mw-brand-ink)!important;background:var(--mw-accent-control)!important;border-color:var(--mw-brand-gold-bright)!important;
+}
+html:not([data-theme=light]) .member-darkroom .inbox-provider-tabs .btn {
+ min-height:44px;border-radius:9px;
+}
+html:not([data-theme=light]) .member-darkroom .inbox-provider-tabs .btn:not([aria-current=page]){
+ background:var(--mw-control)!important;border-color:var(--mw-control-border)!important;color:var(--mw-text)!important;
+}
+html:not([data-theme=light]) .member-darkroom .inbox-provider-tabs .inbox-source-settings{min-width:44px}
+
+/* MERSWEL v1 — canonical approved interface, mobile-first.
+   Icon-only controls retain their accessible name and native action. */
+:root {
+ --mw-brand-body:"Aptos","Segoe UI Variable Text","Helvetica Neue",system-ui,sans-serif;
+ --mw-display:"Iowan Old Style",Baskerville,"Baskerville Old Face",Georgia,serif;
+ --mw-type-page:clamp(2.05rem,4.7vw,3.65rem);
+ --mw-type-section:clamp(1.25rem,2.5vw,1.55rem);
+ --mw-type-body:1rem;--mw-type-note:.875rem;--mw-type-label:.75rem;
+ --mw-space-1:4px;--mw-space-2:8px;--mw-space-3:12px;--mw-space-4:16px;--mw-space-5:24px;--mw-space-6:32px;--mw-space-7:48px;
+ --mw-control-size:44px;--mw-control-radius:9px;--mw-icon-size:20px;
+ --mw-focus:#ffe4ab;
+ --mw-icon-back:url('/icons/back.svg');--mw-icon-search:url('/icons/search.svg');--mw-icon-close:url('/icons/close.svg');
+}
+@media(max-width:670px){:root{--mw-type-page:clamp(2rem,8.8vw,3.2rem)}}
+/* The interface stack and display stack are taken directly from Compbine. */
+.member-darkroom{--display:var(--mw-display);--interface:var(--mw-brand-body)}
+body:has(.launcher-grid),.draft-shell,.rd-workspace{font-family:var(--mw-brand-body)}
+/* Back has one geometry everywhere: original Merswel arrow, no written text. */
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return) {
+ inline-size:var(--mw-control-size)!important;block-size:var(--mw-control-size)!important;min-inline-size:var(--mw-control-size)!important;min-block-size:var(--mw-control-size)!important;
+ flex:none!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;
+ color:var(--gold,var(--mw-brand-gold))!important;border-radius:var(--mw-control-radius)!important;font-size:0!important;line-height:0!important;
+ background:none!important;border:1px solid transparent!important;box-shadow:none!important;text-shadow:none!important;
+}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back]){display:inline-flex!important}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return) > :is(span,svg,img){display:none!important}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return)::before{
+ content:"";display:block;inline-size:var(--mw-icon-size);block-size:var(--mw-icon-size);flex:none;
+ background:currentColor;
+ -webkit-mask:var(--mw-icon-back) center/contain no-repeat;mask:var(--mw-icon-back) center/contain no-repeat
+}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return):is(:hover,:focus-visible){background:#a29a811c!important;border-color:#c7bba741!important}
+:is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return):focus-visible{outline:2px solid var(--mw-focus);outline-offset:3px}
+.member-darkroom .top .os-mobile-return{margin-inline-end:auto}
+.member-darkroom .top .search-launch{
+ align-items:center!important;justify-content:center!important;flex:none!important;gap:0!important;
+ inline-size:var(--mw-control-size)!important;block-size:var(--mw-control-size)!important;min-block-size:var(--mw-control-size)!important;min-inline-size:var(--mw-control-size)!important;
+ padding:0!important;border-radius:var(--mw-control-radius)!important;
+}
+.member-darkroom .top .search-launch > :is(span,svg){display:none!important}
+.member-darkroom .top .search-launch::before{
+ content:"";inline-size:var(--mw-icon-size);block-size:var(--mw-icon-size);flex:none;background:currentColor;
+ -webkit-mask:var(--mw-icon-search) center/contain no-repeat;mask:var(--mw-icon-search) center/contain no-repeat
+}
+body .mw-close{
+ inline-size:var(--mw-control-size)!important;block-size:var(--mw-control-size)!important;min-inline-size:var(--mw-control-size)!important;min-block-size:var(--mw-control-size)!important;
+ display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0!important;font-size:0!important;line-height:0!important;border-radius:var(--mw-control-radius)!important
+}
+body .mw-close > :is(span,svg,img){display:none!important}
+body .mw-close::before{content:"";display:block;inline-size:var(--mw-icon-size);block-size:var(--mw-icon-size);background:currentColor;-webkit-mask:var(--mw-icon-close) center/contain no-repeat;mask:var(--mw-icon-close) center/contain no-repeat}
+@media(forced-colors:active){
+ :is(body .mw-back,.draft-shell .draft-journey-back,.rd-workspace .rd-brand [data-journey-back],.member-darkroom .top .os-mobile-return,.member-darkroom .top .search-launch,body .mw-close)::before{background:ButtonText;forced-color-adjust:none}
+}
+/* Older retained journeys share the exact current M asset; no second lockup. */
+body .mw-classic-mark{display:block;inline-size:40px;block-size:40px;object-fit:contain}
+
+/* v28 compact shared command glyphs. Keep the original text in the DOM,
+   accessible labels/titles, native focus/disabled/handler behavior, and
+   actual button-color semantics. Never hide a primary or risky command. */
+:root{
+ --mw-icon-edit:url('/icons/edit.svg');--mw-icon-copy:url('/icons/copy.svg');--mw-icon-download:url('/icons/download.svg');
+ --mw-icon-share:url('/icons/share.svg');--mw-icon-up:url('/icons/up.svg');--mw-icon-down:url('/icons/down.svg');
+ --mw-icon-duplicate:url('/icons/duplicate.svg');
+}
+[data-mw-glyph=edit]{--mw-command-glyph:var(--mw-icon-edit)}
+[data-mw-glyph=copy]{--mw-command-glyph:var(--mw-icon-copy)}
+[data-mw-glyph=download]{--mw-command-glyph:var(--mw-icon-download)}
+[data-mw-glyph=share]{--mw-command-glyph:var(--mw-icon-share)}
+[data-mw-glyph=up]{--mw-command-glyph:var(--mw-icon-up)}
+[data-mw-glyph=down]{--mw-command-glyph:var(--mw-icon-down)}
+[data-mw-glyph=duplicate]{--mw-command-glyph:var(--mw-icon-duplicate)}
+body :is(button,a)[data-mw-glyph]{
+ inline-size:var(--mw-control-size)!important;min-inline-size:var(--mw-control-size)!important;
+ block-size:var(--mw-control-size)!important;min-block-size:var(--mw-control-size)!important;
+ max-inline-size:var(--mw-control-size)!important;flex:0 0 var(--mw-control-size)!important;
+ padding:0!important;gap:0!important;align-items:center!important;justify-content:center!important;
+ text-align:center;font-size:0!important;line-height:0!important;letter-spacing:0!important;
+ border-radius:var(--mw-control-radius)!important;
+}
+body :is(button,a)[data-mw-glyph]::after{
+ content:"";display:inline-block;inline-size:var(--mw-icon-size);block-size:var(--mw-icon-size);vertical-align:middle;flex:none;
+ background:currentColor;-webkit-mask:var(--mw-command-glyph) center/contain no-repeat;mask:var(--mw-command-glyph) center/contain no-repeat
+}
+body :is(button,a)[data-mw-glyph]:focus-visible{outline:2px solid var(--mw-focus);outline-offset:3px}
+@media(forced-colors:active){body :is(button,a)[data-mw-glyph]::after{background:ButtonText;forced-color-adjust:none}}
+/* Identity belongs on the launcher and approved Compbine hubs, not beside
+   standalone Back controls. Mark removal is actual header markup as well. */
+.draft-top .draft-brand,.rd-header .rd-brand .mw-brand-lockup,
+.member-darkroom.standalone-tool-room .top :is(.mw-brand-lockup,.mobile-brand,.brand){display:none!important}
