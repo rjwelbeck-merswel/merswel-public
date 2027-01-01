@@ -18,7 +18,7 @@ remoteDesk:'<rect x="2" y="3" width="15" height="12" rx="2"/><path d="M9.5 15v5m
 help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/>'
 };
 
-const apps=[['compbine','Compbine'],['inbox','Inbox'],['workspace','Workspace'],['arcade','Arcade'],['browser','Veil'],['booth','Booth'],['camera','Camera Lab'],['settings','Settings']];
+const apps=[['compbine','Compbine'],['inbox','Inbox'],['workspace','Workspace'],['arcade','Arcade'],['browser','Veil'],['settings','Settings']];
 const frame=document.getElementById('account-frame'),grid=document.getElementById('grid'),account=document.getElementById('sign-in'),note=document.getElementById('launcher-status');
 function forgetIntent(){try{sessionStorage.removeItem('merswel.requested-app.v1')}catch{}}
 function announce(message){note.textContent=message;note.hidden=!message;}
