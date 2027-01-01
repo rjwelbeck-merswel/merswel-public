@@ -2,9 +2,11 @@
 export const LIVE_APPS=Object.freeze({compbine:'compbine',workspace:'workspace',browser:'browser',booth:'booth',camera:'camera',studio:'studio-hub',media:'media',resume:'resume',crm:'crm',finance:'finance'});
 export const ACCOUNT_TABS=Object.freeze(['profile','search','settings']);
 export const appAvailable=id=>Object.hasOwn(LIVE_APPS,id)||ACCOUNT_TABS.includes(id);
+export const RELEASE='20270101-clean2';
+export const memberEntry=(params='',hash='')=>'/signup/?v='+RELEASE+(params?'&'+params:'')+hash;
 export function launcherDestination(id){
- if(ACCOUNT_TABS.includes(id))return '/signup/?account=1&tab='+id;
- if(Object.hasOwn(LIVE_APPS,id))return '/signup/#room/'+LIVE_APPS[id];
+ if(ACCOUNT_TABS.includes(id))return memberEntry('account=1&tab='+id);
+ if(Object.hasOwn(LIVE_APPS,id))return memberEntry('','#room/'+LIVE_APPS[id]);
  return null;
 }
 export function shouldLandOnLauncher({view,embedded,sameMember,requested,hash,search}){

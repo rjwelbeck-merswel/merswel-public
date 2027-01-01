@@ -1,4 +1,4 @@
-import {appAvailable,launcherDestination} from "/member-beta/launcher-routing-v2.mjs";
+import {appAvailable,launcherDestination,memberEntry} from "/member-beta/launcher-routing-v2.mjs?v=20270101-clean2";
 const icons={
 compbine:'<path d="M3 5h4c4 0 5 3 5 7s1 7 5 7h4M3 19h4c4 0 5-3 5-7s1-7 5-7h4"/><path d="m18 2 3 3-3 3m0 8 3 3-3 3"/>',
 camera:'<rect x="3" y="6" width="15" height="13" rx="3"/><circle cx="10.5" cy="12.5" r="3.5"/><path d="m18 10 4-2v9l-4-2M7 6l2-3h4l2 3"/>',
@@ -25,9 +25,9 @@ function rememberIntent(id){try{if(id)sessionStorage.setItem('merswel.requested-
 function openGate(name,id,tab=null){
  if(id&&!appAvailable(id)){announce(name+' is not available to members yet. Compbine, Booth, Camera Lab, Workspace and Veil are available.');return;}
  announce('');pendingApp=id||null;pendingAccountTab=tab;rememberIntent(id);
- if(verified){if(tab)location.assign('/signup/?account=1&tab='+tab);else if(id)location.assign(launcherDestination(id));else location.assign('/signup/?account=1&tab=profile');return;}
+ if(verified){if(tab)location.assign(launcherDestination(tab));else if(id)location.assign(launcherDestination(id));else location.assign(launcherDestination('profile'));return;}
  prior=document.activeElement;document.getElementById('gate-title').textContent=name?'Access '+name:'One Merswel account';
- frame.src='/signup/?embed=1';gate.showModal();
+ frame.src=memberEntry('embed=1');gate.showModal();
 }
 for(const [id,name]of apps){const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',appAvailable(id)?name:name+' — coming soon');if(!appAvailable(id))b.title='Coming soon';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+name+'</span>';b.onclick=()=>openGate(name,id);grid.append(b);}
 account.onclick=e=>{e.preventDefault();openGate('')};document.getElementById('people-search').onclick=e=>{e.preventDefault();openGate('Find people',null,'search')};
@@ -40,12 +40,12 @@ window.addEventListener('message',e=>{
  if(d?.type!=='merswel:member-ready')return;
  verified=true;account.textContent=typeof d.handle==='string'&&/^[a-z0-9_]{3,24}$/.test(d.handle)?'@'+d.handle:'My account';
  if(d.probe===true)return;
- if(pendingAccountTab){location.assign('/signup/?account=1&tab='+pendingAccountTab);return;}
+ if(pendingAccountTab){location.assign(launcherDestination(pendingAccountTab));return;}
  if(pendingApp&&appAvailable(pendingApp)){location.assign(launcherDestination(pendingApp));return;}
  rememberIntent(null);if(gate.open)gate.close();announce('');pendingApp=null;
 });
 // Only ask the existing sign-in flow to verify a possible cached session.
 // The launcher never grants tool access based on local storage or a UI flag.
-try{if(localStorage.getItem('merswel.member.beta.session.v1')||sessionStorage.getItem('merswel.member.beta.session.v1'))frame.src='/signup/?embed=1&probe=1';}catch{}
+try{if(localStorage.getItem('merswel.member.beta.session.v1')||sessionStorage.getItem('merswel.member.beta.session.v1'))frame.src=memberEntry('embed=1&probe=1');}catch{}
 const legacy=new Set(['thread','studio','build','shop','arcade','help','accessibility','watch','play','live','project','business-workspaces']);
 const hash=location.hash.slice(1).split('/')[0];if(legacy.has(hash)&&hash!=='thread')location.replace('/guest/'+location.hash);
