@@ -1,9 +1,11 @@
 import {createBoothVault,createDryRecorder,captureName} from './member-booth-core-v1.mjs';
+import {createBoothMastering} from './member-booth-mastering-v1.mjs';
+import {createBoothProjects} from './member-booth-projects-v1.mjs';
 import {createArrangement} from './member-booth-arranger-v1.mjs';
 import {createBoothMixRoom} from './member-booth-mix-v1.mjs';
 export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalThis.navigator?.mediaDevices,Recorder=()=>globalThis.MediaRecorder,AudioContext=()=>globalThis.AudioContext||globalThis.webkitAudioContext,now=()=>performance.now(),tick=setInterval,untick=clearInterval,url=URL,confirm=message=>globalThis.confirm(message)}){
  const get=id=>doc.getElementById('member-booth-'+id),make=(tag,value)=>{let e=doc.createElement(tag);if(value)e.textContent=value;return e};
- let active=false,busy=false,epoch=0,backingUrl=null,backingId="",takeUrls=new Map(),rendered=new Map(),libraryRows=[],libraryButtons=new Map(),activeStem=0,stemCount=0,stemCounters={},stemButtons=new Map(),attemptedAutoSaves=new Set(),autoSaveScheduled=false,beatDuration=0,beatName="",beatBlob=null,restoredTakes=[];
+ let active=false,busy=false,epoch=0,backingUrl=null,backingId="",takeUrls=new Map(),rendered=new Map(),libraryRows=[],libraryButtons=new Map(),activeStem=0,stemCount=0,stemCounters={},stemButtons=new Map(),attemptedAutoSaves=new Set(),autoSaveScheduled=false,beatDuration=0,beatName="",beatBlob=null,restoredTakes=[],projectTakes=new Map(),mastering=null,projects=null,focusMode='timeline';
  const status=s=>{get('status').textContent=s};
  const select=get('assets'),legacyLabel=select.parentElement,legacyLoad=get('load'),refresh=get('refresh');
  const library=make('section');library.className='member-booth-library';library.setAttribute('aria-label','Beats from Media');
@@ -39,8 +41,8 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
  const meter=make('meter');meter.min=0;meter.max=1;meter.value=0;meter.setAttribute('aria-label','Microphone input peak');const meterText=make('span','Enable mic to check level');meterText.className='member-booth-meter-label';meterWrap.append(meter,meterText);
  const originals=make('details');originals.className='member-booth-originals';originals.append(make('summary','Original takes'),get('takes'));originals.hidden=true;vocalLane.append(stemControl,originals);laneStack.append(beatLane,vocalLane);
  legacyLabel.before(transport);
- const arranger=createArrangement({doc,AudioContext,make,url,report:status,onTrackSelect:key=>{activeStem=key.startsWith('vocal')?Number(key.slice(5)):0;update(recorder.view());status('');},canPreview:()=>active&&!busy&&!mix.busy()&&!['recording','finishing'].includes(recorder.view().phase),verify:async()=>{const t=vault.ticket();await vault.checked(t)},stopOther:()=>{pauseBacking();get('mix-preview').pause();for(const row of rendered.values())row.querySelector('audio')?.pause()}});
- legacyLabel.before(laneStack);vocalLane.before(arranger.host);
+ const arranger=createArrangement({doc,AudioContext,make,url,report:status,onDirty:()=>mastering?.reset(),onTrackSelect:key=>{activeStem=key.startsWith('vocal')?Number(key.slice(5)):0;update(recorder.view());status('');},canPreview:()=>active&&!busy&&!mix.busy()&&!['recording','finishing'].includes(recorder.view().phase),verify:async()=>{const t=vault.ticket();await vault.checked(t)},stopOther:()=>{pauseBacking();get('mix-preview').pause();for(const row of rendered.values())row.querySelector('audio')?.pause()}});
+ legacyLabel.before(laneStack);vocalLane.before(arranger.host);vocalLane.before(arranger.editorHost);
  const addMenu=make('details');addMenu.className='member-booth-add-menu';
  const addSummary=make('summary','+');addSummary.setAttribute('aria-label','Add track');
  const menuItems=make('div');menuItems.className='member-booth-add-options';
@@ -50,12 +52,32 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
  const closePicker=()=>{panel.open=false;beatLane.hidden=true;};
  panel.ontoggle=()=>{if(!panel.open&&!(!audio.hidden&&recorder.view().phase==='recording'))beatLane.hidden=true;};
 
- function syncArrangement(v){if(!active)return;const tracks=backingId?[{key:'beat',id:backingId,name:beatName||'Beat',blob:beatBlob}]:[];for(let n=1;n<=stemCount;n++){const t=[...v.takes].reverse().find(t=>t.stemNumber===n&&(t.backingId||'')===backingId)||restoredTakes.filter(t=>t.stemNumber===n).sort((a,b)=>b.takeNumber-a.takeNumber)[0];tracks.push({key:'vocal'+n,id:t?.id||'',name:'Vocal '+n,blob:t?.blob});}void arranger.sync(tracks);arranger.select(activeStem?'vocal'+activeStem:(backingId?'beat':''));}
+ function syncArrangement(v){if(!active)return;const tracks=backingId?[{key:'beat',id:backingId,name:beatName||'Beat',blob:beatBlob}]:[];for(let n=1;n<=stemCount;n++){const t=projectTakes.has(n)?projectTakes.get(n):([...v.takes].reverse().find(t=>t.stemNumber===n&&(t.backingId||'')===backingId)||restoredTakes.filter(t=>t.stemNumber===n).sort((a,b)=>b.takeNumber-a.takeNumber)[0]);tracks.push({key:'vocal'+n,id:t?.id||'',name:'Vocal '+n,blob:t?.blob});}const pending=arranger.sync(tracks);arranger.select(activeStem?'vocal'+activeStem:(backingId?'beat':''));return pending;}
  const settingsBody=make('section');settingsBody.className='member-booth-settings-body';settingsBody.hidden=true;
  const gear=button('⚙',()=>{settingsBody.hidden=!settingsBody.hidden;gear.setAttribute('aria-expanded',String(!settingsBody.hidden));});gear.className='member-booth-gear';gear.setAttribute('aria-label','Booth settings');gear.setAttribute('aria-expanded','false');
  const boothHead=booth?.querySelector('.member-booth-head');if(boothHead)boothHead.append(gear);else arranger.toolbar.append(gear);vocalLane.append(settingsBody);
  const modeLabel=get('mode').parentElement;if(modeLabel){const advanced=make('details');advanced.className='member-booth-input-settings';advanced.append(make('summary','Microphone settings'));settingsBody.append(advanced);advanced.append(modeLabel);}
  const rough=get('mix-heading')?.closest('.member-booth-mix');
+ const focusAvailable=()=>active&&!busy&&!doc.hidden&&!mix.busy()&&!['recording','finishing'].includes(recorder.view().phase)&&!recorder.view().pending&&!recorder.view().takes.some(t=>!t.saved);
+ async function checkedMember(){const ticket=vault.ticket();await vault.checked(ticket);const account=await verify();await vault.checked(ticket);return account;}
+ const getMix=()=>arranger.getMix();
+ mastering=createBoothMastering({doc,make,verify:checkedMember,getMix,report:status,url,available:focusAvailable});
+ let focusShell=make('section');focusShell.className='member-booth-focus-panel';focusShell.hidden=true;
+ const focusHead=make('div');focusHead.className='member-booth-focus-head';const focusTitle=make('h3','');const focusBack=button('‹',()=>showFocus('timeline'));focusBack.setAttribute('aria-label','Back to timeline');focusHead.append(focusBack,focusTitle);
+ projects=createBoothProjects({doc,make,verify:checkedMember,report:status,getSnapshot:()=>({backingId,trackSettings:arranger.snapshot(),stemCount,activeStem}),restoreSnapshot:restoreProject,getMix:async()=>await mastering.getMaster()||await getMix(),url,available:focusAvailable});
+ focusShell.append(focusHead,projects.host,mastering.host);vocalLane.before(focusShell);
+ const spaces=make('details');spaces.className='member-booth-add-menu member-booth-workspace-menu';const spacesSummary=make('summary','⋯');spacesSummary.setAttribute('aria-label','Booth views');const spacesOptions=make('div');spacesOptions.className='member-booth-add-options';
+ for(const [key,label]of [['projects','Projects'],['master','Mastering'],['release','Release']]){const b=button(label,()=>{spaces.open=false;void showFocus(key)});b.setAttribute('aria-label','Open '+label);spacesOptions.append(b)}spaces.append(spacesSummary,spacesOptions);if(boothHead)boothHead.append(spaces);else arranger.toolbar.append(spaces);
+ async function showFocus(mode){if(!focusAvailable())return;if(!projects.canLeave()||!mastering.canLeave()){status('Save or finish the current action first.');return;}arranger.closeEditor();pauseBacking();mastering.pause();projects.suspend();focusMode=mode;focusShell.hidden=mode==='timeline';arranger.host.hidden=mode!=='timeline';projects.host.hidden=mode==='master';mastering.host.hidden=mode!=='master';focusTitle.textContent={projects:'Projects',master:'Mastering',release:'Release'}[mode]||'';if(mode==='projects'||mode==='release')await projects.open(mode);}
+ async function restoreProject(snapshot){
+   if(!focusAvailable())throw Error('Finish the current action first.');
+   const token=epoch,ticket=vault.ticket(),ok=()=>active&&epoch===token&&!doc.hidden;busy=true;update(recorder.view());
+   try{await vault.checked(ticket);const exact=new Map(),rows=Array.isArray(snapshot.trackSettings)?snapshot.trackSettings:[];if(snapshot.backingId){const beat=await vault.read(snapshot.backingId);if(beat.lineage?.kind==='booth-dry')throw Error('Backing file is not available.');}
+    for(let n=1;n<=snapshot.stemCount;n++){const ref=rows.find(x=>x.key==='vocal'+n);if(!ref?.id){exact.set(n,null);continue;}const row=await vault.read(ref.id);if(row.lineage?.kind!=='booth-dry'||row.lineage?.captureId!==row.id||row.lineage?.stemNumber!==n||(row.lineage.backingId||'')!==(snapshot.backingId||''))throw Error('A saved vocal is no longer available.');exact.set(n,{id:row.id,blob:row.blob,backingId:row.lineage.backingId||'',stemNumber:n,takeNumber:row.lineage.takeNumber});}
+    await vault.checked(ticket);if(!ok())throw Error('Member access changed.');if(snapshot.backingId)await loadBacking(snapshot.backingId,ok);else clearBacking();if(!ok())throw Error('Member access changed.');projectTakes=exact;stemCount=snapshot.stemCount;activeStem=snapshot.activeStem;for(const [n,t]of exact)if(t)stemCounters[n]=Math.max(stemCounters[n]||0,t.takeNumber||0);renderStems();await syncArrangement(recorder.view());if(!ok())throw Error('Member access changed.');arranger.restoreSettings(rows);return true;
+   }finally{if(ok()){busy=false;update(recorder.view());}}
+ }
+
  let micStream=null,context=null,analyser=null,source=null,buffer=null,interval=null,recordStarted=null,lastElapsed=0;
  function resetMonitor(){
   if(interval!==null)untick(interval);interval=null;micStream=null;
@@ -95,10 +117,10 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
  search.oninput=renderLibrary;
 
  function pauseBacking(){get('backing').pause()}
- function clearBacking(){backingId='';beatDuration=0;beatName='';beatBlob=null;restoredTakes=[];pauseBacking();get('backing').removeAttribute('src');get('backing').hidden=true;if(backingUrl)url.revokeObjectURL(backingUrl);backingUrl=null;selectedTrack.textContent='No beat added';}
+ function clearBacking(){backingId='';beatDuration=0;beatName='';beatBlob=null;restoredTakes=[];projectTakes.clear();pauseBacking();get('backing').removeAttribute('src');get('backing').hidden=true;if(backingUrl)url.revokeObjectURL(backingUrl);backingUrl=null;selectedTrack.textContent='No beat added';}
  function clearTakeViews(){for(let u of takeUrls.values())url.revokeObjectURL(u);takeUrls.clear();rendered.clear();get('takes').replaceChildren()}
  function option(label,value){let e=make('option',label);e.value=value;return e}
- function clear(){epoch++;active=false;arranger.reset();busy=false;resetMonitor();recordStarted=null;lastElapsed=0;activeStem=stemCount=0;stemCounters={};attemptedAutoSaves.clear();autoSaveScheduled=false;renderStems();clearBacking();clearTakeViews();mix.reset();get('assets').replaceChildren(option('No backing track',''));libraryRows=[];search.value='';closePicker();addMenu.open=false;originals.open=false;settingsBody.hidden=true;gear.setAttribute('aria-expanded','false');rowsHost.replaceChildren();libraryButtons.clear();recorder.reset();status('')}
+ function clear(){epoch++;active=false;arranger.reset();mastering?.reset();projects?.reset();focusMode='timeline';focusShell.hidden=true;arranger.host.hidden=false;busy=false;resetMonitor();recordStarted=null;lastElapsed=0;activeStem=stemCount=0;stemCounters={};attemptedAutoSaves.clear();autoSaveScheduled=false;renderStems();clearBacking();clearTakeViews();mix.reset();get('assets').replaceChildren(option('No backing track',''));libraryRows=[];search.value='';closePicker();addMenu.open=false;originals.open=false;settingsBody.hidden=true;gear.setAttribute('aria-expanded','false');rowsHost.replaceChildren();libraryButtons.clear();recorder.reset();status('')}
  const vault=createBoothVault({verify,mediaStore,onInvalidate:clear});
  function button(label,fn){let e=make('button',label);e.type='button';e.onclick=fn;return e}
  async function job(fn){if(!active||busy||mix.busy())return;const token=epoch,ok=()=>active&&token===epoch;busy=true;update(recorder.view());try{await fn(ok)}catch(e){if(ok())status(e?.message||'Booth operation failed. Try again.')}finally{if(ok()){busy=false;update(recorder.view());maybeAutoSave(recorder.view());}}}
@@ -157,11 +179,11 @@ export function createMemberBoothRoom({doc,verify,mediaStore,devices=()=>globalT
   if(selected)try{track.currentTime=0;}catch{}
   if(selected&&!beatDuration){status('Wait for the beat duration to load.');return;}
   // End with backing playback; a small wall-time guard covers an interrupted player.
-  if(!recorder.start(identity,{durationMs:selected?Math.ceil(beatDuration*1000)+1500:120000}))return;stemCounters[stem]=identity.takeNumber;
+  if(!recorder.start(identity,{durationMs:selected?Math.ceil(beatDuration*1000)+1500:120000}))return;projectTakes.delete(stem);stemCounters[stem]=identity.takeNumber;
   if(selected){try{await track.play();if(!ok()||recorder.view().phase!=='recording'||backingId!==selected){pauseBacking();return;}status('');}catch{if(ok()&&recorder.view().phase==='recording'){beatLane.hidden=false;track.hidden=false;status('Tap play on the beat to hear it.');}}}
  });};
  get('stop').onclick=()=>recorder.stop();get('backing').onplay=()=>{arranger.halt();if(!active){pauseBacking();return;}doc.getElementById('member-booth-mix-preview').pause();};
- function suspend(){arranger.halt();epoch++;busy=false;mix.suspend();recorder.suspend();pauseBacking();for(let row of rendered.values())row.querySelector('audio')?.pause()}
- function canLeave(){let v=recorder.view();return !busy&&!v.pending&&!['recording','finishing'].includes(v.phase)&&!v.takes.some(t=>!t.saved)&&mix.canLeave()}
+ function suspend(){arranger.halt();mastering?.suspend();projects?.suspend();epoch++;busy=false;mix.suspend();recorder.suspend();pauseBacking();for(let row of rendered.values())row.querySelector('audio')?.pause()}
+ function canLeave(){let v=recorder.view();return !busy&&!v.pending&&!['recording','finishing'].includes(v.phase)&&!v.takes.some(t=>!t.saved)&&mix.canLeave()&&mastering.canLeave()&&projects.canLeave()}
  return {bind(account){let allowed=vault.bind(account);mix.bind(account);return allowed},reset:vault.reset,canLeave,suspend,resume(){update(recorder.view())},close:clear,async open(){if(active)return;active=true;update(recorder.view());await job(list);if(active)await mix.open(backingId)}};
 }

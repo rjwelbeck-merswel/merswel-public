@@ -87,3 +87,27 @@
 .member-booth-gear{margin-left:0!important;min-width:38px;min-height:38px;font-size:1.12rem}
 #member-booth-status:empty{display:none}
 @media(max-width:650px){.member-booth-arranger-row{grid-template-columns:minmax(6.6rem,34%) minmax(0,1fr);grid-template-rows:30px 38px;align-items:stretch;gap:4px;padding:4px;min-height:75px}.member-booth .member-booth-arranger-label{grid-column:1;grid-row:1;min-height:28px;padding:3px 4px;font-size:.72rem}.member-booth-arranger-controls{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1.5fr;grid-template-rows:26px 10px;justify-self:stretch;max-width:none;gap:3px;align-items:center}.member-booth .member-booth-arranger-controls button{min-height:26px!important;min-width:0!important;padding:2px 3px!important;font-size:.65rem;line-height:1}.member-booth-arranger-controls input{grid-column:1/-1;grid-row:2;height:10px}.member-booth-arranger-controls button:last-child{grid-column:3;grid-row:1}.member-booth-arranger-wave{grid-column:2;grid-row:1/3;height:100%;min-height:65px}.member-booth-arranger-peaks{gap:1px}}
+/* Focused Booth views never crowd the recording timeline. */
+.member-booth-focus-panel,.member-booth-project-panel,.member-booth-release-panel{display:grid;gap:12px;min-width:0;padding:12px;border:1px solid #54452f;border-radius:9px;background:#171512}
+.member-booth-focus-head,.member-booth-focus-tabs,.member-booth-project-nav,.member-booth-mastering-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.member-booth-focus-head h3,.member-booth-mastering h3,.member-booth-project-panel h3,.member-booth-release-panel h3{margin:0;font-size:1rem;color:#e6c681}
+.member-booth-focus-head button,.member-booth-focus-tabs button,.member-booth-project-nav button,.member-booth-mastering-controls button{min-height:38px;padding:6px 10px;font-size:.85rem}
+.member-booth-focus-tabs button[aria-pressed=true],.member-booth-project-nav button[aria-pressed=true]{background:#d9b66a!important;color:#1b1408!important}
+.member-booth-editor-wave{display:flex;align-items:center;gap:1px;height:88px;padding:8px;background:repeating-linear-gradient(90deg,#2c2519 0,#2c2519 calc(12.5% - 1px),#4f4028 calc(12.5% - 1px),#4f4028 12.5%);border-radius:5px;overflow:hidden}
+.member-booth-editor-wave i{flex:1;min-width:0;background:#d6aa57;border-radius:1px}
+.member-booth-focus-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.member-booth-focus-fields label,.member-booth-release-panel label{min-width:0;font-size:.8rem;color:#d9c79c;display:grid;gap:4px}
+.member-booth-focus-fields input,.member-booth-release-panel input,.member-booth-release-panel textarea,.member-booth-release-panel select{width:100%;box-sizing:border-box;min-width:0}
+.member-booth-release-panel input[type=checkbox]{width:auto}.member-booth-focus-fields .member-booth-focus-tabs{grid-column:1/-1}
+.member-booth-arranger-peaks{inset:3px auto 3px var(--clip-start,0%)}
+.member-booth-workspace-menu .member-booth-add-options{left:auto;right:0;width:128px}
+.member-booth-project-list{display:grid;gap:6px}.member-booth-project-card{padding:8px;background:#211d18;border:1px solid #4e402b;border-radius:5px}
+.member-booth-project-card p,.member-booth-project-status,.member-booth-release-status,.member-booth-mastering p{font-size:.78rem;color:#c9bda2;margin:.25rem 0}
+.member-booth-mastering{display:grid;gap:10px}.member-booth-mastering-controls{display:flex!important}.member-booth-mastering-controls select{max-width:13rem}
+/* Outer view menu and back action replace nested navigation. */
+.member-booth-focus-panel .member-booth-project-nav,
+.member-booth-focus-panel .member-booth-project-panel>h3,
+.member-booth-focus-panel .member-booth-release-panel>h3,
+.member-booth-focus-panel .member-booth-mastering>h3{display:none}
+.member-booth-focus-panel .member-booth-project-panel,
+.member-booth-focus-panel .member-booth-release-panel{border:0;padding:0;background:transparent}
