@@ -1,0 +1,61 @@
+import {encodeProtectedWav,RATE,MAX_SECONDS} from './member-booth-mix-core-v1.mjs';
+// Local, nondestructive arrangement preview. Every waveform represents decoded owned audio.
+export function waveformPeaks(buffer,count=96){
+ const n=buffer?.length;if(!Number.isSafeInteger(n)||n<1||!Number.isInteger(count)||count<1)return [];
+ const a=buffer.getChannelData(0),b=buffer.numberOfChannels>1?buffer.getChannelData(1):a;
+ return Array.from({length:count},(_,i)=>{let peak=0;const start=Math.floor(i*n/count),end=Math.min(n,Math.max(start+1,Math.ceil((i+1)*n/count)));for(let j=start;j<end;j++){peak=Math.max(peak,Math.abs(a[j]||0),Math.abs(b[j]||0));}return Math.min(1,peak);});
+}
+export function audibleTracks(tracks){const solo=tracks.some(x=>x.solo&&!x.mute&&x.buffer);return tracks.filter(x=>x.buffer&&!x.mute&&(!solo||x.solo));}
+export async function renderArrangementWav(tracks,duration,Offline=globalThis.OfflineAudioContext??globalThis.webkitOfflineAudioContext){
+ if(!Offline||!Number.isFinite(duration)||duration<=0||duration>MAX_SECONDS||!tracks.length)throw Error('Choose audio for a WAV export of five minutes or less.');
+ const frames=Math.ceil(duration*RATE),ctx=new Offline(2,frames,RATE);
+ for(const t of tracks){if(!t.buffer||!Number.isFinite(t.volume)||t.volume<0||t.volume>1)throw Error('Invalid track.');const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=t.buffer;gain.gain.value=t.volume;src.connect(gain);gain.connect(ctx.destination);src.start(0,0,Math.min(duration,t.buffer.duration));}
+ return encodeProtectedWav(await ctx.startRendering());
+}
+export function createArrangement({doc,AudioContext,canPreview,stopOther,report,verify,make,url=URL}){
+ const host=make('section');host.className='member-booth-arranger';host.setAttribute('aria-label','Multitrack timeline');
+ const title=make('h3','Arrangement');const top=make('div');top.className='member-booth-arranger-top';
+ const button=(label,fn)=>{const b=make('button',label);b.type='button';b.onclick=fn;return b};
+ const play=button('▶ Play mix',()=>void toggle()),stop=button('■ Reset',()=>halt(true)),exportMix=button('Export WAV',()=>void exportAudio());
+ const seek=make('input');seek.type='range';seek.min=0;seek.max=0;seek.step=.05;seek.value=0;seek.setAttribute('aria-label','Timeline playhead');
+ const clock=make('output','0:00 / 0:00');clock.className='member-booth-arranger-time';
+ const tracksHost=make('div');tracksHost.className='member-booth-arranger-tracks';
+ const notes=make('p','Latest take per vocal layer. Saved takes reopen with their beat. Mute, solo and level affect mix preview and export. Track WAVs align to the beat (up to 5 min).');notes.className='member-booth-arranger-note';
+ top.append(play,stop,exportMix,clock);host.append(title,top,seek,tracksHost,notes);
+ const tracks=new Map();let ctx=null,position=0,startTime=0,playing=false,sources=[],timer=null,gen=0,allow=true,loading=false,signature='',starting=false,exporting=false;
+ const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+ const length=()=>Math.max(0,...[...tracks.values()].map(t=>t.buffer?.duration||0));
+ async function context(){if(ctx)return ctx;const C=AudioContext();if(!C||typeof C.prototype?.decodeAudioData!=='function')throw Error('Audio preview unavailable in this browser.');ctx=new C();if(typeof ctx.decodeAudioData!=='function')throw Error('Audio waveform preview unavailable.');return ctx;}
+ function time(){return playing?Math.max(0,Math.min(length(),position+(ctx.currentTime-startTime))):position}
+ function paint(){const duration=length(),t=Math.min(duration,time());seek.max=duration;seek.value=t;clock.textContent=fmt(t)+' / '+fmt(duration);play.textContent=playing?'Ⅱ Pause':'▶ Play mix';play.disabled=!allow||loading||starting||exporting||!duration||!canPreview();exportMix.disabled=!allow||loading||exporting||!duration||!canPreview()||!audibleTracks([...tracks.values()]).length;stop.disabled=!allow||(!playing&&!position);seek.disabled=!allow||!duration||!canPreview();for(const r of tracks.values()){r.muteBtn.disabled=!allow||!r.buffer;r.soloBtn.disabled=!allow||!r.buffer;r.level.disabled=!allow||!r.buffer;r.exportBtn.disabled=!allow||exporting||!r.buffer||!canPreview();r.muteBtn.setAttribute('aria-pressed',String(r.mute));r.soloBtn.setAttribute('aria-pressed',String(r.solo));r.wave.style?.setProperty('--progress',duration?100*t/duration+'%':'0%');r.wave.style?.setProperty('--clip-width',duration?100*((r.buffer?.duration||0)/duration)+'%':'0%');}}
+ function halt(reset=false){if(playing)position=time();playing=false;for(const s of sources){try{s.src.stop();s.src.disconnect();s.gain.disconnect()}catch{}}sources=[];if(timer!==null)clearInterval(timer);timer=null;if(reset)position=0;paint()}
+ function levels(){const audible=new Set(audibleTracks([...tracks.values()]));for(const s of sources){const val=audible.has(s.track)?s.track.volume:0;try{s.gain.gain.setTargetAtTime(val,ctx.currentTime,.015)}catch{s.gain.gain.value=val}}paint()}
+ async function toggle(){if(playing){halt();return;}if(!allow||loading||starting||exporting||!canPreview()||!length())return;const token=gen;starting=true;paint();try{
+   await verify();if(token!==gen||!canPreview()||!allow)return;
+   const c=await context();await c.resume();if(token!==gen||!canPreview()||!allow)return;
+   stopOther();if(position>=length())position=0;const audible=new Set(audibleTracks([...tracks.values()]));startTime=c.currentTime+.05;playing=true;
+   for(const track of tracks.values()){if(!track.buffer||position>=track.buffer.duration)continue;let src=c.createBufferSource(),gain=c.createGain();src.buffer=track.buffer;gain.gain.value=audible.has(track)?track.volume:0;src.connect(gain);gain.connect(c.destination);src.start(startTime,position);sources.push({src,gain,track});}
+   timer=setInterval(()=>{if(time()>=length()){halt(true);return;}paint();},80);paint();
+ }catch(e){halt();report(e.message||'Could not play mix.');}finally{starting=false;paint();}}
+ seek.oninput=()=>{if(!allow||!canPreview())return;const resume=playing,target=Number(seek.value);halt();position=Math.max(0,Math.min(length(),target));paint();if(resume)void toggle()};
+ async function exportAudio(track){if(exporting||loading||!allow||!canPreview())return;const token=gen;exporting=true;paint();halt();try{
+ await verify();if(token!==gen||!canPreview())return;const list=track?[{...track,volume:1}]:audibleTracks([...tracks.values()]);const duration=tracks.get('beat')?.buffer?.duration||length();report('Rendering local WAV…');
+ const out=await renderArrangementWav(list,duration);await verify();if(token!==gen||!canPreview())return;
+ const u=url.createObjectURL(out.blob),a=make('a');a.href=u;a.download=(track?'Booth-'+track.name.replace(/[^a-z0-9]+/gi,'-'):'Booth-Mix')+'.wav';doc.body.append(a);a.click();a.remove();setTimeout(()=>url.revokeObjectURL(u),30000);report('WAV download requested. Original recordings unchanged.');
+ }catch(e){report(e.message||'Unable to export WAV.');}finally{exporting=false;paint();}}
+ function row(t){const item=make('div');item.className='member-booth-arranger-row';const label=make('strong',t.name);label.className='member-booth-arranger-label';const controls=make('div');controls.className='member-booth-arranger-controls';
+ const muteBtn=button('M',()=>{t.mute=!t.mute;levels()});muteBtn.setAttribute('aria-label','Mute '+t.name);
+ const soloBtn=button('S',()=>{t.solo=!t.solo;levels()});soloBtn.setAttribute('aria-label','Solo '+t.name);
+ const exportBtn=button('WAV',()=>void exportAudio(t));exportBtn.setAttribute('aria-label','Download beat-length WAV for '+t.name);
+ const level=make('input');level.type='range';level.min=0;level.max=1;level.step=.01;level.value=t.volume;level.setAttribute('aria-label','Level '+t.name);level.oninput=()=>{t.volume=Number(level.value);levels()};
+ const wave=make('div');wave.className='member-booth-arranger-wave';wave.setAttribute('aria-label',t.name+' waveform');const peaks=make('div');peaks.className='member-booth-arranger-peaks';const state=make('span','Empty track');state.className='member-booth-arranger-empty';wave.append(peaks,state);controls.append(muteBtn,soloBtn,level,exportBtn);item.append(label,controls,wave);tracksHost.append(item);Object.assign(t,{item,muteBtn,soloBtn,level,exportBtn,wave,peaks,state});}
+ async function sync(list){const next=list.map(x=>x.key+':'+(x.id||'')).join('|');if(next===signature)return;signature=next;halt(true);const token=++gen;loading=true;
+   for(const [k,t] of tracks){if(!list.some(x=>x.key===k&&x.id===t.id)||(t.blob&&!t.buffer)){t.item.remove();tracks.delete(k);}}
+   for(const x of list){if(tracks.has(x.key))continue;const t={...x,buffer:null,mute:false,solo:false,volume:x.key==='beat'?.68:.7};tracks.set(x.key,t);row(t);if(!x.blob){t.state.textContent='Empty track';continue;}t.state.textContent='Reading waveform…';
+     try{if(x.blob.size>30*1024*1024)throw Error('File too large for preview');const c=await context(),buf=await c.decodeAudioData(await x.blob.arrayBuffer());if(token!==gen)return;if(!Number.isFinite(buf.duration)||buf.duration<=0||buf.duration>900)throw Error('Unsupported duration');t.buffer=buf;t.peaks.replaceChildren();for(const p of waveformPeaks(buf)){const bar=make('i');bar.style.height=Math.max(2,100*p)+'%';t.peaks.append(bar);}t.state.hidden=true;}catch{if(token!==gen)return;t.state.textContent='Waveform unavailable';}
+   }
+   if(token!==gen)return;for(const x of list){const t=tracks.get(x.key);if(t)tracksHost.append(t.item);}loading=false;paint();
+ }
+ function reset(){++gen;halt(true);signature='';tracks.clear();tracksHost.replaceChildren();loading=false;if(ctx){try{ctx.close()?.catch?.(()=>{})}catch{}ctx=null;}paint();}
+ return {host,sync,halt,reset,setEnabled(v){allow=v;if(!v)halt();paint();}};
+}
