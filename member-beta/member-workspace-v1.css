@@ -1,6 +1,0 @@
-#workspace-content input:not([type=checkbox]),#workspace-content textarea,#workspace-content select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
-#member-workspace-assets label{display:flex;gap:.6rem;align-items:center;overflow-wrap:anywhere;min-height:44px}
-#member-workspace-assets input{flex:none;margin:0;width:auto}
-#member-workspace-list,#member-workspace-history{display:grid;gap:.65rem;margin-block:.8rem}
-#member-workspace-history article{padding:.8rem;border:1px solid #514631;border-radius:.65rem;overflow-wrap:anywhere}
-#member-workspace-form fieldset{min-width:0}

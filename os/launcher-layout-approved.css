@@ -1,12 +1,13 @@
-/* Merswel OS lounge v34 — visual room is a single silent composition.
+/* Existing approved launcher layout, consolidated; retired room imagery removed. */
+/* Merswel OS lounge v35 — visual room is a single silent composition.
    The decoded room motion includes surface reflections; do not layer a
    generic screen glow or dim it a second time. Both entrances use this file. */
 html,body{background:#030303}
-.scene{background:#030303 url('./lounge-v33-wide.webp') center center/cover no-repeat!important;filter:none!important}
+.scene{background:#030303 none center center/cover no-repeat!important;filter:none!important}
 .room-ambient{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:-2;pointer-events:none;opacity:0;background:transparent}
 .room-ambient[data-playing="true"]{opacity:1}
 .shade,.ember,.furnace-motion{display:none!important}
-.stage{display:grid;flex:1;place-items:center;padding:0 clamp(12px,3vw,36px) clamp(52px,16svh,168px);min-height:0}
+.stage{display:grid;flex:1;place-items:center;padding:0 clamp(12px,3vw,36px) clamp(76px,26svh,270px);min-height:0}
 .launcher{width:min(900px,100%);margin:0;max-width:100%}
 .launcher>.mw-room-sign{margin-block:0 clamp(32px,4.5svh,48px);line-height:1.25}
 .launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6svh,26px) clamp(24px,4vw,64px);padding:0}
@@ -18,7 +19,7 @@ html,body{background:#030303}
 .launcher .draft-overview-link{margin-top:3px;padding-block:2px}
 .topbar{z-index:2}
 @media(max-aspect-ratio:3/4){
- .scene{background-image:url('./lounge-v33-portrait.webp')!important}
+ .scene{background-image:none!important}
  .room-ambient{object-fit:cover}
  .launcher{width:min(430px,100%)}
  .launcher-grid{gap:clamp(13px,2svh,19px) 9px}
@@ -51,3 +52,20 @@ html,body{background:#030303}
 
 @media(min-width:701px) and (max-height:620px) and (min-aspect-ratio:4/3){.launcher{width:min(1024px,100%)}.launcher-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:20px 18px}.launcher>.mw-room-sign{margin-block-end:28px}.launcher .welcome{margin-top:24px}}
 @media(max-width:360px){.stage{padding-inline:12px}.launcher-grid{column-gap:7px}.launcher .tile :is(label,span){font-size:.70rem}}
+
+.footer{flex-wrap:wrap}.footer>.founding-note{flex-basis:100%;margin:0;text-align:center;font-size:.68rem;color:#c5b9a1}
+
+/* v37: six primary destinations, room composition shifted below the tool plane. */
+:root{--mw-hearth-drop:clamp(80px,19svh,210px)}
+.scene,.room-ambient{transform:translateY(var(--mw-hearth-drop));mask-image:linear-gradient(to bottom,transparent,#000 12%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%)}
+.launcher-grid .tile::before{display:none!important;content:none!important}
+.stage{padding-block:0;min-height:0;place-items:center}
+.launcher{width:min(690px,100%)}
+.launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4svh,48px) clamp(28px,5vw,82px)}
+.launcher .tile{min-height:clamp(56px,9svh,76px)}
+.launcher>.mw-room-sign{margin-block:0 clamp(22px,3svh,38px)}
+.launcher .welcome{color:#fff;margin-block-start:clamp(18px,3svh,30px)}
+.gate-note{font-size:.83rem;line-height:1.4;color:#f3dfb5;margin:6px 0 10px}
+@media(max-aspect-ratio:3/4){:root{--mw-hearth-drop:clamp(85px,20svh,180px)}.launcher{width:min(380px,100%)}.stage{padding-block:0}.launcher-grid{gap:clamp(22px,3.5svh,36px) 15px}.launcher .tile{min-height:clamp(48px,7.5svh,65px)}}
+@media(max-height:620px) and (min-aspect-ratio:4/3){:root{--mw-hearth-drop:clamp(60px,18svh,110px)}.launcher{width:min(960px,100%)}.launcher-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,3vw,36px)}.launcher .tile{min-height:52px}.launcher .tile :is(label,span){font-size:.8rem}.launcher>.mw-room-sign{margin-block-end:16px}.launcher .welcome{margin-top:15px}}
+@media(max-height:540px) and (max-aspect-ratio:3/4){.launcher-grid{gap:7px}.launcher .tile{min-height:44px}.launcher>.mw-room-sign{margin-block-end:12px}.launcher .welcome{margin-top:12px}}

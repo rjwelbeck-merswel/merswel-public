@@ -38,3 +38,6 @@ body.member-darkroom #nav button.nav-link svg{width:20px;height:20px;flex:none;f
 body.member-darkroom .member-compbine-status:empty{display:none}
 body.member-darkroom .home-beat-wheel:has(>p){display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
 @media(max-width:760px){body.member-darkroom .approved-compbine-content{padding:1rem .75rem calc(83px + env(safe-area-inset-bottom))}body.member-darkroom #nav button.nav-link{justify-content:center;flex-direction:column;text-align:center;gap:.23rem;padding:.34rem .02rem;font-size:.67rem;min-height:49px}body.member-darkroom #nav button.nav-link svg{width:18px;height:18px}body.member-darkroom .approved-compbine-content .approved-channels-form{grid-template-columns:1fr auto}body.member-darkroom .approved-channels-form input:first-child{grid-column:1/-1}}
+
+/* Prevent the narrow reel card metadata from squeezing its title into one word per line. */
+body.member-darkroom .home-media.reel .channel-meta{display:block}body.member-darkroom .home-media.reel .card-action-row{margin-top:.55rem}

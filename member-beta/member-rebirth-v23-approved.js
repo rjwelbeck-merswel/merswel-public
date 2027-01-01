@@ -1,4 +1,4 @@
-import {createMemberCompbineRoom} from "./member-compbine-approved-v6.mjs";
+import {createMemberCompbineRoom} from "./member-compbine-approved-v6.mjs?v=20270101-clean";
 import {shouldLandOnLauncher,initialAccountTab} from "./launcher-routing-v2.mjs";
 import {normalizeProfileDisplayName as mwNormalizeProfileDisplayName,setProfileDisplayNameValidity as mwSetProfileDisplayNameValidity,renderProfileWelcome as mwRenderProfileWelcome} from "./profile-name-v3.mjs";
 import {deviceSession as mwDeviceSession,renderMemberApps as mwRenderMemberApps,requestApp as mwRequestApp,requestedApp as mwRequestedApp} from "./device-session-live-v18.mjs";
