@@ -41,3 +41,7 @@ body.member-darkroom .home-beat-wheel:has(>p){display:flex;align-items:center;fl
 
 /* Prevent the narrow reel card metadata from squeezing its title into one word per line. */
 body.member-darkroom .home-media.reel .channel-meta{display:block}body.member-darkroom .home-media.reel .card-action-row{margin-top:.55rem}
+
+/* Retain the approved cash accent, with the payment action visibly disabled. */
+html body.member-darkroom #content .profile-actions .profile-tip-action:disabled{color:#61f2a5;text-shadow:0 0 5px #1de58a50;opacity:.55}
+html[data-theme=light] body.member-darkroom #content .profile-actions .profile-tip-action:disabled{color:#08773f;text-shadow:none}
