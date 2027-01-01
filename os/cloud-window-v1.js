@@ -58,30 +58,114 @@ void main(){
 }`;
 function attach(canvas){
  if(!canvas)return null;
- const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
- if(!gl){canvas.classList.add('cloud-unavailable');return null;}
- function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
- let program;try{
- program=gl.createProgram();const vs=shader(gl.VERTEX_SHADER,vertex),fs=shader(gl.FRAGMENT_SHADER,fragment);gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
- gl.detachShader(program,vs);gl.detachShader(program,fs);gl.deleteShader(vs);gl.deleteShader(fs);
- if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
- }catch(err){if(program)gl.deleteProgram(program);canvas.classList.add('cloud-unavailable');console.warn('Cloud window unavailable',err);return null;}
- gl.useProgram(program); const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
- const attr=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
- const u={};for(const key of ['res','phase','descent','lightning'])u[key]=gl.getUniformLocation(program,key);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame=0,last=0,start=performance.now(),drop=0,disposed=false,cap=0,lag=0,prevRAF=0;
- function size(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),s=Math.min(.62,(cap|| (w<700?460:540))/Math.max(w,h));canvas.width=Math.max(1,Math.round(w*s));canvas.height=Math.max(1,Math.round(h*s));gl.viewport(0,0,canvas.width,canvas.height);}
- function draw(time){const sec=(time-start)/1000,cycle=sec%24;gl.uniform2f(u.res,canvas.width,canvas.height);gl.uniform1f(u.phase,reduced.matches?0:sec*6.2831853/96);gl.uniform1f(u.descent,drop);
- // 2.4-second smooth glow once per 24 seconds; none in reduced motion.
- const spark=cycle>13&&cycle<15.4?Math.pow(Math.sin((cycle-13)*Math.PI/2.4),2)*.58:0;
- gl.uniform1f(u.lightning,reduced.matches?0:spark);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);canvas.dataset.cloudReady='true';}
- function run(t){frame=0;if(disposed||document.hidden||reduced.matches)return;prevRAF=t;if(t-last>=100){if(last&&t-last>165)lag++;else lag=Math.max(0,lag-1);if(lag>=4){const current=cap||(canvas.clientWidth<700?460:540);const next=Math.max(240,Math.floor(current*.8));if(next<current){cap=next;size();}lag=0;}last=t;draw(t);}frame=requestAnimationFrame(run);}
- function wake(){if(disposed)return;if(frame)cancelAnimationFrame(frame);frame=0;prevRAF=0;lag=0;last=0;draw(performance.now());if(!document.hidden&&!reduced.matches)frame=requestAnimationFrame(run);}
- const resize=()=>{size();wake();};window.addEventListener('resize',resize);document.addEventListener('visibilitychange',wake);reduced.addEventListener?.('change',wake);
- const lost=e=>{e.preventDefault();dispose();canvas.classList.add('cloud-unavailable');};canvas.addEventListener('webglcontextlost',lost);
- function dispose(){if(disposed)return;disposed=true;if(frame)cancelAnimationFrame(frame);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',wake);reduced.removeEventListener?.('change',wake);canvas.removeEventListener('webglcontextlost',lost);gl.deleteBuffer(b);gl.deleteProgram(program);}
- size();wake();
- return {setDescent(v){if(disposed)return;drop=Math.max(0,Math.min(1,Number(v)||0));draw(performance.now());},dispose};
+ const document=root.document,clock=()=>root.performance.now();
+ const reduced=root.matchMedia('(prefers-reduced-motion: reduce)');
+ let gl=null,program=null,b=null,u=null,frame=0,resizeTimer=null,disposed=false,lost=false,drop=0;
+ let rafTime=null,elapsed=0,lastDraw=null,cap=0,slowFrames=0,lastWidth=0,lastHeight=0;
+ const fail=()=>{delete canvas.dataset.cloudReady;canvas.classList.add('cloud-unavailable');};
+ const ready=()=>{if(canvas.dataset.cloudReady!=='true'){canvas.classList.remove('cloud-unavailable');canvas.dataset.cloudReady='true';}};
+ function acquire(){
+  try{gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:false,powerPreference:'low-power'});}catch{return false}
+  if(!gl)return false;
+  let vs=null,fs=null;
+  function shader(type,source){
+   const shader=gl.createShader(type);if(!shader)throw Error('Cloud shader allocation failed');
+   gl.shaderSource(shader,source);gl.compileShader(shader);
+   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){const message=gl.getShaderInfoLog(shader);gl.deleteShader(shader);throw Error(message);}
+   return shader;
+  }
+  try{
+   program=gl.createProgram();if(!program)throw Error('Cloud program allocation failed');
+   vs=shader(gl.VERTEX_SHADER,vertex);fs=shader(gl.FRAGMENT_SHADER,fragment);gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+   gl.useProgram(program);b=gl.createBuffer();if(!b)throw Error('Cloud buffer allocation failed');
+   gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+   const attr=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
+   u={};for(const key of ['res','phase','descent','lightning'])u[key]=gl.getUniformLocation(program,key);
+   return true;
+  }catch(err){
+   if(b)gl.deleteBuffer(b);if(program)gl.deleteProgram(program);b=program=u=null;console.warn('Cloud window unavailable',err);return false;
+  }finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
+ }
+ function size(){
+  if(!gl||lost)return false;
+  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+  // Keep the approved shader intact but start smaller on constrained mobile GPUs.
+  const ceiling=cap||(w<700?360:500),s=Math.min(.62,ceiling/Math.max(w,h));
+  const width=Math.max(1,Math.round(w*s)),height=Math.max(1,Math.round(h*s));
+  if(canvas.width===width&&canvas.height===height&&lastWidth===width&&lastHeight===height)return false;
+  if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;
+  lastWidth=width;lastHeight=height;gl.viewport(0,0,width,height);return true;
+ }
+ function draw(){
+  if(disposed||lost||!gl||!program||document.hidden)return false;
+  const sec=elapsed/1000,cycle=sec%24;
+  gl.uniform2f(u.res,canvas.width,canvas.height);gl.uniform1f(u.phase,reduced.matches?0:sec*6.2831853/96);gl.uniform1f(u.descent,drop);
+  // Original smooth distant illumination; phase freezes while backgrounded.
+  const spark=cycle>13&&cycle<15.4?Math.pow(Math.sin((cycle-13)*Math.PI/2.4),2)*.58:0;
+  gl.uniform1f(u.lightning,reduced.matches?0:spark);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);ready();return true;
+ }
+ function stop(){if(frame)root.cancelAnimationFrame(frame);frame=0;rafTime=null;lastDraw=null;}
+ function schedule(){if(!disposed&&!lost&&!document.hidden&&!reduced.matches&&!frame)frame=root.requestAnimationFrame(run);}
+ function run(t){
+  frame=0;if(disposed||lost||document.hidden||reduced.matches)return;
+  if(rafTime!==null){
+   const gap=t-rafTime;
+   // Long/resumed frames must not jump the cloud orbit or lightning cycle.
+   elapsed+=Math.max(0,Math.min(gap,100));
+   if(gap>45){slowFrames++;}else if(gap<24){slowFrames=Math.max(0,slowFrames-1);}
+  }
+  rafTime=t;
+  if(slowFrames>=6){
+   const current=cap||(canvas.clientWidth<700?360:500),next=Math.max(200,Math.floor(current*.8));
+   if(next<current){cap=next;size();}slowFrames=0;
+  }
+  // A steady 20 fps is enough for the slow cloud drift, with reduced resolution
+  // on slow GPUs. Never queue extra catch-up draws after a pause.
+  if(lastDraw===null||t-lastDraw>=49){
+   const before=clock();draw();lastDraw=t;
+   if(clock()-before>48){slowFrames++;}
+  }
+  schedule();
+ }
+ function wake(){
+  if(disposed||lost)return;stop();slowFrames=0;
+  if(document.hidden)return;
+  size();draw();lastDraw=clock();rafTime=lastDraw;schedule();
+ }
+ function applyResize(){
+  if(resizeTimer!==null)root.clearTimeout(resizeTimer);resizeTimer=null;
+  if(!disposed&&!lost&&size())draw();schedule();
+ }
+ function resize(){
+  if(disposed||lost)return;
+  // Browser chrome / orientation changes can deliver a burst of resize events.
+  // Wait for a stable backing size instead of clearing it repeatedly.
+  if(resizeTimer!==null)root.clearTimeout(resizeTimer);
+  resizeTimer=root.setTimeout(applyResize,120);
+ }
+ function onLost(e){e.preventDefault();lost=true;stop();if(resizeTimer!==null)root.clearTimeout(resizeTimer);resizeTimer=null;
+  // GPU resource handles are invalid after context loss.
+  program=b=u=null;fail();
+ }
+ function onRestored(){
+  if(disposed)return;lost=false;lastWidth=lastHeight=0;
+  if(!acquire()){lost=true;fail();return;}wake();
+ }
+ function dispose(){
+  if(disposed)return;disposed=true;stop();if(resizeTimer!==null)root.clearTimeout(resizeTimer);resizeTimer=null;
+  root.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',wake);reduced.removeEventListener?.('change',wake);
+  canvas.removeEventListener('webglcontextlost',onLost);canvas.removeEventListener('webglcontextrestored',onRestored);
+  if(gl&&!lost){if(b)gl.deleteBuffer(b);if(program)gl.deleteProgram(program);}b=program=u=null;fail();
+ }
+ if(!acquire()){fail();return null;}
+ root.addEventListener('resize',resize);document.addEventListener('visibilitychange',wake);reduced.addEventListener?.('change',wake);
+ canvas.addEventListener('webglcontextlost',onLost);canvas.addEventListener('webglcontextrestored',onRestored);
+ wake();
+ return {setDescent(v){
+  if(disposed)return;const next=Math.max(0,Math.min(1,Number(v)||0));if(drop===next)return;drop=next;
+  if(reduced.matches)draw();else schedule();
+ },dispose};
 }
 root.MerswelCloudWindow={attach};
 function ready(){for(const canvas of document.querySelectorAll('canvas[data-cloud-window]'))if(!canvas.cloudWindow)canvas.cloudWindow=attach(canvas);}
