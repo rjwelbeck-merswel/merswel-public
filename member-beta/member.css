@@ -50,3 +50,6 @@ body[data-account-view="member-home"]:has(#home:not([hidden]) #compbine-content:
 #compbine-content.approved-compbine-root:not([data-ui-ready="true"])>.shell,#compbine-content.approved-compbine-root:not([data-ui-ready="true"])>.more-drawer{display:none!important}
 body[data-account-view="member-home"] #compbine-content.approved-compbine-root:not([hidden]):not([data-ui-ready="true"])::before{content:"Loading Compbine…";display:grid;place-items:center;min-height:100dvh;color:#e7c38a;font:600 .9rem system-ui;background:#000}
 body[data-account-view="member-home"] #compbine-content[data-ui-load-error="true"]:not([hidden])::before{content:"Compbine design could not load. Please refresh."}
+
+/* Minimal member entry; empty status and secondary copy must not reserve space. */
+#sub:empty,#notice:empty,#app-intent:empty{display:none!important}

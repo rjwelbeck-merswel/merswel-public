@@ -1,4 +1,4 @@
-import {appAvailable,launcherDestination,memberEntry} from "/member-beta/launcher-routing-v2.mjs?v=20270101-sections";
+import {appAvailable,launcherDestination,memberEntry} from "/member-beta/launcher-routing-v2.mjs?v=20270101-direct";
 const icons={
 compbine:'<path d="M3 5h4c4 0 5 3 5 7s1 7 5 7h4M3 19h4c4 0 5-3 5-7s1-7 5-7h4"/><path d="m18 2 3 3-3 3m0 8 3 3-3 3"/>',
 camera:'<rect x="3" y="6" width="15" height="13" rx="3"/><circle cx="10.5" cy="12.5" r="3.5"/><path d="m18 10 4-2v9l-4-2M7 6l2-3h4l2 3"/>',
@@ -19,33 +19,14 @@ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3
 };
 
 const apps=[['compbine','Compbine'],['inbox','Inbox'],['workspace','Workspace'],['arcade','Arcade'],['browser','Veil'],['booth','Booth'],['camera','Camera Lab'],['settings','Settings']];
-const gate=document.getElementById('gate'),frame=document.getElementById('account-frame'),grid=document.getElementById('grid'),account=document.getElementById('sign-in'),note=document.getElementById('launcher-status');let prior=null,pendingApp=null,pendingAccountTab=null,verified=false;
+const frame=document.getElementById('account-frame'),grid=document.getElementById('grid'),account=document.getElementById('sign-in'),note=document.getElementById('launcher-status');
+function forgetIntent(){try{sessionStorage.removeItem('merswel.requested-app.v1')}catch{}}
 function announce(message){note.textContent=message;note.hidden=!message;}
-function rememberIntent(id){try{if(id)sessionStorage.setItem('merswel.requested-app.v1',id);else sessionStorage.removeItem('merswel.requested-app.v1')}catch{}}
-function openGate(name,id,tab=null){
- if(id&&!appAvailable(id)){announce(name+' is not available to members yet. Compbine, Booth, Camera Lab, Workspace and Veil are available.');return;}
- announce('');pendingApp=id||null;pendingAccountTab=tab;rememberIntent(id);
- if(verified){if(tab)location.assign(launcherDestination(tab));else if(id)location.assign(launcherDestination(id));else location.assign(launcherDestination('profile'));return;}
- prior=document.activeElement;document.getElementById('gate-title').textContent=name?'Access '+name:'One Merswel account';
- frame.src=memberEntry('embed=1');gate.showModal();
-}
-for(const [id,name]of apps){const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',appAvailable(id)?name:name+' — coming soon');if(!appAvailable(id))b.title='Coming soon';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+name+'</span>';b.onclick=()=>openGate(name,id);grid.append(b);}
-account.onclick=e=>{e.preventDefault();openGate('')};document.getElementById('people-search').onclick=e=>{e.preventDefault();openGate('Find people',null,'search')};
-document.getElementById('gate-close').onclick=()=>gate.close();
-gate.addEventListener('close',()=>{frame.removeAttribute('src');prior?.focus();});
-gate.addEventListener('click',e=>{if(e.target===gate){const r=gate.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gate.close();}});
-window.addEventListener('message',e=>{
- if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;
- if(d?.type==='merswel:account-height'&&Number.isFinite(d.height)&&gate.open){frame.style.height=Math.min(Math.max(d.height,240),Math.round(innerHeight*.79))+'px';}
- if(d?.type!=='merswel:member-ready')return;
- verified=true;account.textContent=typeof d.handle==='string'&&/^[a-z0-9_]{3,24}$/.test(d.handle)?'@'+d.handle:'My account';
- if(d.probe===true)return;
- if(pendingAccountTab){location.assign(launcherDestination(pendingAccountTab));return;}
- if(pendingApp&&appAvailable(pendingApp)){location.assign(launcherDestination(pendingApp));return;}
- rememberIntent(null);if(gate.open)gate.close();announce('');pendingApp=null;
-});
-// Only ask the existing sign-in flow to verify a possible cached session.
-// The launcher never grants tool access based on local storage or a UI flag.
-try{if(localStorage.getItem('merswel.member.beta.session.v1')||sessionStorage.getItem('merswel.member.beta.session.v1'))frame.src=memberEntry('embed=1&probe=1');}catch{}
+function openApp(name,id){const href=launcherDestination(id);if(!href){announce(name+' · Coming soon');return;}forgetIntent();location.assign(href);}
+for(const [id,name] of apps){const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',appAvailable(id)?name:name+' — coming soon');if(!appAvailable(id))b.title='Coming soon';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+name+'</span>';b.onclick=()=>openApp(name,id);grid.append(b);}
+account.addEventListener('click',forgetIntent);document.getElementById('people-search').addEventListener('click',forgetIntent);
+// The only iframe is an invisible verified-session probe. Links never wait for it or open a modal.
+window.addEventListener('message',e=>{if(e.origin!==location.origin||!frame||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type!=='merswel:member-ready'||d.probe!==true)return;account.textContent=typeof d.handle==='string'&&/^[a-z0-9_]{3,24}$/.test(d.handle)?'@'+d.handle:'My account';account.href=launcherDestination('profile');});
+try{if(frame&&(localStorage.getItem('merswel.member.beta.session.v1')||sessionStorage.getItem('merswel.member.beta.session.v1')))frame.src=memberEntry('embed=1&probe=1');}catch{}
 const legacy=new Set(['thread','studio','build','shop','arcade','help','accessibility','watch','play','live','project','business-workspaces']);
 const hash=location.hash.slice(1).split('/')[0];if(legacy.has(hash)&&hash!=='thread')location.replace('/guest/'+location.hash);
